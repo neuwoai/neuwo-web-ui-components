@@ -74,7 +74,7 @@ These files carry the library's setup.
   the library's spacing tokens.
 - Both forms set `loading` on the button from the start of the submit handler until the submission ends, so a submission
   the browser's validation blocks never shows it. [src/sign-up.ts](src/sign-up.ts) stands in for a backend.
-- Misspell an attribute value, such as `variant="bg-darkk"` on the logo in [src/App.tsx](src/App.tsx), and
+- Misspell an attribute value, such as `type="submitt"` on the button in [src/UncontrolledSignUp.tsx](src/UncontrolledSignUp.tsx), and
   `npm run build` fails with a type error that names the allowed values.
 
 The header holds the logo and the theme switch. Its lowercase `onchange` prop stores the pick under `neuwo-theme` (React's `onChange` would fire twice on this element), and a one-line script in `index.html`'s `<head>`, before the stylesheets, sets `data-neuwo-theme` on `<html>` from it, so a stored Light never flashes dark. No React state holds the theme. Nothing stored means dark, as without JavaScript.
