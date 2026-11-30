@@ -3,6 +3,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { flatRules } from "./fixtures/css-rules.js";
+import { closing } from "./fixtures/specificity.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SKIPPED = new Set(["tokens.css", "fonts.css"]);
@@ -52,6 +53,16 @@ describe("recipes read theme roles", () => {
         }
       }
       expect(found).toEqual([]);
+    });
+  }
+
+  for (const file of FILES) {
+    const name = relative(ROOT, file);
+    it(`${name} reads light-dark() only inside a feature query`, () => {
+      const code = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+      const guarded = [...code.matchAll(/@supports \(color: light-dark\(red, red\)\) \{/g)].map((match) => [match.index, closing(code, match.index + match[0].length - 1, "{", "}")]);
+      const stray = [...code.matchAll(/light-dark\(/g)].filter((match) => !guarded.some(([from, to]) => match.index > from && match.index < to));
+      expect(stray.map((match) => code.slice(code.lastIndexOf("\n", match.index) + 1, code.indexOf("\n", match.index)).trim())).toEqual([]);
     });
   }
 });

@@ -17,6 +17,7 @@ describe("markdown stylesheet", () => {
   // Scoped, so a list in a nav does not take the article treatment.
   it("scopes every element rule under .neuwo-markdown, and every other rule under a class", () => {
     const selectors = declarations
+      .replace(/@supports \(color: light-dark\(red, red\)\) \{/g, "")
       .split("}")
       .map((block) => block.split("{")[0].trim())
       .filter(Boolean);
@@ -204,7 +205,8 @@ describe("callout recipe", () => {
   it("drives all four intents through the one knob", () => {
     expect(css).toMatch(/\.neuwo-callout--info \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-blue-ink\);/);
     expect(css).toMatch(/\.neuwo-callout--tip \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-green-ink\);/);
-    expect(css).toMatch(/\.neuwo-callout--warning \{\s*--neuwo-callout-accent:\s*light-dark\(var\(--neuwo-color-warning-500\), var\(--neuwo-color-warning-800\)\);/);
+    expect(css).toMatch(/\.neuwo-callout--warning \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-warning-800\);/);
+    expect(css).toMatch(/@supports \(color: light-dark\(red, red\)\) \{\s*\.neuwo-callout--warning \{\s*--neuwo-callout-accent:\s*light-dark\(var\(--neuwo-color-warning-500\), var\(--neuwo-color-warning-800\)\);/);
     expect(css).toMatch(/\.neuwo-callout--danger \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-red-ink\);/);
     // Each modifier sets the knob and nothing else, so intent stays one axis.
     for (const intent of ["info", "tip", "warning", "danger"]) {
@@ -224,7 +226,8 @@ describe("callout recipe", () => {
   it("reads every intent's title at 4.5 : 1 or more on its own tint over the page", () => {
     for (const scheme of /** @type {const} */ (["dark", "light"])) {
       for (const intent of ["info", "tip", "warning", "danger"]) {
-        const value = css.match(new RegExp(`\\.neuwo-callout--${intent} \\{\\s*--neuwo-callout-accent:\\s*([^;]+);`))[1];
+        const supported = scheme === "light" && intent === "warning" ? "@supports \\(color: light-dark\\(red, red\\)\\) \\{\\s*" : "";
+        const value = css.match(new RegExp(`${supported}\\.neuwo-callout--${intent} \\{\\s*--neuwo-callout-accent:\\s*([^;]+);`))[1];
         expect(onTint(value, scheme), `${intent} ${scheme}`).toBeGreaterThanOrEqual(4.5);
       }
     }

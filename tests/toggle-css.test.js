@@ -77,9 +77,21 @@ describe("toggle.css recipe", () => {
     }
   });
 
-  it("draws the thumb in CanvasText under forced colours, where the forced Canvas background would hide it", () => {
+  it("draws the thumb in CanvasText under forced colours, checked included, where the forced Canvas background would hide it", () => {
     const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?\})\s*\}/)?.[1] ?? "";
-    expect(forced).toMatch(/^\s*\.neuwo-form-toggle__track::after\s*\{\s*background: CanvasText;\s*\}$/);
+    expect(forced).toMatch(/^\s*\.neuwo-form-toggle__track::after,\s*\.neuwo-form-toggle__input:checked \+ \.neuwo-form-toggle__track::after\s*\{\s*background: CanvasText;\s*\}$/);
+  });
+
+  it("lets the forced-colours thumb rule outweigh or follow every other thumb background", () => {
+    const start = css.indexOf("@media (forced-colors: active)");
+    const forcedSelectors = splitTopLevel(css.slice(start).match(/\{\s*([^{]*?)\s*\{/)[1]);
+    const outside = flatRules(css.slice(0, start)).filter((rule) => rule.declarations.has("background") && rule.selectors.some((selector) => selector.endsWith("::after")));
+    expect(outside.length).toBeGreaterThan(0);
+    for (const rule of outside) {
+      for (const selector of rule.selectors.filter((candidate) => candidate.endsWith("::after"))) {
+        expect(forcedSelectors.some((forcedSelector) => compare(weight(forcedSelector), weight(selector)) >= 0), selector).toBe(true);
+      }
+    }
   });
 
   it("uses tokens for focus/disabled/error and guards reduced motion", () => {

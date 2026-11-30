@@ -142,7 +142,13 @@
 }
 
 .neuwo-callout--warning {
-  --neuwo-callout-accent: light-dark(var(--neuwo-color-warning-500), var(--neuwo-color-warning-800));
+  --neuwo-callout-accent: var(--neuwo-color-warning-800);
+}
+
+@supports (color: light-dark(red, red)) {
+  .neuwo-callout--warning {
+    --neuwo-callout-accent: light-dark(var(--neuwo-color-warning-500), var(--neuwo-color-warning-800));
+  }
 }
 
 .neuwo-callout--danger {
