@@ -228,7 +228,7 @@
 }
 
 /* From `npm run tokens:fallback`: each colour token in hex, for browsers without oklch() or color-mix(), since a custom property cannot fall back by declaration order. */
-@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red))) {
+@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (color: light-dark(red, red))) {
   :root {
     --neuwo-color-blue: #0aa5c3;
     --neuwo-color-blue-light: #0bcbe6;

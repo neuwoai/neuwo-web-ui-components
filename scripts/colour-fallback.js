@@ -93,13 +93,14 @@ export function oklchToSrgb(lightness, chroma, hue) {
 const amount = (text, whole) => (text === "none" ? 0 : text.endsWith("%") ? (parseFloat(text) / 100) * whole : parseFloat(text));
 
 /**
- * Resolves a colour expression of the forms the tokens use: `oklch()`, `color-mix(in srgb, ...)`, `var()` and
- * `transparent`.
+ * Resolves a colour expression of the forms the tokens use: `oklch()`, `color-mix(in srgb, ...)`, `light-dark()`,
+ * `var()` and `transparent`.
  * @param {string} expression
  * @param {Map<string, string>} tokens
+ * @param {"dark" | "light"} [scheme]
  * @returns {Rgba}
  */
-export function resolve(expression, tokens) {
+export function resolve(expression, tokens, scheme = "dark") {
   const text = expression.trim();
   if (text === "transparent") return { r: 0, g: 0, b: 0, a: 0 };
   const call = /^([\w-]+)\(([\s\S]*)\)$/.exec(text);
@@ -108,7 +109,12 @@ export function resolve(expression, tokens) {
   if (name === "var") {
     const value = tokens.get(inner.trim());
     if (value === undefined) throw new Error(`unknown token in ${text}`);
-    return resolve(value, tokens);
+    return resolve(value, tokens, scheme);
+  }
+  if (name === "light-dark") {
+    const arms = splitArgs(inner);
+    if (arms.length !== 2) throw new Error(`unsupported light-dark: ${text}`);
+    return resolve(arms[scheme === "light" ? 0 : 1], tokens, scheme);
   }
   if (name === "oklch") {
     const [channels, alpha = "1"] = inner.split("/").map((part) => part.trim());
@@ -121,7 +127,7 @@ export function resolve(expression, tokens) {
     if (space !== "in srgb" || colours.length !== 2) throw new Error(`unsupported mix: ${text}`);
     const parsed = colours.map((part) => {
       const percent = /\s(\d+(?:\.\d+)?)%$/.exec(part);
-      return { colour: resolve(percent ? part.slice(0, percent.index) : part, tokens), share: percent ? Number(percent[1]) / 100 : null };
+      return { colour: resolve(percent ? part.slice(0, percent.index) : part, tokens, scheme), share: percent ? Number(percent[1]) / 100 : null };
     });
     const first = parsed[0].share ?? 1 - (parsed[1].share ?? 0.5);
     const second = parsed[1].share ?? 1 - first;
@@ -141,14 +147,14 @@ export function hex({ r, g, b, a }) {
 }
 
 /**
- * A token value with each `oklch()`, `color-mix()` and colour `var()` in it replaced by its hex.
+ * A token value with each `oklch()`, `color-mix()`, `light-dark()` and colour `var()` in it replaced by its hex, `light-dark()` as its dark arm.
  * @param {string} value
  * @param {Map<string, string>} tokens
  */
 export function inHex(value, tokens) {
   let out = "";
   let at = 0;
-  for (const match of value.matchAll(/(oklch|color-mix|var)\(/g)) {
+  for (const match of value.matchAll(/(oklch|color-mix|light-dark|var)\(/g)) {
     if (match.index < at) continue;
     const end = closingParen(value, match.index + match[1].length);
     out += value.slice(at, match.index) + hex(resolve(value.slice(match.index, end + 1), tokens));
@@ -158,18 +164,18 @@ export function inHex(value, tokens) {
 }
 
 /**
- * The `@supports` block that gives every token built from `oklch()` or `color-mix()` a hex value.
+ * The `@supports` block that gives every token built from `oklch()`, `color-mix()` or `light-dark()` a hex value.
  * @param {string} css the tokens sheet
  * @returns {string}
  */
 export function colourFallbackCss(css) {
   const tokens = tokensOf(css);
   const lines = [...tokens]
-    .filter(([, value]) => /(oklch|color-mix)\(/.test(value))
+    .filter(([, value]) => /(oklch|color-mix|light-dark)\(/.test(value))
     .map(([name, value]) => `    ${name}: ${inHex(value, tokens)};`);
   return [
     `${MARKER} each colour token in hex, for browsers without oklch() or color-mix(), since a custom property cannot fall back by declaration order. */`,
-    "@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red))) {",
+    "@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (color: light-dark(red, red))) {",
     "  :root {",
     ...lines,
     "  }",

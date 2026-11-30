@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { MARKER, colourFallbackCss, hex, resolve, tokensOf } from "../scripts/colour-fallback.js";
+import { MARKER, colourFallbackCss, hex, inHex, resolve, tokensOf } from "../scripts/colour-fallback.js";
 import { distFile } from "./setup/dist.js";
 
 const tokensCss = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/foundation/tokens.css"), "utf8");
@@ -16,8 +16,24 @@ describe("colour token fallbacks", () => {
     expect(tokensCss.endsWith(colourFallbackCss(tokensCss))).toBe(true);
   });
 
-  it("apply only where oklch() or color-mix() is missing, choosing by @supports since a custom property never falls back", () => {
-    expect(block).toContain("@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red))) {\n  :root {\n");
+  it("apply only where oklch(), color-mix() or light-dark() is missing, choosing by @supports since a custom property never falls back", () => {
+    expect(block).toContain("@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (color: light-dark(red, red))) {\n  :root {\n");
+  });
+
+  it("resolves light-dark() to its light arm in light and its dark arm in dark, through var() and color-mix()", () => {
+    const themed = new Map([["--a", "light-dark(oklch(100% 0 0), oklch(0% 0 0))"]]);
+    expect(hex(resolve("var(--a)", themed, "light"))).toBe("#ffffff");
+    expect(hex(resolve("var(--a)", themed))).toBe("#000000");
+    expect(hex(resolve("color-mix(in srgb, var(--a) 50%, transparent)", themed, "light"))).toBe("#ffffff80");
+  });
+
+  it("writes a light-dark() value's dark arm into the fallback", () => {
+    const themed = new Map([["--b", "oklch(0% 0 0)"]]);
+    expect(inHex("0 1px light-dark(oklch(100% 0 0), var(--b))", themed)).toBe("0 1px #000000");
+  });
+
+  it("includes a token built from light-dark() in the fallback block", () => {
+    expect(colourFallbackCss(":root {\n  --neuwo-c: light-dark(oklch(100% 0 0), oklch(0% 0 0));\n}\n")).toContain("--neuwo-c: #000000;");
   });
 
   it("give every token built from oklch() or color-mix() a value with neither in it", () => {
