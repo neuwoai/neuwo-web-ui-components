@@ -46,12 +46,18 @@
         border-radius: 12px;
         margin-block: 1rem;
       }
+      .panel--theme {
+        background: var(--neuwo-color-surface-solid);
+        color: var(--neuwo-color-text);
+        border: 1px solid var(--neuwo-glass-border);
+      }
       .panel--light {
         background: #f1f5f9;
         color: #0f172a;
       }
       .panel--dark {
         background: #0f172a;
+        color: #cbd5e1;
       }
       .panel--colour {
         background: linear-gradient(100deg, #0aa5c3, #8acb46);
@@ -134,7 +140,7 @@
       .icon-token {
         width: 1.5rem;
         height: 1.5rem;
-        background: var(--neuwo-color-blue);
+        background: var(--neuwo-color-blue-ink);
         mask: center / contain no-repeat;
         -webkit-mask: center / contain no-repeat;
       }
@@ -197,6 +203,10 @@
   <body class="neuwo-body">
     <div class="background">
       <div class="neuwo-background__gradient"></div>
+    </div>
+
+    <div class="row">
+      <neuwo-theme-switch></neuwo-theme-switch>
     </div>
 
     <h1>neuwo-button</h1>
@@ -1115,7 +1125,7 @@
       </div>
       <div class="neuwo-callout neuwo-callout--warning">
         <span class="neuwo-callout__title">Warning</span>
-        <p>Drawn from <code>--neuwo-color-warning-800</code>, one of the warning scale's text steps.</p>
+        <p>Drawn from <code>--neuwo-color-warning-800</code> in dark and <code>--neuwo-color-warning-500</code> in light, the warning scale's text steps.</p>
       </div>
       <div class="neuwo-callout neuwo-callout--danger">
         <p>
@@ -1676,11 +1686,14 @@
       Without a <code>variant</code> the logo follows the theme: white and blue in dark, blue and
       near-black in light. A named variant pins the drawing, named for its background.
     </p>
-    <div class="panel panel--dark">
+    <div class="panel panel--theme">
       <neuwo-logo></neuwo-logo>
+      no <code>variant</code>: follows the theme, on a surface that follows it too
+    </div>
+    <div class="panel panel--dark">
       <neuwo-logo variant="bg-dark"></neuwo-logo>
       <neuwo-logo variant="bg-dark-alt"></neuwo-logo>
-      no <code>variant</code> (follows the theme), <code>bg-dark</code> and <code>bg-dark-alt</code>
+      <code>bg-dark</code> and <code>bg-dark-alt</code>
     </div>
     <div class="panel panel--light">
       <neuwo-logo variant="bg-light"></neuwo-logo>
@@ -1693,7 +1706,7 @@
     <p>
       An unknown variant follows the theme too:
     </p>
-    <div class="panel panel--dark">
+    <div class="panel panel--theme">
       <neuwo-logo variant="teal"></neuwo-logo>
     </div>
 
@@ -1738,5 +1751,24 @@
 
     <h2>Eyebrow utility (opt-in typography)</h2>
     <p class="neuwo-eyebrow">Kicker label</p>
+    <script type="module">
+      const root = document.documentElement;
+      const follow = (frame) => {
+        const target = frame.contentDocument?.documentElement;
+        if (!target) return;
+        const theme = root.dataset.neuwoTheme;
+        if (theme) target.dataset.neuwoTheme = theme;
+        else delete target.dataset.neuwoTheme;
+      };
+      const frames = [...document.querySelectorAll('iframe[src="iframes/sidebar.html"], iframe[src="iframes/menu-narrow.html"]')];
+      for (const frame of frames) {
+        frame.addEventListener("load", () => follow(frame));
+        follow(frame);
+      }
+      new MutationObserver(() => frames.forEach(follow)).observe(root, {
+        attributes: true,
+        attributeFilter: ["data-neuwo-theme"],
+      });
+    </script>
   </body>
 </html>
