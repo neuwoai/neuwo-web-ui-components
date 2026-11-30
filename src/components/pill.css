@@ -1,0 +1,41 @@
+:is(.neuwo-segmented) {
+  position: relative;
+  display: inline-flex;
+  gap: 0.125rem;
+  padding: var(--neuwo-space-1);
+  border: 1px solid var(--neuwo-glass-border);
+  border-radius: var(--neuwo-radius-full);
+  background: var(--neuwo-glass-bg-light);
+}
+
+:is(.neuwo-segmented__option) {
+  position: relative;
+  z-index: 1;
+  padding: var(--neuwo-space-1) var(--neuwo-space-4);
+  border: none;
+  background: transparent;
+  border-radius: var(--neuwo-radius-full);
+  font-family: var(--neuwo-font-text);
+  font-size: var(--neuwo-font-size-xs);
+  font-weight: var(--neuwo-font-weight-semibold);
+  color: var(--neuwo-color-text-muted);
+  cursor: pointer;
+  transition: color var(--neuwo-transition-fast);
+  white-space: nowrap;
+  /* A button's own text defaults, which the light reset would hand over to the page's. */
+  text-align: center;
+  text-transform: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-indent: 0;
+  text-shadow: none;
+  font-style: normal;
+  font-variant: normal;
+  line-height: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.neuwo-segmented__option) {
+    transition: none;
+  }
+}

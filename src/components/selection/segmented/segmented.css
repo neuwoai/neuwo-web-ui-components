@@ -2,16 +2,6 @@ neuwo-segmented:not([hidden]) {
   display: inline-flex;
 }
 
-.neuwo-segmented {
-  position: relative;
-  display: inline-flex;
-  gap: 0.125rem;
-  padding: var(--neuwo-space-1);
-  border: 1px solid var(--neuwo-glass-border);
-  border-radius: var(--neuwo-radius-full);
-  background: var(--neuwo-glass-bg-light);
-}
-
 /* Shown once a pick places it, from display: none, so its first position never slides in from the corner. */
 .neuwo-segmented__indicator {
   position: absolute;
@@ -27,32 +17,6 @@ neuwo-segmented:not([hidden]) {
 
 .neuwo-segmented__indicator[data-neuwo-placed] {
   display: block;
-}
-
-.neuwo-segmented__option {
-  position: relative;
-  z-index: 1;
-  padding: var(--neuwo-space-1) var(--neuwo-space-4);
-  border: none;
-  background: transparent;
-  border-radius: var(--neuwo-radius-full);
-  font-family: var(--neuwo-font-text);
-  font-size: var(--neuwo-font-size-xs);
-  font-weight: var(--neuwo-font-weight-semibold);
-  color: var(--neuwo-color-text-muted);
-  cursor: pointer;
-  transition: color var(--neuwo-transition-fast);
-  white-space: nowrap;
-  /* A button's own text defaults, which the light reset would hand over to the page's. */
-  text-align: center;
-  text-transform: none;
-  letter-spacing: normal;
-  word-spacing: normal;
-  text-indent: 0;
-  text-shadow: none;
-  font-style: normal;
-  font-variant: normal;
-  line-height: normal;
 }
 
 .neuwo-segmented__option:not([aria-checked="true"]):not(:disabled):hover {
@@ -114,8 +78,7 @@ neuwo-segmented:not([hidden]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .neuwo-segmented__indicator,
-  .neuwo-segmented__option {
+  .neuwo-segmented__indicator {
     transition: none;
   }
 }
