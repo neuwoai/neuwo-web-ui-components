@@ -15,8 +15,16 @@ export function SiteSidebar() {
       }}
     >
       <Link slot="brand" href="/">
-        <neuwo-logo variant="bg-dark" />
+        <neuwo-logo />
       </Link>
+      <neuwo-theme-switch
+        slot="actions"
+        onchange={(event) => {
+          try {
+            localStorage.setItem("neuwo-theme", event.currentTarget.value);
+          } catch {}
+        }}
+      />
       <neuwo-nav-item href="/">Sign Up</neuwo-nav-item>
       <neuwo-nav-section label="Layout">
         <neuwo-nav-item href="/second">Second Page</neuwo-nav-item>

@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try { const theme = localStorage.getItem("neuwo-theme"); if (theme === "dark" || theme === "light" || theme === "auto") document.documentElement.dataset.neuwoTheme = theme; } catch {}</script>
     <link rel="icon" href="data:,">
     <title>{{ title }}</title>
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/neuwo/fonts/noto-sans-variable.woff2">
@@ -17,7 +18,8 @@
     </div>
     <div class="shell">
       <neuwo-sidebar current="{{ page.url }}" remember>
-        <a slot="brand" href="/"><neuwo-logo variant="bg-dark"></neuwo-logo></a>
+        <a slot="brand" href="/"><neuwo-logo></neuwo-logo></a>
+        <neuwo-theme-switch slot="actions" onchange="try { localStorage.setItem('neuwo-theme', event.currentTarget.value) } catch {}"></neuwo-theme-switch>
         <neuwo-nav-item href="/">Sign Up</neuwo-nav-item>
         <neuwo-nav-section label="Layout">
           <neuwo-nav-item href="/second/">Second Page</neuwo-nav-item>

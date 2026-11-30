@@ -101,6 +101,8 @@ These files carry the library's setup.
 - [src/page.css](src/page.css) lays the form out, and puts the sidebar beside the page from 48rem and above it below,
   using the library's spacing tokens.
 
+The theme switch sits in the sidebar's `actions` slot. An inline `onchange` stores the pick under `neuwo-theme`, and a one-line script in `<head>`, before the stylesheets, sets `data-neuwo-theme` on `<html>` from it, so a stored Light never flashes dark. Nothing stored means dark, as without JavaScript.
+
 ## Copying it
 
 Take the whole folder, without `node_modules/` and `_site/`. Nothing in it points outside its own folder. The example

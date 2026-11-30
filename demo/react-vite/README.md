@@ -77,6 +77,8 @@ These files carry the library's setup.
 - Misspell an attribute value, such as `variant="bg-darkk"` on the logo in [src/App.tsx](src/App.tsx), and
   `npm run build` fails with a type error that names the allowed values.
 
+The header holds the logo and the theme switch. Its lowercase `onchange` prop stores the pick under `neuwo-theme` (React's `onChange` would fire twice on this element), and a one-line script in `index.html`'s `<head>`, before the stylesheets, sets `data-neuwo-theme` on `<html>` from it, so a stored Light never flashes dark. No React state holds the theme. Nothing stored means dark, as without JavaScript.
+
 ## Copying it
 
 Take the whole folder, without `node_modules/` and `dist/`. Nothing in it points outside its own folder. The example

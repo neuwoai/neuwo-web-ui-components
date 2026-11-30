@@ -10,6 +10,16 @@
   block-size: 100%;
 }
 
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--neuwo-space-4);
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: var(--neuwo-space-6) var(--neuwo-space-4) 0;
+}
+
 .page {
   max-inline-size: 64rem;
   margin-inline: auto;

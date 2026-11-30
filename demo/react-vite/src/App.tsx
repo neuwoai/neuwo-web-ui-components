@@ -7,8 +7,17 @@ export default function App() {
       <div className="background">
         <div className="neuwo-background__gradient" />
       </div>
+      <header className="site-header">
+        <neuwo-logo />
+        <neuwo-theme-switch
+          onchange={(event) => {
+            try {
+              localStorage.setItem("neuwo-theme", event.currentTarget.value);
+            } catch {}
+          }}
+        />
+      </header>
       <main className="page">
-        <neuwo-logo variant="bg-dark" />
         <h1>Neuwo with React and Vite</h1>
         <p>
           Two sign-up forms built from the library's elements. The first keeps its values in React state; the second
