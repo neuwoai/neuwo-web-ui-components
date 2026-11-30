@@ -51,7 +51,7 @@
       code {
         font-family: ui-monospace, monospace;
         font-size: 0.9em;
-        color: var(--neuwo-color-blue-ink);
+        color: var(--neuwo-color-blue-light);
       }
 
       .demo-row {
@@ -73,7 +73,7 @@
       .demo-row__meta b {
         display: block;
         font-weight: var(--neuwo-font-weight-normal);
-        color: var(--neuwo-color-blue-ink);
+        color: var(--neuwo-color-blue-light);
       }
 
       .demo-row__sample {
@@ -93,6 +93,13 @@
         white-space: normal;
         overflow: visible;
         max-width: 34rem;
+      }
+
+      @supports (color: light-dark(red, red)) {
+        code,
+        .demo-row__meta b {
+          color: light-dark(var(--neuwo-color-blue-ink), var(--neuwo-color-blue-light));
+        }
       }
 
       @media (max-width: 40rem) {
