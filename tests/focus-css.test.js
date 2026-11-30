@@ -56,7 +56,7 @@ describe("focus recipe", () => {
   it("rings a focused button 1px clear of its edge: a solid blue line, a short blur, then the 20% band", () => {
     const tokens = read("src/foundation/tokens.css");
     expect(tokens).toContain(
-      "--neuwo-shadow-focus-ring: 0 0 0 1px var(--neuwo-color-blue), 0 0 2px 1px color-mix(in srgb, var(--neuwo-color-blue) 60%, transparent), 0 0 0 4px var(--neuwo-tint-blue-20);",
+      "--neuwo-shadow-focus-ring: 0 0 0 1px var(--neuwo-color-blue-ink), 0 0 2px 1px color-mix(in srgb, var(--neuwo-color-blue-ink) 60%, transparent), 0 0 0 4px var(--neuwo-tint-blue-20);",
     );
     expect(tokens).toContain("--neuwo-shadow-focus-ring-offset: 1px;");
   });

@@ -73,7 +73,7 @@ describe("shimmer keyframes", () => {
 describe("status colour tokens", () => {
   const tokens = tokensOf(tokensCss);
   const HUE = { success: 131.692, info: 217.1, warning: 80.297, error: 25.21 };
-  const STEPS = ["400", "550", "700", "800", "900"];
+  const STEPS = ["400", "500", "550", "700", "800", "900"];
   /** @param {string} name */
   const parts = (name) => {
     const [, l, c, h] = tokens.get(name).match(/^oklch\((\d+(?:\.\d+)?)% (\d\.\d{3}) (\d+(?:\.\d+)?)\)$/);
@@ -84,7 +84,7 @@ describe("status colour tokens", () => {
   /** @param {string} status */
   const named = (status) => [...tokens.keys()].filter((name) => name === `--neuwo-color-${status}` || name.startsWith(`--neuwo-color-${status}-`));
 
-  it("gives each status exactly the steps 400, 550, 700, 800 and 900, and no unnumbered base", () => {
+  it("gives each status exactly the steps 400, 500, 550, 700, 800 and 900, and no unnumbered base", () => {
     for (const status of Object.keys(HUE)) {
       expect(named(status), status).toEqual(STEPS.map((step) => `--neuwo-color-${status}-${step}`));
     }
