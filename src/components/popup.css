@@ -6,7 +6,6 @@
   border: 1px solid var(--neuwo-glass-border);
   border-radius: var(--neuwo-radius-lg);
   box-shadow: var(--neuwo-shadow-xl);
-  color-scheme: dark;
 }
 
 :is(.neuwo-combobox__popup, .neuwo-menu):popover-open {

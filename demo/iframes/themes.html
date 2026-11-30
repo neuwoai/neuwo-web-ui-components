@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neuwo Web UI Library: Themes</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/dist/neuwo.css" />
+    <script>
+      const theme = new URLSearchParams(location.search).get("theme");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.neuwoTheme = theme;
+    </script>
+    <style>
+      body {
+        margin: 0;
+        padding: var(--neuwo-space-6);
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--neuwo-space-4);
+        max-inline-size: 40rem;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--neuwo-space-3);
+      }
+
+      .row > neuwo-input {
+        inline-size: 12rem;
+      }
+    </style>
+    <script type="module" src="/dist/neuwo.js"></script>
+  </head>
+  <body class="neuwo-body">
+    <div class="stack">
+      <neuwo-logo variant="bg-dark" label="Neuwo Web UI Library"></neuwo-logo>
+      <h1>Themes Sampler</h1>
+      <p>Body text with a <a href="#">link</a> and some <span style="color: var(--neuwo-color-text-muted)">muted text</span>.</p>
+      <div class="row">
+        <neuwo-button variant="solid">Solid</neuwo-button>
+        <neuwo-button variant="outline">Outline</neuwo-button>
+        <neuwo-button variant="glass">Glass</neuwo-button>
+        <neuwo-button variant="outline" menu="themes-menu">Menu</neuwo-button>
+      </div>
+      <neuwo-menu id="themes-menu">
+        <neuwo-menu-item value="one">First Item</neuwo-menu-item>
+        <neuwo-menu-item value="two">Second Item</neuwo-menu-item>
+      </neuwo-menu>
+      <div class="row">
+        <neuwo-badge variant="blue">Blue</neuwo-badge>
+        <neuwo-badge variant="green">Green</neuwo-badge>
+        <neuwo-status-dot variant="blue"></neuwo-status-dot>
+        <neuwo-status-dot variant="green"></neuwo-status-dot>
+      </div>
+      <div class="row">
+        <neuwo-input name="plain" label="Name" value="Ada"></neuwo-input>
+        <neuwo-input name="bad" label="Email" value="ada" error="Enter a full address"></neuwo-input>
+      </div>
+      <div class="row">
+        <neuwo-checkbox checked>Checkbox</neuwo-checkbox>
+        <neuwo-toggle checked>Toggle</neuwo-toggle>
+        <neuwo-segmented name="view" label="View" value="visual">
+          <option value="visual">Visual</option>
+          <option value="json">JSON</option>
+        </neuwo-segmented>
+      </div>
+      <div class="neuwo-markdown">
+        <div class="neuwo-callout neuwo-callout--info"><span class="neuwo-callout__title">Note</span><p>An info callout with <code>inline code</code>.</p></div>
+        <div class="neuwo-callout neuwo-callout--tip"><span class="neuwo-callout__title">Tip</span><p>A tip callout.</p></div>
+        <div class="neuwo-callout neuwo-callout--warning"><span class="neuwo-callout__title">Warning</span><p>A warning callout.</p></div>
+        <div class="neuwo-callout neuwo-callout--danger"><span class="neuwo-callout__title">Danger</span><p>A danger callout.</p></div>
+      </div>
+      <neuwo-notice position="static" dismissible dismiss-label="Close">
+        <span slot="title">A notice for the visitor</span>
+      </neuwo-notice>
+    </div>
+  </body>
+</html>

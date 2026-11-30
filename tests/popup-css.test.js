@@ -20,7 +20,6 @@ describe("popup.css recipe", () => {
       "var(--neuwo-radius-lg)",
       "var(--neuwo-shadow-xl)",
       "var(--neuwo-space-2)",
-      "color-scheme: dark",
     ]) {
       expect(panel).toContain(value);
     }

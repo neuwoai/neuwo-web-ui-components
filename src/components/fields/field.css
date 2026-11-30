@@ -37,7 +37,6 @@ neuwo-combobox:not([hidden]) {
   border: 1px solid var(--neuwo-glass-border);
   border-radius: var(--neuwo-radius-lg);
   color: var(--neuwo-color-text);
-  color-scheme: dark; /* native spinners (neuwo-input[type=number]) render dark, not white */
   font-family: var(--neuwo-font-text);
   font-size: var(--neuwo-font-size-base);
   transition: border-color var(--neuwo-transition-fast), box-shadow var(--neuwo-transition-fast);

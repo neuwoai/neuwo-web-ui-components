@@ -36,12 +36,12 @@ describe("colour token fallbacks", () => {
     expect(colourFallbackCss(":root {\n  --neuwo-c: light-dark(oklch(100% 0 0), oklch(0% 0 0));\n}\n")).toContain("--neuwo-c: #000000;");
   });
 
-  it("give every token built from oklch() or color-mix() a value with neither in it", () => {
-    const built = [...tokens].filter(([, value]) => /(oklch|color-mix)\(/.test(value)).map(([name]) => name);
+  it("give every token built from oklch(), color-mix() or light-dark() a value with none of them in it", () => {
+    const built = [...tokens].filter(([, value]) => /(oklch|color-mix|light-dark)\(/.test(value)).map(([name]) => name);
     expect(built.length).toBeGreaterThan(0);
     for (const name of built) {
       expect(fallback(name), name).toBeDefined();
-      expect(fallback(name), name).not.toMatch(/oklch|color-mix|var\(/);
+      expect(fallback(name), name).not.toMatch(/oklch|color-mix|light-dark|var\(/);
     }
     expect([...block.matchAll(/^ {4}(--neuwo-[\w-]+):/gm)].map(([, name]) => name)).toEqual(built);
   });

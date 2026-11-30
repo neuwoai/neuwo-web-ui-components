@@ -1,0 +1,171 @@
+import { describe, expect, it } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { inHex, resolve, tokensOf, MARKER } from "../scripts/colour-fallback.js";
+import { contrast } from "./fixtures/contrast.js";
+import { distFile } from "./setup/dist.js";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const tokensCss = readFileSync(join(root, "src/foundation/tokens.css"), "utf8");
+const before = tokensOf(readFileSync(join(root, "tests/fixtures/dark-tokens-before.css"), "utf8"));
+const now = tokensOf(tokensCss);
+
+/** @param {string} name @returns {[string, string]} */
+function arms(name) {
+  const value = now.get(name) ?? "";
+  const inner = /^light-dark\(([\s\S]*)\)$/.exec(value)?.[1];
+  if (inner === undefined) throw new Error(`${name} is not themed: ${value}`);
+  let depth = 0;
+  for (let i = 0; i < inner.length; i++) {
+    if (inner[i] === "(") depth++;
+    else if (inner[i] === ")") depth--;
+    else if (inner[i] === "," && depth === 0) return [inner.slice(0, i).trim(), inner.slice(i + 1).trim()];
+  }
+  throw new Error(`no two arms in ${value}`);
+}
+
+/** @param {string} name */
+const light = (name) => resolve(now.get(name) ?? "", now, "light");
+/** @param {string} name */
+const dark = (name) => resolve(now.get(name) ?? "", now, "dark");
+
+/** @param {string} colour @returns {{ l: number, c: number, h: number, a: number } | null} */
+function parts(colour) {
+  const match = /^oklch\(([\d.]+)% ([\d.]+) ([\d.]+|none)(?: \/ ([\d.]+))?\)$/.exec(colour);
+  if (!match) return null;
+  return { l: Number(match[1]), c: Number(match[2]), h: match[3] === "none" ? 0 : Number(match[3]), a: match[4] === undefined ? 1 : Number(match[4]) };
+}
+
+const LIGHT_VALUES = {
+  "--neuwo-color-body-bg": "oklch(98.1% 0.006 266.826)",
+  "--neuwo-color-surface-solid": "oklch(100% 0 0)",
+  "--neuwo-color-header-solid-bg": "oklch(98.1% 0.006 266.826 / 0.95)",
+  "--neuwo-color-text": "oklch(29.6% 0.0198 252.894)",
+  "--neuwo-color-text-muted": "oklch(43.3% 0.0351 256.788)",
+  "--neuwo-color-heading": "oklch(18.3% 0.0069 247.896)",
+  "--neuwo-glass-bg": "oklch(100% 0 0 / 0.6)",
+  "--neuwo-glass-bg-light": "oklch(100% 0 0 / 0.4)",
+  "--neuwo-glass-border": "oklch(43.3% 0.0351 256.788 / 0.12)",
+  "--neuwo-glass-border-hover": "oklch(43.3% 0.0351 256.788 / 0.22)",
+  "--neuwo-color-grid-line": "oklch(43.3% 0.0351 256.788 / 0.08)",
+  "--neuwo-color-grid-line-light": "oklch(43.3% 0.0351 256.788 / 0.06)",
+  "--neuwo-color-shimmer": "oklch(18.3% 0.0069 247.896 / 0.25)",
+  "--neuwo-color-overlay": "oklch(18.3% 0.0069 247.896)",
+  "--neuwo-color-code-bg": "oklch(93.3% 0.031 262.51)",
+  "--neuwo-color-accent-mute": "oklch(88.7% 0.0368 260.031)",
+};
+
+describe("theme tokens", () => {
+  it("keeps every token's dark value", () => {
+    for (const [name, value] of before) {
+      if (/(oklch|color-mix)\(/.test(value)) expect(inHex(now.get(name) ?? "", now), name).toBe(inHex(value, before));
+      else expect(now.get(name), name).toBe(value);
+    }
+  });
+
+  it("writes each themed light value as the table gives it", () => {
+    for (const [name, value] of Object.entries(LIGHT_VALUES)) expect(arms(name)[0], name).toBe(value);
+  });
+
+  it("gives the neutrals the dark contrast on the light page", () => {
+    for (const name of ["--neuwo-color-text", "--neuwo-color-text-muted", "--neuwo-color-heading"]) {
+      const onLight = contrast(light(name), light("--neuwo-color-body-bg"));
+      const onDark = contrast(dark(name), dark("--neuwo-color-body-bg"));
+      expect(Math.abs(onLight - onDark), name).toBeLessThanOrEqual(0.05);
+    }
+  });
+
+  it("keeps each themed colour's hue", () => {
+    let checked = 0;
+    for (const [name, value] of now) {
+      if (!value.startsWith("light-dark(") || /\d\s[\d.]+rem/.test(value)) continue;
+      const [a, b] = arms(name).map(parts);
+      if (!a || !b || a.c === 0 || b.c === 0) continue;
+      checked++;
+      expect(a.h, name).toBeCloseTo(b.h, 3);
+      expect(a.c, name).toBeLessThanOrEqual(b.c);
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it("keeps raised surfaces above the page and the code chip and accent mute at their dark contrast", () => {
+    for (const scheme of ["light", "dark"]) {
+      const pick = (/** @type {string} */ name) => resolve(now.get(name) ?? "", now, /** @type {"light" | "dark"} */ (scheme));
+      const page = pick("--neuwo-color-body-bg");
+      expect(contrast(pick("--neuwo-color-surface-solid"), { r: 0, g: 0, b: 0, a: 1 }) > contrast(page, { r: 0, g: 0, b: 0, a: 1 }), scheme).toBe(true);
+    }
+    const page = light("--neuwo-color-body-bg");
+    const darkPage = dark("--neuwo-color-body-bg");
+    for (const name of ["--neuwo-color-code-bg", "--neuwo-color-accent-mute"]) {
+      expect(Math.abs(contrast(light(name), page) - contrast(dark(name), darkPage)), name).toBeLessThanOrEqual(0.01);
+      expect(contrast(light(name), { r: 0, g: 0, b: 0, a: 1 }), name).toBeLessThan(contrast(page, { r: 0, g: 0, b: 0, a: 1 }));
+    }
+  });
+
+  it("keeps translucent layers at their alpha", () => {
+    const names = ["--neuwo-glass-bg", "--neuwo-glass-bg-light", "--neuwo-glass-border", "--neuwo-glass-border-hover", "--neuwo-color-grid-line", "--neuwo-color-grid-line-light", "--neuwo-color-shimmer"];
+    for (const name of names) {
+      const [a, b] = arms(name).map(parts);
+      expect(a?.a, name).toBeDefined();
+      expect(a?.a, name).toBe(b?.a);
+    }
+  });
+
+  it("draws light shadows in the page's hue at a third of the dark alpha", () => {
+    for (const size of ["sm", "md", "lg", "xl"]) {
+      const name = `--neuwo-shadow-${size}`;
+      const darkAlpha = Number(/oklch\(0% 0 none \/ ([\d.]+)\)/.exec(before.get(name) ?? "")?.[1]);
+      const lightAlpha = Math.round((darkAlpha / 3) * 1000) / 1000;
+      const geometry = (before.get(name) ?? "").replace(/ oklch\(.*$/, "");
+      expect(now.get(name), name).toBe(`${geometry} light-dark(oklch(25% 0.03 266.826 / ${lightAlpha}), oklch(0% 0 none / ${darkAlpha}))`);
+    }
+  });
+
+  it("makes the overlay and the shimmer of the heading ink in light", () => {
+    expect(arms("--neuwo-color-overlay")[0]).toBe(arms("--neuwo-color-heading")[0]);
+    expect(arms("--neuwo-color-overlay")[1]).toBe("var(--neuwo-color-white)");
+    expect(arms("--neuwo-color-shimmer")[0]).toBe(`${arms("--neuwo-color-heading")[0].replace(")", "")} / 0.25)`);
+  });
+
+  it("sets on-brand to white without theming it", () => {
+    expect(now.get("--neuwo-color-on-brand")).toBe("var(--neuwo-color-white)");
+  });
+
+  it("switches with zero specificity, the attribute after it, light and auto behind light-dark()", () => {
+    const squashed = tokensCss.replace(/\s+/g, " ");
+    const order = [
+      ":where(:root) { color-scheme: dark; }",
+      '[data-neuwo-theme="dark"] { color-scheme: dark; }',
+      "@supports (color: light-dark(red, red)) { " + '[data-neuwo-theme="light"] { color-scheme: light; } ' + '[data-neuwo-theme="auto"] { color-scheme: light dark; } }',
+    ].map((rule) => squashed.indexOf(rule));
+    expect(order.every((at) => at > -1), String(order)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it("declares color-scheme only in the switch and forced-colors blocks, and never prefers-color-scheme", () => {
+    const sheets = readdirSync(join(root, "src"), { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".css") && /^(components|foundation)/.test(file));
+    expect(sheets.length).toBeGreaterThan(10);
+    for (const sheet of sheets) {
+      const css = readFileSync(join(root, "src", sheet), "utf8");
+      const outside = css.replace(/@media \(forced-colors: active\) \{(?:[^{}]|\{[^{}]*\})*\}/g, "");
+      expect(css, sheet).not.toContain("prefers-color-scheme");
+      const count = outside.match(/color-scheme/g)?.length ?? 0;
+      expect(count, sheet).toBe(sheet.endsWith("foundation/tokens.css") ? 4 : 0);
+    }
+  });
+
+  it("gives every token holding light-dark() a fallback line", () => {
+    const block = tokensCss.slice(tokensCss.indexOf(MARKER));
+    const themed = [...now].filter(([, value]) => value.includes("light-dark(")).map(([name]) => name);
+    expect(themed.length).toBeGreaterThan(15);
+    for (const name of themed) expect(block, name).toMatch(new RegExp(`^ {4}${name}:`, "m"));
+    expect(block.slice(block.indexOf("  :root {"))).not.toContain("light-dark(");
+  });
+
+  it("ships the light neutrals in the built sheets", () => {
+    for (const sheet of ["neuwo.css", "neuwo-components.css"]) {
+      expect(readFileSync(distFile(sheet), "utf8"), sheet).toContain("light-dark(oklch(98.1% 0.006 266.826)");
+    }
+  });
+});

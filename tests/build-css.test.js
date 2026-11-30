@@ -32,6 +32,11 @@ describe("combined stylesheets", () => {
     expect(components().trimStart()).toMatch(/^(\/\*[\s\S]*?\*\/\s*)?:root \{ --neuwo-components: 1; \}/);
   });
 
+  it("carries the light neutrals", () => {
+    expect(components()).toContain("light-dark(oklch(98.1% 0.006 266.826)");
+    expect(readFileSync(distFile("neuwo.css"), "utf8")).toContain("light-dark(oklch(98.1% 0.006 266.826)");
+  });
+
   it("declares the font faces before the first token", () => {
     const css = components();
     expect(css.indexOf("@font-face")).toBeGreaterThan(-1);
