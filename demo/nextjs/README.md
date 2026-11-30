@@ -108,7 +108,7 @@ These files carry the library's setup.
 - Misspell an attribute value, such as `type="submitt"` on the button in [app/uncontrolled-sign-up.tsx](app/uncontrolled-sign-up.tsx),
   and `npm run build` fails with a type error that names the allowed values.
 
-The theme switch sits in the sidebar's `actions` slot. Its lowercase `onchange` prop stores the pick under `neuwo-theme` (React's `onChange` would fire twice on this element), and a one-line script in `<head>`, before the stylesheets, sets `data-neuwo-theme` on `<html>` from it, so a stored Light never flashes dark. `<html>` carries `suppressHydrationWarning` because that script changes it before React hydrates. No React state holds the theme. Nothing stored means dark, as without JavaScript.
+The theme switch sits in the sidebar's `after-nav` slot, under the nav in the column and inside the menu on a phone. Its lowercase `onchange` prop stores the pick under `neuwo-theme` (React's `onChange` would fire twice on this element), and a one-line script in `<head>`, before the stylesheets, sets `data-neuwo-theme` on `<html>` from it, so a stored Light never flashes dark. `<html>` carries `suppressHydrationWarning` because that script changes it before React hydrates. No React state holds the theme. Nothing stored means dark, as without JavaScript.
 
 ## Copying it
 

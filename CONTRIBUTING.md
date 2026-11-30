@@ -145,20 +145,21 @@ unless `--keep` is given, and exits 130.
   `current` does; the check reads the page until they are, so the failure names the last state it read. On the way
   back they must stay open, which the sections' keep-open guard does. A check that
   fails after the tab logged an error names the messages beside the failed step.
-- `themeStored`, `themeNoScript` and `themeRemember`: on the four example targets, each in a new tab at 390px, where
-  the sidebar's bar shows its actions and the theme switch in them. `themeStored` stores `light` under `neuwo-theme`
-  before each document loads and reads the page at every animation frame from the first until the switch shows: each
-  frame must have `data-neuwo-theme="light"` on `<html>` and the light body, `rgb(247, 249, 253)`, and in the first
-  frame the switch shows in, which on the Vite example comes a few frames later, since React renders it on the
-  client, its indicator must be the brand blue, `rgb(10, 165, 195)`, and sit under Light. The page must not shift;
-  Firefox reports no layout shifts, so it is `n/a` there. A computed `oklch()` or `light-dark()` colour reads back as
-  `oklch()` or `color()`, so the theme checks paint each colour onto a canvas and compare the pixel, 1 apart per
-  channel at most. `themeNoScript` stores `light`, turns JavaScript off and requires no attribute on `<html>` and the
-  dark body, `rgb(8, 13, 26)`; it is `n/a` in Firefox, like `noScript`. `themeRemember` starts with nothing stored
-  and a dark page, clicks Light, which must set the attribute, the light body and the stored value, then reloads and
-  reads the frames as `themeStored` does. `example-vite-dev` injects the stylesheet from script, so its first frames
-  are unstyled and its page has no styles without JavaScript: there the three checks are `n/a`, though a styled frame
-  that is not light still fails `themeStored` and `themeRemember`.
+- `themeStored`, `themeNoScript` and `themeRemember`: on the four example targets, each in a new tab at 1280 by 800,
+  where the theme switch must show: one that measures 0 by 0 there fails `themeStored` and `themeRemember`, naming its
+  size. `themeStored` stores `light` under `neuwo-theme` before each document loads and reads the page at every
+  animation frame from the first until the switch shows: each frame must have `data-neuwo-theme="light"` on `<html>`
+  and the light body, `rgb(247, 249, 253)`, and in the first frame the switch shows in, which on the Vite example
+  comes a few frames later, since React renders it on the client, its indicator must be the brand blue,
+  `rgb(10, 165, 195)`, and sit under Light. The page must not shift; Firefox reports no layout shifts, so it is `n/a`
+  there. A computed `oklch()` or `light-dark()` colour reads back as `oklch()` or `color()`, so the theme checks paint each
+  colour onto a canvas and compare the pixel, 1 apart per channel at most. `themeNoScript` stores `light`, turns
+  JavaScript off and requires no attribute on `<html>` and the dark body, `rgb(8, 13, 26)`; it is `n/a` in Firefox,
+  like `noScript`. `themeRemember` starts with nothing stored and a dark page, clicks Light, which must set the
+  attribute, the light body and the stored value, then reloads and reads the frames as `themeStored` does.
+  `example-vite-dev` injects the stylesheet from script, so its first frames are unstyled and its page has no styles
+  without JavaScript: there the three checks are `n/a`, though a styled frame that is not light still fails
+  `themeStored` and `themeRemember`.
 - `interactConsole`: on a target that interacts with its page (`demo`, `next-dev`, `next-prod`,
   `vite`, `example-eleventy`, `example-next`, `example-vite` and `example-vite-dev`), the `console` check again, over the whole
   interaction from its own page load to its last step, so an error raised while the forms are

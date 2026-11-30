@@ -18,7 +18,7 @@ export function SiteSidebar() {
         <neuwo-logo />
       </Link>
       <neuwo-theme-switch
-        slot="actions"
+        slot="after-nav"
         onchange={(event) => {
           try {
             localStorage.setItem("neuwo-theme", event.currentTarget.value);

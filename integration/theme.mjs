@@ -10,7 +10,6 @@ import { VIEWPORT, inTab, layoutShift, poll, ready } from "./checks.mjs";
 /** @typedef {"dark" | "light" | "auto"} Theme */
 
 const NAVIGATION_TIMEOUT = 60_000;
-const PHONE = { width: 390, height: 800 };
 const FRAME_LIMIT = 600;
 const DARK_BODY = [8, 13, 26];
 const LIGHT_BODY = [247, 249, 253];
@@ -109,11 +108,20 @@ const attribute = (theme) => (theme === null ? "no data-neuwo-theme" : `data-neu
 /** @param {ThemeState} state */
 const describePage = (state) => `<html> has ${attribute(state.theme)}, the body is ${css(state.body)}`;
 
+/** @param {ThemeState} state */
+const describeSwitchBox = (state) => {
+  if (!state.indicator) return "the theme switch is not in the page";
+  if (!state.indicator.light) return `the theme switch measures 0 by 0 at ${VIEWPORT.width}px`;
+  return state.indicator.box ? "the theme switch shows" : "the theme switch shows no selected segment";
+};
+
 /** @param {{ src: string | null, theme: string | null, body: Pixel | null }[]} frames */
 const describeFrames = (frames) => frames.map((frame) => `${frame.src} has ${attribute(frame.theme)} and the body ${css(frame.body)}`).join("; ") || "no such iframe";
 
 /** @type {Reading<ThemeState>} */
 const PAGE = { read: readTheme, describe: describePage };
+/** @type {Reading<ThemeState>} */
+const SHOWN = { read: readTheme, describe: (state) => `${describePage(state)}; ${describeSwitchBox(state)}` };
 /** @type {Reading<ThemeState>} */
 const FOLLOW = { read: readTheme, describe: (state) => `${describePage(state)}; ${describeFrames(state.follow)}` };
 /** @type {Reading<ThemeState>} */
@@ -370,7 +378,7 @@ function judgeFrames(frames, cssFromScript) {
     if (frame.theme === "light" && (frame.styled ? near(frame.body, LIGHT_BODY) : cssFromScript)) continue;
     throw new Error(`at frame ${index + 1}${frame.styled ? "" : ", before the library's stylesheet applied,"} ${describePage(frame)}`);
   }
-  if (shown === -1) throw new Error(`the theme switch did not show in ${frames.length} frames`);
+  if (shown === -1) throw new Error(`${describeSwitchBox(frames.at(-1))} in all ${frames.length} frames`);
   const { indicator } = frames[shown];
   const middle = (box) => ({ x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 });
   const [at, light] = [middle(indicator.box), indicator.light && middle(indicator.light)];
@@ -411,7 +419,7 @@ async function firstFrames(tab, url, hydrated, reload) {
  */
 function stored(page, url, { hydrated, cssFromScript }) {
   return inTab(page, "themeStored", async (tab) => {
-    await tab.setViewport(PHONE);
+    await tab.setViewport(VIEWPORT);
     await tab.evaluateOnNewDocument(storeLight);
     const frames = await firstFrames(tab, url, hydrated, false);
     const outcome = judgeFrames(frames, cssFromScript);
@@ -437,7 +445,7 @@ function withoutScript(page, url, { cssFromScript }) {
       if (error instanceof UnsupportedOperation) return { status: "n/a", detail: `cannot disable JavaScript: ${error.message}` };
       throw error;
     }
-    await tab.setViewport(PHONE);
+    await tab.setViewport(VIEWPORT);
     await tab.goto(url, { waitUntil: "load", timeout: NAVIGATION_TIMEOUT });
     await tab.evaluate(storeLight);
     const response = await tab.reload({ waitUntil: "load", timeout: NAVIGATION_TIMEOUT });
@@ -458,12 +466,12 @@ function withoutScript(page, url, { cssFromScript }) {
  */
 function remember(page, url, { hydrated, cssFromScript }) {
   return inTab(page, "themeRemember", async (tab) => {
-    await tab.setViewport(PHONE);
+    await tab.setViewport(VIEWPORT);
     await tab.goto(url, { waitUntil: "load", timeout: NAVIGATION_TIMEOUT });
     await tab.evaluate(() => localStorage.removeItem("neuwo-theme"));
     await tab.reload({ waitUntil: "load", timeout: NAVIGATION_TIMEOUT });
     await ready(tab, hydrated);
-    await poll(tab, "with nothing stored", PAGE, (state) => state.stored === null && state.theme === null && near(state.body, DARK_BODY));
+    await poll(tab, "with nothing stored", SHOWN, (state) => state.stored === null && state.theme === null && near(state.body, DARK_BODY) && Boolean(state.indicator?.box));
     await tab.click(option("light"));
     const picked = await poll(tab, "a click on Light", PAGE, (state) => state.theme === "light" && near(state.body, LIGHT_BODY) && state.stored === "light");
     const outcome = judgeFrames(await firstFrames(tab, url, hydrated, true), cssFromScript);
@@ -473,9 +481,9 @@ function remember(page, url, { hydrated, cssFromScript }) {
 }
 
 /**
- * The theme checks for an example, each in a new tab at 390px, where the sidebar shows the switch in its bar: a stored
- * Light paints from the first frame with no layout shift, JavaScript off gives dark whatever is stored, and a Light
- * picked from the switch paints from the first frame after a reload.
+ * The theme checks for an example, each in a new tab at 1280 by 800, where the switch must show: a stored Light paints
+ * from the first frame with no layout shift, JavaScript off gives dark whatever is stored, and a Light picked from the
+ * switch paints from the first frame after a reload.
  * @param {import("puppeteer-core").Page} page
  * @param {string} url
  * @param {{ react: boolean, cssFromScript?: boolean }} options `react` when React renders the switch, so a click
