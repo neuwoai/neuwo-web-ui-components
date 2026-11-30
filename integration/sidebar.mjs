@@ -1,11 +1,13 @@
 import { UnsupportedOperation } from "puppeteer-core";
-import { VIEWPORT, judgeConsole, layoutShift, recordErrors, settle } from "./checks.mjs";
+import { VIEWPORT, inTab, judgeConsole, layoutShift, poll, ready, recordErrors } from "./checks.mjs";
 
 /** @typedef {import("./checks.mjs").CheckResult} CheckResult */
+/**
+ * @template T
+ * @typedef {import("./checks.mjs").Reading<T>} Reading
+ */
 
-const STEP_TIMEOUT = 5_000;
 const NAVIGATION_TIMEOUT = 60_000;
-const READY_TIMEOUT = 30_000;
 const PHONE = { width: 390, height: 800 };
 const NARROW = { width: 320, height: 800 };
 const SHORT = { width: VIEWPORT.width, height: 400 };
@@ -37,31 +39,6 @@ function closeMenu() {
 
 /** @param {{ entries: number, shown: number, nav: boolean, toggle: boolean, open: boolean }} state */
 const describe = (state) => `${state.shown} of ${state.entries} entries shown, the nav ${state.nav ? "shown" : "hidden"}, the toggle ${state.toggle ? "shown" : "hidden"}, the menu ${state.open ? "open" : "closed"}`;
-
-/**
- * What a step reads off the page, with its arguments, and how a failed step words the last reading.
- * @template T
- * @typedef {{ read: (...args: never[]) => T, args?: unknown[], describe: (state: T) => string }} Reading
- */
-
-/**
- * Reads the page until `accept` takes the reading, and fails the step with the last one after `STEP_TIMEOUT`.
- * @template T
- * @param {import("puppeteer-core").Page} page
- * @param {string} step
- * @param {Reading<T>} reading
- * @param {(state: T) => boolean} accept
- * @returns {Promise<T>}
- */
-async function poll(page, step, { read, args = [], describe }, accept) {
-  const deadline = Date.now() + STEP_TIMEOUT;
-  for (;;) {
-    const state = await page.evaluate(read, ...args);
-    if (accept(state)) return state;
-    if (Date.now() > deadline) throw new Error(`${step}: ${describe(state)}`);
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  }
-}
 
 /** @type {Reading<ReturnType<typeof readSidebar>>} */
 const SIDEBAR = { read: readSidebar, describe };
@@ -433,51 +410,6 @@ const describeNav = (state) =>
 const navState = (href = null) => ({ read: readNav, args: [href], describe: describeNav });
 
 /**
- * Waits until every element is defined and painted, and on a React page until React has hydrated the sidebar, so a
- * click reaches the app's `navigate` handler.
- * @param {import("puppeteer-core").Page} tab
- * @param {boolean} react
- */
-async function ready(tab, react) {
-  const problem = await tab.evaluate(settle, READY_TIMEOUT);
-  if (problem) throw new Error(problem);
-  if (!react) return;
-  await tab.waitForFunction(
-    () => {
-      const host = document.querySelector("neuwo-sidebar");
-      return Boolean(host) && Object.keys(host).some((key) => key.startsWith("__reactProps$"));
-    },
-    { timeout: READY_TIMEOUT },
-  );
-  await tab.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-}
-
-/**
- * Runs `steps` in a new tab of the page's context, which remembers nothing, and fails the check on anything the tab
- * logs, naming what it logged beside a step that threw. A step the browser cannot take makes the check n/a, unless
- * the tab logged something first.
- * @param {import("puppeteer-core").Page} page
- * @param {string} check
- * @param {(tab: import("puppeteer-core").Page) => Promise<string | Omit<CheckResult, "check">>} steps
- * @returns {Promise<CheckResult>}
- */
-async function inTab(page, check, steps) {
-  const tab = await page.browserContext().newPage();
-  const messages = recordErrors(tab);
-  try {
-    const outcome = await steps(tab);
-    if (messages.length) return { check, ...judgeConsole({ messages: [...messages] }) };
-    return { check, ...(typeof outcome === "string" ? { status: "pass", detail: outcome } : outcome) };
-  } catch (error) {
-    const logged = messages.length ? `; the tab logged ${judgeConsole({ messages: [...messages] }).detail}` : "";
-    if (error instanceof UnsupportedOperation && !logged) return { check, status: "n/a", detail: error.message };
-    return { check, status: "fail", detail: `${error.message}${logged}` };
-  } finally {
-    await tab.close().catch(() => {});
-  }
-}
-
-/**
  * At each width, opens the first section the page leaves closed, with the phone menu opened first, reloads, and
  * reads the reloaded page's buffered layout shifts: none, with the section open from the first paint.
  * @param {import("puppeteer-core").Page} page
@@ -491,7 +423,7 @@ function steady(page, url, react) {
     await tab.goto(url, { waitUntil: "load", timeout: NAVIGATION_TIMEOUT });
     for (const viewport of [VIEWPORT, PHONE]) {
       await tab.setViewport(viewport);
-      await ready(tab, react);
+      await ready(tab, react ? "neuwo-sidebar" : null);
       if (viewport === PHONE) {
         await tab.click(".neuwo-sidebar__toggle");
         await poll(tab, `opening the menu at ${PHONE.width}px`, navState(), (state) => state.menu);
@@ -501,7 +433,7 @@ function steady(page, url, react) {
       await tab.click(SUMMARY(label));
       const opened = await poll(tab, `a click on ${label} at ${viewport.width}px`, navState(), (state) => state.open.includes(label));
       await tab.reload({ waitUntil: "load", timeout: NAVIGATION_TIMEOUT });
-      await ready(tab, react);
+      await ready(tab, react ? "neuwo-sidebar" : null);
       const shift = await tab.evaluate(layoutShift);
       const after = await tab.evaluate(readNav, null);
       const lost = opened.open.filter((name) => !after.open.includes(name));
@@ -559,7 +491,7 @@ function clientNavigation(page, url) {
   return inTab(page, "sidebarClientNav", async (tab) => {
     await tab.setViewport(VIEWPORT);
     await tab.goto(url, { waitUntil: "load", timeout: NAVIGATION_TIMEOUT });
-    await ready(tab, true);
+    await ready(tab, "neuwo-sidebar");
     const start = await tab.evaluate(readNav, SECOND_PAGE);
     if (start.current.length !== 1) throw new Error(`at the start ${describeNav(start)}`);
     if (!start.around.length || start.around.every((label) => start.open.includes(label))) {

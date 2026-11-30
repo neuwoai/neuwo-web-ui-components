@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { checkMenus } from "../menus.mjs";
 import { serveStatic } from "../serve.mjs";
 import { checkSidebar } from "../sidebar.mjs";
+import { checkTheme } from "../theme.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const HOTPINK = "rgb(255, 105, 180)";
@@ -94,5 +95,6 @@ export async function interact(page, url) {
   const readout = await page.evaluate(() => ({ defined: Boolean(customElements.get("neuwo-range")), readout: document.getElementById("demo-views-value").value }));
   results.push(judgeReadout("readoutAfterDefinition", readout, true));
   results.push(...(await checkMenus(page)));
+  results.push(...(await checkTheme(page)));
   return results;
 }

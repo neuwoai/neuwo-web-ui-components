@@ -145,6 +145,20 @@ unless `--keep` is given, and exits 130.
   `current` does; the check reads the page until they are, so the failure names the last state it read. On the way
   back they must stay open, which the sections' keep-open guard does. A check that
   fails after the tab logged an error names the messages beside the failed step.
+- `themeStored`, `themeNoScript` and `themeRemember`: on the four example targets, each in a new tab at 390px, where
+  the sidebar's bar shows its actions and the theme switch in them. `themeStored` stores `light` under `neuwo-theme`
+  before each document loads and reads the page at every animation frame from the first until the switch shows: each
+  frame must have `data-neuwo-theme="light"` on `<html>` and the light body, `rgb(247, 249, 253)`, and in the first
+  frame the switch shows in, which on the Vite example comes a few frames later, since React renders it on the
+  client, its indicator must be the brand blue, `rgb(10, 165, 195)`, and sit under Light. The page must not shift;
+  Firefox reports no layout shifts, so it is `n/a` there. A computed `oklch()` or `light-dark()` colour reads back as
+  `oklch()` or `color()`, so the theme checks paint each colour onto a canvas and compare the pixel, 1 apart per
+  channel at most. `themeNoScript` stores `light`, turns JavaScript off and requires no attribute on `<html>` and the
+  dark body, `rgb(8, 13, 26)`; it is `n/a` in Firefox, like `noScript`. `themeRemember` starts with nothing stored
+  and a dark page, clicks Light, which must set the attribute, the light body and the stored value, then reloads and
+  reads the frames as `themeStored` does. `example-vite-dev` injects the stylesheet from script, so its first frames
+  are unstyled and its page has no styles without JavaScript: there the three checks are `n/a`, though a styled frame
+  that is not light still fails `themeStored` and `themeRemember`.
 - `interactConsole`: on a target that interacts with its page (`demo`, `next-dev`, `next-prod`,
   `vite`, `example-eleventy`, `example-next`, `example-vite` and `example-vite-dev`), the `console` check again, over the whole
   interaction from its own page load to its last step, so an error raised while the forms are
@@ -153,9 +167,9 @@ unless `--keep` is given, and exits 130.
 The harness also builds every example under `demo/` that has a `package.json`, from a copy with its
 library dependency pointed at the tarball. The `example-vite` target builds `demo/react-vite` with
 `npm run build` and serves `dist/`, and `example-vite-dev` runs it under `vite`; both run `console`
-and `singleCopy`, then `signUp`. The `example-next` target builds `demo/nextjs` and serves it with `next start`, behind the
-same network block as `next-prod`, and runs all five checks, then `signUp` and the sidebar checks. The `example-eleventy` target builds
-`demo/eleventy` with `npm run build`, serves `_site/`, and runs all five checks, then `signUp` on its one form and the sidebar checks. That check reads the examples' form contract: the `name` attributes
+and `singleCopy`, then `signUp` and the theme checks. The `example-next` target builds `demo/nextjs` and serves it with `next start`, behind the
+same network block as `next-prod`, and runs all five checks, then `signUp`, the sidebar checks and the theme checks. The `example-eleventy` target builds
+`demo/eleventy` with `npm run build`, serves `_site/`, and runs all five checks, then `signUp` on its one form, the sidebar checks and the theme checks. The `signUp` check reads the examples' form contract: the `name` attributes
 `email` and `updates`, the `type="submit"` `neuwo-button`, and a `neuwo-notice` inside the form, so
 changing any of those means changing `integration/sign-up.mjs`. Each example keeps the
 `package-lock.json` a real project would, with the published library in it; the runner points the
@@ -216,6 +230,27 @@ sets a viewport the browser cannot set is `n/a`.
   it with the library already defined, and Reference must open from storage again. It fails unless
   `sidebarRemember` passed.
 - `sidebarRememberConsole`: the `console` check over that tab, from its first load to its last step.
+
+Last on `demo/index.html`, `integration/theme.mjs` runs the theme checks, reading colours as `themeStored` does. Each
+starts with no `data-neuwo-theme` on `<html>` and leaves the page so, with no emulated preference and the export menu
+closed.
+
+- `themeValues`: a click on Light, Auto and Dark in the switch at the top of the page sets `data-neuwo-theme` on
+  `<html>` to that value and makes the body light, `rgb(247, 249, 253)`, or dark, `rgb(8, 13, 26)`. Auto runs under an
+  emulated dark preference, and in Firefox, which cannot emulate one over WebDriver BiDi, under the browser's own.
+- `themeAuto`: with Auto picked, an emulated light preference turns the body light and a dark one turns it dark again,
+  in the same document. It is `n/a` in Firefox, which cannot emulate a preference.
+- `themePinned`: with no pick and after a click on each segment, the two Themes iframes keep `light` and `dark` on
+  their `<html>` and the light and the dark body.
+- `themeFollow`: with no pick and after a click on each segment, the sidebar and menu iframes carry the page's value,
+  or none, on their `<html>`, and their bodies have the page's body colour.
+- `themePopup`: in light, a click on the first Export button opens the export menu, a top-layer popover, with the
+  light surface, `rgb(255, 255, 255)`.
+- `themeKeys`: in a new tab, the demo loads once left to right and once with `dir="rtl"` on `<html>`. Light is set on
+  `<html>`, and the first Tab must focus Light's radio; End, Home and ArrowDown must then set the attribute and move
+  focus to Auto, Dark and Light, and the indicator, once it stops moving, must sit under the picked label, whose
+  place right to left is mirrored. The check requests animation frames while it waits, since headless Chromium
+  advances a transition only while it produces frames.
 
 The `next-dev` and `next-prod` targets run the app in `integration/apps/next` under `next dev`, and
 under `next build` then `next start`. Besides the five checks they run `forms` on the `Forms`

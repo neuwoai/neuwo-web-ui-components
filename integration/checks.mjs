@@ -8,6 +8,8 @@ export const VIEWPORT = { width: 1280, height: 800 };
 const HYDRATION = /hydrat|did not match|server rendered/i;
 const NAVIGATION_TIMEOUT = 60_000;
 const DEFINITION_TIMEOUT = 10_000;
+const STEP_TIMEOUT = 5_000;
+const READY_TIMEOUT = 30_000;
 // Only the button template holds this as a quoted literal; the standalone bundle's inlined CSS holds it as a selector.
 const MARKER = "neuwo-btn__spinner";
 
@@ -199,6 +201,77 @@ async function loadWithoutScript(context, url) {
 export function judgeConsole({ messages }) {
   if (messages.length === 0) return { status: "pass", detail: "" };
   return { status: "fail", detail: `${messages.length} message(s): ${messages.slice(0, 3).join("; ")}` };
+}
+
+/**
+ * What a step reads off the page, with its arguments, and how a failed step words the last reading.
+ * @template T
+ * @typedef {{ read: (...args: never[]) => T | Promise<T>, args?: unknown[], describe: (state: T) => string }} Reading
+ */
+
+/**
+ * Reads the page until `accept` takes the reading, and fails the step with the last one after `STEP_TIMEOUT`.
+ * @template T
+ * @param {import("puppeteer-core").Page} page
+ * @param {string} step
+ * @param {Reading<T>} reading
+ * @param {(state: T) => boolean} accept
+ * @returns {Promise<T>}
+ */
+export async function poll(page, step, { read, args = [], describe }, accept) {
+  const deadline = Date.now() + STEP_TIMEOUT;
+  for (;;) {
+    const state = await page.evaluate(read, ...args);
+    if (accept(state)) return state;
+    if (Date.now() > deadline) throw new Error(`${step}: ${describe(state)}`);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
+/**
+ * Waits until every element is defined and painted, and, given the selector of a host React renders, until React has
+ * hydrated it, so a click reaches the app's handlers.
+ * @param {import("puppeteer-core").Page} tab
+ * @param {string | null} hydrated
+ */
+export async function ready(tab, hydrated) {
+  const problem = await tab.evaluate(settle, READY_TIMEOUT);
+  if (problem) throw new Error(problem);
+  if (!hydrated) return;
+  await tab.waitForFunction(
+    (selector) => {
+      const host = document.querySelector(selector);
+      return Boolean(host) && Object.keys(host).some((key) => key.startsWith("__reactProps$"));
+    },
+    { timeout: READY_TIMEOUT },
+    hydrated,
+  );
+  await tab.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+/**
+ * Runs `steps` in a new tab of the page's context, which remembers nothing, and fails the check on anything the tab
+ * logs, naming what it logged beside a step that threw. A step the browser cannot take makes the check n/a, unless
+ * the tab logged something first.
+ * @param {import("puppeteer-core").Page} page
+ * @param {string} check
+ * @param {(tab: import("puppeteer-core").Page) => Promise<string | Omit<CheckResult, "check">>} steps
+ * @returns {Promise<CheckResult>}
+ */
+export async function inTab(page, check, steps) {
+  const tab = await page.browserContext().newPage();
+  const messages = recordErrors(tab);
+  try {
+    const outcome = await steps(tab);
+    if (messages.length) return { check, ...judgeConsole({ messages: [...messages] }) };
+    return { check, ...(typeof outcome === "string" ? { status: "pass", detail: outcome } : outcome) };
+  } catch (error) {
+    const logged = messages.length ? `; the tab logged ${judgeConsole({ messages: [...messages] }).detail}` : "";
+    if (error instanceof UnsupportedOperation && !logged) return { check, status: "n/a", detail: error.message };
+    return { check, status: "fail", detail: `${error.message}${logged}` };
+  } finally {
+    await tab.close().catch(() => {});
+  }
 }
 
 function judgeLayoutShift({ shift }, browserName) {
