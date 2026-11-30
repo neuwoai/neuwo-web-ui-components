@@ -14,9 +14,9 @@ import { DEFAULT_LABEL, DEFAULT_VARIANT, logoTemplate } from "./logo.template.js
  * rendered by script waits for the bundle, so a page without server rendering whose
  * logo is the LCP element should prefer the `<img>`.
  *
- * @summary Neuwo logo (brand wordmark). Public classes: `.neuwo-logo` on the `<svg>`, with `.neuwo-logo--bg-light`, `--bg-dark`, `--bg-dark-alt` and `--bg-colour`.
+ * @summary Neuwo logo (brand wordmark). Public classes: `.neuwo-logo` on the `<svg>`, with `.neuwo-logo--themed` (no variant), `--bg-light`, `--bg-dark`, `--bg-dark-alt` and `--bg-colour`.
  * @customElement neuwo-logo
- * @attr {bg-light|bg-dark|bg-dark-alt|bg-colour} variant - which brand ink pair to draw, named for the background it suits: `bg-light` blue on near-black, `bg-dark` white on blue, `bg-dark-alt` blue on white, `bg-colour` white on near-black for brand-coloured backgrounds where blue would vanish (default bg-dark). An unknown value falls back to bg-dark.
+ * @attr {themed|bg-light|bg-dark|bg-dark-alt|bg-colour} variant - a named value pins the drawing and no value follows the theme (white and blue in dark, blue and near-black in light). The named ink pairs are named for the background they suit: `bg-light` blue on near-black, `bg-dark` white on blue, `bg-dark-alt` blue on white, `bg-colour` white on near-black for brand-coloured backgrounds where blue would vanish (default themed). An unknown value falls back to the themed drawing.
  * @attr {string} label - the accessible name (default Neuwo). An empty value marks the logo decorative instead (aria-hidden, no role), for a link or heading that already says Neuwo.
  * @cssprop --neuwo-logo-height - rendered height; the width follows the aspect ratio (default 1.75rem).
  */

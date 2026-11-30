@@ -58,22 +58,22 @@ describe("<neuwo-logo>", () => {
     }
   });
 
-  it("defaults to bg-dark, the tone for the library's own dark surface", () => {
+  it("defaults to the themed drawing, which is the dark ink pair without the stylesheet", () => {
     const el = make(`<neuwo-logo></neuwo-logo>`);
-    expect(el.variant).toBe("bg-dark");
+    expect(el.variant).toBe("themed");
     expect(inkOf(el)).toEqual(INK["bg-dark"]);
   });
 
   it("reads its property defaults from the template's own", () => {
     const el = make(`<neuwo-logo></neuwo-logo>`);
-    expect([DEFAULT_VARIANT, DEFAULT_LABEL]).toEqual(["bg-dark", "Neuwo"]);
+    expect([DEFAULT_VARIANT, DEFAULT_LABEL]).toEqual(["themed", "Neuwo"]);
     expect(el.variant).toBe(DEFAULT_VARIANT);
     expect(el.label).toBe(DEFAULT_LABEL);
     expect(svgOf(el).classList.contains(`neuwo-logo--${DEFAULT_VARIANT}`)).toBe(true);
     expect(svgOf(el).getAttribute("aria-label")).toBe(DEFAULT_LABEL);
   });
 
-  it("falls back to bg-dark on an unknown variant", () => {
+  it("falls back to the themed drawing on an unknown variant", () => {
     expect(inkOf(make(`<neuwo-logo variant="teal"></neuwo-logo>`))).toEqual(INK["bg-dark"]);
     // An inherited object key must not pass for a variant either.
     expect(inkOf(make(`<neuwo-logo variant="toString"></neuwo-logo>`))).toEqual(INK["bg-dark"]);

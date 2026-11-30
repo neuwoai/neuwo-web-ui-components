@@ -7,7 +7,7 @@
   max-width: 100%;
 }
 
-/* CSS outranks the SVG's own width and height; the ink is baked in, so the --bg-* modifiers have no rule. */
+/* CSS outranks the SVG's own width and height; the --bg-* modifiers have no rule because their ink is baked into the file. */
 
 .neuwo-logo {
   display: block;
@@ -19,4 +19,12 @@
 :where(neuwo-logo) > .neuwo-logo {
   width: 100%;
   height: 100%;
+}
+
+.neuwo-logo__neu {
+  fill: var(--neuwo-color-logo-neu);
+}
+
+.neuwo-logo__wo {
+  fill: var(--neuwo-color-logo-wo);
 }

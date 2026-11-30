@@ -30,9 +30,11 @@ describe("logo.css recipe", () => {
     expect(css).toMatch(/\.neuwo-logo \{[^}]*display:\s*block/);
   });
 
-  it("carries no colour at all, because the ink pair lives in the file", () => {
+  it("recolours the themed drawing's two inks from tokens, with no colour literal", () => {
+    expect(css).toMatch(/^\.neuwo-logo__neu \{\s*fill: var\(--neuwo-color-logo-neu\);\s*\}/m);
+    expect(css).toMatch(/^\.neuwo-logo__wo \{\s*fill: var\(--neuwo-color-logo-wo\);\s*\}/m);
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
-    expect(css).not.toMatch(/^\s*(color|fill|background(-color)?):/m);
+    expect(css).not.toMatch(/^\s*(color|background(-color)?):/m);
   });
 });
 

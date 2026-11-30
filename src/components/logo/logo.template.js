@@ -4,7 +4,7 @@ import bgDark from "../../foundation/logos/neuwo-logo--bg-dark.svg?raw";
 import bgDarkAlt from "../../foundation/logos/neuwo-logo--bg-dark-alt.svg?raw";
 import bgColour from "../../foundation/logos/neuwo-logo--bg-colour.svg?raw";
 
-export const DEFAULT_VARIANT = "bg-dark";
+export const DEFAULT_VARIANT = "themed";
 export const DEFAULT_LABEL = "Neuwo";
 
 /**
@@ -19,7 +19,15 @@ function split(svg) {
   return { rootProps, inner };
 }
 
+const THEMED = {
+  rootProps: split(bgDark).rootProps,
+  inner: split(bgDark)
+    .inner.replaceAll('fill="white"', 'class="neuwo-logo__neu" fill="white"')
+    .replaceAll('fill="#0AA5C3"', 'class="neuwo-logo__wo" fill="#0AA5C3"'),
+};
+
 const DRAWINGS = {
+  themed: THEMED,
   "bg-light": split(bgLight),
   "bg-dark": split(bgDark),
   "bg-dark-alt": split(bgDarkAlt),

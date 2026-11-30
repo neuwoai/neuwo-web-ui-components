@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { inHex, resolve, tokensOf, MARKER } from "../scripts/colour-fallback.js";
+import { hex, inHex, resolve, tokensOf, MARKER } from "../scripts/colour-fallback.js";
 import { contrast } from "./fixtures/contrast.js";
 import { distFile } from "./setup/dist.js";
 
@@ -161,6 +161,15 @@ describe("theme tokens", () => {
     expect(themed.length).toBeGreaterThan(15);
     for (const name of themed) expect(block, name).toMatch(new RegExp(`^ {4}${name}:`, "m"));
     expect(block.slice(block.indexOf("  :root {"))).not.toContain("light-dark(");
+  });
+
+  it("draws the logo in the bg-light inks in light and the bg-dark inks in dark", () => {
+    const blue = hex(resolve("var(--neuwo-color-blue)", now));
+    expect(blue).toBe("#0aa5c3");
+    expect(hex(light("--neuwo-color-logo-neu"))).toBe(blue);
+    expect(hex(light("--neuwo-color-logo-wo"))).toBe("#1e1e0a");
+    expect(hex(dark("--neuwo-color-logo-neu"))).toBe("#ffffff");
+    expect(hex(dark("--neuwo-color-logo-wo"))).toBe(blue);
   });
 
   it("ships the light neutrals in the built sheets", () => {

@@ -13,7 +13,7 @@ describe("logoTemplate()", () => {
   it("renders the inlined wordmark as the svg root with the block class", () => {
     const node = render();
     expect(node.tag).toBe("svg");
-    expect(node.props.class).toBe("neuwo-logo neuwo-logo--bg-dark");
+    expect(node.props.class).toBe("neuwo-logo neuwo-logo--themed");
     expect(node.props.viewBox).toBe("0 0 320 50");
     expect(node.props.xmlns).toBe("http://www.w3.org/2000/svg");
     expect(toHTML(node)).toContain("<path ");
@@ -25,9 +25,22 @@ describe("logoTemplate()", () => {
     }
   });
 
-  it("falls back to bg-dark on an unknown or inherited variant", () => {
-    expect(render({ variant: "teal" }).props.class).toBe("neuwo-logo neuwo-logo--bg-dark");
-    expect(render({ variant: "toString" }).props.class).toBe("neuwo-logo neuwo-logo--bg-dark");
+  it("falls back to the themed drawing on an unknown or inherited variant", () => {
+    expect(render({ variant: "teal" }).props.class).toBe("neuwo-logo neuwo-logo--themed");
+    expect(render({ variant: "toString" }).props.class).toBe("neuwo-logo neuwo-logo--themed");
+  });
+
+  it("marks the themed drawing's paths by ink and keeps their fill attributes", () => {
+    const html = toHTML(render());
+    expect(html.match(/<path [^>]*class="neuwo-logo__neu" fill="white"/g)).toHaveLength(3);
+    expect(html.match(/<path [^>]*class="neuwo-logo__wo" fill="#0AA5C3"/g)).toHaveLength(2);
+    expect(html).toMatch(/^<svg [^>]*fill="none"/);
+  });
+
+  it("renders a named variant without element classes", () => {
+    for (const variant of ["bg-light", "bg-dark", "bg-dark-alt", "bg-colour"]) {
+      expect(toHTML(render({ variant }))).not.toContain("neuwo-logo__");
+    }
   });
 
   it("names itself Neuwo by default and takes a custom name", () => {

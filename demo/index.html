@@ -1655,11 +1655,16 @@
         notice.addEventListener("dismiss", (e) => console.log("dismissed", e.target.id));
     </script>
 
-    <h2>Logo (four brand ink pairs, each named for its background)</h2>
+    <h2>Logo (follows the theme, or one of four brand ink pairs)</h2>
+    <p>
+      Without a <code>variant</code> the logo follows the theme: white and blue in dark, blue and
+      near-black in light. A named variant pins the drawing, named for its background.
+    </p>
     <div class="panel panel--dark">
       <neuwo-logo></neuwo-logo>
+      <neuwo-logo variant="bg-dark"></neuwo-logo>
       <neuwo-logo variant="bg-dark-alt"></neuwo-logo>
-      <code>bg-dark</code> (the default) and <code>bg-dark-alt</code>
+      no <code>variant</code> (follows the theme), <code>bg-dark</code> and <code>bg-dark-alt</code>
     </div>
     <div class="panel panel--light">
       <neuwo-logo variant="bg-light"></neuwo-logo>
@@ -1670,7 +1675,7 @@
       <code>bg-colour</code>, for a background where the brand blue would vanish
     </div>
     <p>
-      An unknown variant falls back to <code>bg-dark</code>:
+      An unknown variant follows the theme too:
     </p>
     <div class="panel panel--dark">
       <neuwo-logo variant="teal"></neuwo-logo>
