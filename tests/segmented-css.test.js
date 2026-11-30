@@ -67,7 +67,7 @@ describe("segmented.css recipe", () => {
     expect(css).toMatch(/\.neuwo-segmented__option\s*\{[^}]*color: var\(--neuwo-color-text-muted\);/);
     expect(css).toMatch(/\.neuwo-segmented__option:focus-visible\s*\{[^}]*box-shadow: var\(--neuwo-shadow-focus\);/);
     expect(css).toMatch(/\.neuwo-segmented__option:disabled\s*\{[^}]*opacity: var\(--neuwo-opacity-disabled\);/);
-    expect(css).toMatch(/\.neuwo-segmented--error\s*\{[^}]*border-color: var\(--neuwo-color-red\);[^}]*box-shadow: var\(--neuwo-shadow-danger\);/);
+    expect(css).toMatch(/\.neuwo-segmented--error\s*\{[^}]*border-color: var\(--neuwo-color-red-ink\);[^}]*box-shadow: var\(--neuwo-shadow-danger\);/);
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(css).not.toMatch(/:host|::part|::slotted|--animated|data-active/);
   });
@@ -75,7 +75,7 @@ describe("segmented.css recipe", () => {
   it("gives the selected option its own blue background and white text before the pill is placed", () => {
     const { indicator, other, selected } = mount(false);
     expect(winner(selected, "background")).toBe("var(--neuwo-color-blue)");
-    expect(winner(selected, "color")).toBe("var(--neuwo-color-white)");
+    expect(winner(selected, "color")).toBe("var(--neuwo-color-on-brand)");
     expect(winner(other, "background")).toBe("transparent");
     expect(winner(indicator, "display")).toBe("none");
   });
@@ -85,7 +85,7 @@ describe("segmented.css recipe", () => {
     expect(winner(indicator, "display")).toBe("block");
     expect(winner(indicator, "background")).toBe("var(--neuwo-color-blue)");
     expect(winner(selected, "background")).toBe("transparent");
-    expect(winner(selected, "color")).toBe("var(--neuwo-color-white)");
+    expect(winner(selected, "color")).toBe("var(--neuwo-color-on-brand)");
   });
 
   it("slides the placed pill and fades the option colours, both stopped under reduced motion", () => {

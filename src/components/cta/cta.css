@@ -26,7 +26,7 @@ neuwo-cta {
 .neuwo-cta__sub {
   margin: 0;
   font-size: var(--neuwo-font-size-sm);
-  color: var(--neuwo-color-grey-400);
+  color: var(--neuwo-color-text-muted);
   line-height: 1.5;
 }
 
@@ -44,7 +44,7 @@ neuwo-cta {
 .neuwo-cta__status {
   margin-top: var(--neuwo-space-2);
   font-size: var(--neuwo-font-size-sm);
-  color: var(--neuwo-color-grey-400);
+  color: var(--neuwo-color-text-muted);
 }
 
 .neuwo-cta__status:empty {
@@ -52,11 +52,11 @@ neuwo-cta {
 }
 
 .neuwo-cta__status--success {
-  color: var(--neuwo-color-green);
+  color: var(--neuwo-color-green-ink);
 }
 
 .neuwo-cta__status--error {
-  color: var(--neuwo-color-red);
+  color: var(--neuwo-color-red-ink);
 }
 
 .neuwo-cta__actions {

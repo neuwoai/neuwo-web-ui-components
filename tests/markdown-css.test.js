@@ -58,7 +58,7 @@ describe("markdown stylesheet", () => {
 
   it("marks a quote with the brand blue edge and muted italic ink", () => {
     const rule = css.match(/\.neuwo-markdown blockquote \{[^}]*\}/)[0];
-    expect(rule).toMatch(/border-inline-start:\s*3px solid var\(--neuwo-color-blue\)/);
+    expect(rule).toMatch(/border-inline-start:\s*3px solid var\(--neuwo-color-blue-ink\)/);
     expect(rule).toMatch(/color:\s*var\(--neuwo-color-text-muted\)/);
     expect(rule).toMatch(/font-style:\s*italic/);
   });
@@ -84,7 +84,7 @@ describe("markdown stylesheet", () => {
     expect(code).toMatch(/font-size:\s*var\(--neuwo-font-size-sm\)/);
     // The chrome must not double up on a sample already sitting on the panel.
     const inline = css.match(/\.neuwo-markdown :not\(pre\) > code \{[^}]*\}/)[0];
-    expect(inline).toMatch(/background:\s*var\(--neuwo-color-grey-100\)/);
+    expect(inline).toMatch(/background:\s*var\(--neuwo-color-code-bg\)/);
     expect(inline).toMatch(/border-radius:\s*var\(--neuwo-radius-sm\)/);
     // `anywhere` counts towards min-content width, so the box fits its column.
     expect(inline).toMatch(/overflow-wrap:\s*anywhere/);
@@ -96,7 +96,7 @@ describe("markdown stylesheet", () => {
     expect(pre).toMatch(/overflow-x:\s*auto/);
     expect(pre).toMatch(/tab-size:\s*2/);
     expect(pre).not.toMatch(/overflow-wrap/);
-    expect(css).toMatch(/\.neuwo-markdown pre:focus-visible \{[^}]*border-color:\s*var\(--neuwo-color-blue\)/);
+    expect(css).toMatch(/\.neuwo-markdown pre:focus-visible \{[^}]*border-color:\s*var\(--neuwo-color-blue-ink\)/);
   });
 
   it("rules the table on the glass border and sets its head in the heading face", () => {
@@ -135,11 +135,12 @@ describe("markdown stylesheet", () => {
       "--neuwo-color-text",
       "--neuwo-color-text-muted",
       "--neuwo-color-heading",
-      "--neuwo-color-blue",
-      "--neuwo-color-green",
-      "--neuwo-color-red",
+      "--neuwo-color-blue-ink",
+      "--neuwo-color-green-ink",
+      "--neuwo-color-red-ink",
+      "--neuwo-color-warning-500",
       "--neuwo-color-warning-800",
-      "--neuwo-color-grey-100",
+      "--neuwo-color-code-bg",
       "--neuwo-glass-bg",
       "--neuwo-glass-border",
       "--neuwo-font-mono",
@@ -158,11 +159,14 @@ describe("markdown stylesheet", () => {
 // Same sheet, since nothing about the callout is a component that would justify a second file to link.
 describe("callout recipe", () => {
   const tokens = tokensOf(tokensCss);
-  const share = Number(css.match(/background: color-mix\(in srgb, var\(--neuwo-callout-accent, var\(--neuwo-color-blue\)\) (\d+)%, transparent\);/)[1]) / 100;
-  const page = resolve(tokens.get("--neuwo-color-body-bg"), tokens);
-  /** @param {string} value */
-  const onTint = (value) => {
-    const accent = resolve(value, tokens);
+  const share = Number(css.match(/background: color-mix\(in srgb, var\(--neuwo-callout-accent, var\(--neuwo-color-blue-ink\)\) (\d+)%, transparent\);/)[1]) / 100;
+  /**
+   * @param {string} value
+   * @param {"dark" | "light"} [scheme]
+   */
+  const onTint = (value, scheme = "dark") => {
+    const page = resolve(tokens.get("--neuwo-color-body-bg"), tokens, scheme);
+    const accent = resolve(value, tokens, scheme);
     return contrast(accent, over(accent, share, page));
   };
 
@@ -183,25 +187,25 @@ describe("callout recipe", () => {
   it("reads the accent as a knob rather than declaring it on the block", () => {
     const rule = css.match(/(?:^|\n)\.neuwo-callout \{[^}]*\}/)[0];
     expect(rule).not.toMatch(/--neuwo-callout-accent:/);
-    expect(rule).toMatch(/border-inline-start:\s*3px solid var\(--neuwo-callout-accent, var\(--neuwo-color-blue\)\)/);
+    expect(rule).toMatch(/border-inline-start:\s*3px solid var\(--neuwo-callout-accent, var\(--neuwo-color-blue-ink\)\)/);
     expect(rule).toMatch(
-      /background:\s*color-mix\(in srgb, var\(--neuwo-callout-accent, var\(--neuwo-color-blue\)\) 8%, transparent\)/
+      /background:\s*color-mix\(in srgb, var\(--neuwo-callout-accent, var\(--neuwo-color-blue-ink\)\) 8%, transparent\)/
     );
   });
 
   it("labels the block with a span-level title in the heading face", () => {
     const rule = css.match(/\.neuwo-callout__title \{[^}]*\}/)[0];
     expect(rule).toMatch(/display:\s*block/);
-    expect(rule).toMatch(/color:\s*var\(--neuwo-callout-accent, var\(--neuwo-color-blue\)\)/);
+    expect(rule).toMatch(/color:\s*var\(--neuwo-callout-accent, var\(--neuwo-color-blue-ink\)\)/);
     expect(rule).toMatch(/font-family:\s*var\(--neuwo-font-heading\)/);
     expect(rule).toMatch(/font-weight:\s*var\(--neuwo-font-weight-semibold\)/);
   });
 
   it("drives all four intents through the one knob", () => {
-    expect(css).toMatch(/\.neuwo-callout--info \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-blue\);/);
-    expect(css).toMatch(/\.neuwo-callout--tip \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-green\);/);
-    expect(css).toMatch(/\.neuwo-callout--warning \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-warning-800\);/);
-    expect(css).toMatch(/\.neuwo-callout--danger \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-red\);/);
+    expect(css).toMatch(/\.neuwo-callout--info \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-blue-ink\);/);
+    expect(css).toMatch(/\.neuwo-callout--tip \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-green-ink\);/);
+    expect(css).toMatch(/\.neuwo-callout--warning \{\s*--neuwo-callout-accent:\s*light-dark\(var\(--neuwo-color-warning-500\), var\(--neuwo-color-warning-800\)\);/);
+    expect(css).toMatch(/\.neuwo-callout--danger \{\s*--neuwo-callout-accent:\s*var\(--neuwo-color-red-ink\);/);
     // Each modifier sets the knob and nothing else, so intent stays one axis.
     for (const intent of ["info", "tip", "warning", "danger"]) {
       const body = css.match(new RegExp(`\\.neuwo-callout--${intent} \\{([^}]*)\\}`))[1];
@@ -218,9 +222,11 @@ describe("callout recipe", () => {
   });
 
   it("reads every intent's title at 4.5 : 1 or more on its own tint over the page", () => {
-    for (const intent of ["info", "tip", "warning", "danger"]) {
-      const value = css.match(new RegExp(`\\.neuwo-callout--${intent} \\{\\s*--neuwo-callout-accent:\\s*(var\\([^)]+\\));`))[1];
-      expect(onTint(value), intent).toBeGreaterThanOrEqual(4.5);
+    for (const scheme of /** @type {const} */ (["dark", "light"])) {
+      for (const intent of ["info", "tip", "warning", "danger"]) {
+        const value = css.match(new RegExp(`\\.neuwo-callout--${intent} \\{\\s*--neuwo-callout-accent:\\s*([^;]+);`))[1];
+        expect(onTint(value, scheme), `${intent} ${scheme}`).toBeGreaterThanOrEqual(4.5);
+      }
     }
   });
 });

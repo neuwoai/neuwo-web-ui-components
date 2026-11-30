@@ -84,7 +84,7 @@ describe("field.css error flash", () => {
   it("draws the flash with the error's own declarations, so no project repeats them", () => {
     const rule = css.match(/^\.neuwo-input--error,\n(.+) \{([^}]*)\}/m);
     expect(rule?.[1]).toBe(FLASH);
-    expect(rule?.[2]).toContain("border-color: var(--neuwo-color-red);");
+    expect(rule?.[2]).toContain("border-color: var(--neuwo-color-red-ink);");
     expect(rule?.[2]).toContain("box-shadow: var(--neuwo-shadow-danger);");
     expect(rule?.[2]).toContain("animation: neuwo-field-shake");
   });

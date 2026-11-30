@@ -142,9 +142,9 @@ describe("cta.css recipe", () => {
   });
 
   it("tokenises the three status states and costs no space when empty", () => {
-    expect(ruleFor(".neuwo-cta__status")).toContain("color: var(--neuwo-color-grey-400)");
-    expect(ruleFor(".neuwo-cta__status--success")).toContain("color: var(--neuwo-color-green)");
-    expect(ruleFor(".neuwo-cta__status--error")).toContain("color: var(--neuwo-color-red)");
+    expect(ruleFor(".neuwo-cta__status")).toContain("color: var(--neuwo-color-text-muted)");
+    expect(ruleFor(".neuwo-cta__status--success")).toContain("color: var(--neuwo-color-green-ink)");
+    expect(ruleFor(".neuwo-cta__status--error")).toContain("color: var(--neuwo-color-red-ink)");
     expect(ruleFor(".neuwo-cta__status:empty")).toMatch(/margin-top:\s*0/);
   });
 

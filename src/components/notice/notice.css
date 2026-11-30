@@ -143,16 +143,16 @@ neuwo-notice {
 .neuwo-notice__dismiss:focus-visible {
   opacity: 1;
   color: var(--neuwo-color-heading);
-  background-color: color-mix(in srgb, var(--neuwo-color-white) 10%, transparent);
+  background-color: color-mix(in srgb, var(--neuwo-color-overlay) 10%, transparent);
 }
 
 .neuwo-notice__dismiss--filled {
-  background-color: color-mix(in srgb, var(--neuwo-color-white) 15%, transparent);
+  background-color: color-mix(in srgb, var(--neuwo-color-overlay) 15%, transparent);
 }
 
 .neuwo-notice__dismiss--filled:hover,
 .neuwo-notice__dismiss--filled:focus-visible {
-  background-color: color-mix(in srgb, var(--neuwo-color-white) 25%, transparent);
+  background-color: color-mix(in srgb, var(--neuwo-color-overlay) 25%, transparent);
 }
 
 .neuwo-notice__dismiss:focus-visible {

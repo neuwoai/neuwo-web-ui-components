@@ -25,7 +25,7 @@
 .neuwo-markdown blockquote {
   margin: var(--neuwo-space-6) 0;
   padding-inline-start: var(--neuwo-space-4);
-  border-inline-start: 3px solid var(--neuwo-color-blue);
+  border-inline-start: 3px solid var(--neuwo-color-blue-ink);
   color: var(--neuwo-color-text-muted);
   font-style: italic;
 }
@@ -56,7 +56,7 @@
 /* `anywhere`, unlike `break-word`, lowers the min-content width, so a long identifier cannot widen its cell. */
 .neuwo-markdown :not(pre) > code {
   padding: var(--neuwo-space-1) var(--neuwo-space-2);
-  background: var(--neuwo-color-grey-100);
+  background: var(--neuwo-color-code-bg);
   border-radius: var(--neuwo-radius-sm);
   overflow-wrap: anywhere;
 }
@@ -75,7 +75,7 @@
 
 /* A scrollable panel is reachable by keyboard, so it shows where focus landed. */
 .neuwo-markdown pre:focus-visible {
-  border-color: var(--neuwo-color-blue);
+  border-color: var(--neuwo-color-blue-ink);
   outline: var(--neuwo-outline-focus);
   outline-offset: var(--neuwo-outline-focus-offset);
   box-shadow: var(--neuwo-shadow-focus);
@@ -114,8 +114,8 @@
   padding: var(--neuwo-space-4) var(--neuwo-space-5);
   color: var(--neuwo-color-text);
   /* Read with a fallback, since a declaration here would beat one a consumer sets on `:root` or a wrapper. */
-  background: color-mix(in srgb, var(--neuwo-callout-accent, var(--neuwo-color-blue)) 8%, transparent);
-  border-inline-start: 3px solid var(--neuwo-callout-accent, var(--neuwo-color-blue));
+  background: color-mix(in srgb, var(--neuwo-callout-accent, var(--neuwo-color-blue-ink)) 8%, transparent);
+  border-inline-start: 3px solid var(--neuwo-callout-accent, var(--neuwo-color-blue-ink));
   border-radius: var(--neuwo-radius-md);
 }
 
@@ -127,24 +127,24 @@
 .neuwo-callout__title {
   display: block;
   margin-bottom: var(--neuwo-space-2);
-  color: var(--neuwo-callout-accent, var(--neuwo-color-blue));
+  color: var(--neuwo-callout-accent, var(--neuwo-color-blue-ink));
   font-family: var(--neuwo-font-heading);
   font-size: var(--neuwo-font-size-base);
   font-weight: var(--neuwo-font-weight-semibold);
 }
 
 .neuwo-callout--info {
-  --neuwo-callout-accent: var(--neuwo-color-blue);
+  --neuwo-callout-accent: var(--neuwo-color-blue-ink);
 }
 
 .neuwo-callout--tip {
-  --neuwo-callout-accent: var(--neuwo-color-green);
+  --neuwo-callout-accent: var(--neuwo-color-green-ink);
 }
 
 .neuwo-callout--warning {
-  --neuwo-callout-accent: var(--neuwo-color-warning-800);
+  --neuwo-callout-accent: light-dark(var(--neuwo-color-warning-500), var(--neuwo-color-warning-800));
 }
 
 .neuwo-callout--danger {
-  --neuwo-callout-accent: var(--neuwo-color-red);
+  --neuwo-callout-accent: var(--neuwo-color-red-ink);
 }

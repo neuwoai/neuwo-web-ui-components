@@ -45,39 +45,39 @@ neuwo-button[disabled] {
 
 .neuwo-btn--solid {
   background: var(--neuwo-color-blue);
-  color: var(--neuwo-color-white);
+  color: var(--neuwo-color-on-brand);
 }
 
 .neuwo-btn--solid:hover {
   background: var(--neuwo-color-blue-dark);
-  color: var(--neuwo-color-white); /* outweighs typography.css's a:hover on a link button */
+  color: var(--neuwo-color-on-brand); /* outweighs typography.css's a:hover on a link button */
   box-shadow: var(--neuwo-shadow-glow);
   transform: translateY(-0.125rem);
 }
 
 .neuwo-btn--outline {
   background: transparent;
-  color: var(--neuwo-color-blue);
-  border-color: var(--neuwo-color-blue);
+  color: var(--neuwo-color-blue-ink);
+  border-color: var(--neuwo-color-blue-ink);
 }
 
 .neuwo-btn--outline:hover {
   background: var(--neuwo-tint-blue-10);
-  color: var(--neuwo-color-blue-dark);
-  border-color: var(--neuwo-color-blue-dark);
+  color: var(--neuwo-color-blue-ink-hover);
+  border-color: var(--neuwo-color-blue-ink-hover);
   box-shadow: var(--neuwo-shadow-glow);
   transform: translateY(-0.125rem);
 }
 
 .neuwo-btn--glass {
-  color: var(--neuwo-color-blue);
-  border-color: var(--neuwo-color-blue);
+  color: var(--neuwo-color-blue-ink);
+  border-color: var(--neuwo-color-blue-ink);
   backdrop-filter: blur(var(--neuwo-blur-sm));
 }
 
 .neuwo-btn--glass:hover {
-  color: var(--neuwo-color-blue-dark);
-  border-color: var(--neuwo-color-blue-dark);
+  color: var(--neuwo-color-blue-ink-hover);
+  border-color: var(--neuwo-color-blue-ink-hover);
   box-shadow: var(--neuwo-shadow-glow);
   transform: translateY(-0.125rem);
 }

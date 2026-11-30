@@ -38,7 +38,7 @@ neuwo-checkbox:not([hidden]) {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--neuwo-color-white);
+  background: var(--neuwo-color-on-brand);
 }
 
 .neuwo-form-check__input[type="checkbox"]:checked::before {
@@ -76,13 +76,13 @@ neuwo-checkbox:not([hidden]) {
 }
 
 .neuwo-form-check--error > .neuwo-form-check__input {
-  border-color: var(--neuwo-color-red);
+  border-color: var(--neuwo-color-red-ink);
   box-shadow: var(--neuwo-shadow-danger);
 }
 
 /* After the error rule, which weighs the same, so a focused control shows focus. */
 .neuwo-form-check__input:focus-visible {
-  border-color: var(--neuwo-color-blue);
+  border-color: var(--neuwo-color-blue-ink);
   outline: var(--neuwo-outline-focus);
   outline-offset: var(--neuwo-outline-focus-offset);
   box-shadow: var(--neuwo-shadow-focus);

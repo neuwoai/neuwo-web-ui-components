@@ -45,9 +45,9 @@
   height: var(--neuwo-range-thumb-size);
   /* Centre the thumb on the track: half the size difference, pulled upwards. */
   margin-top: calc((var(--neuwo-range-track-height) - var(--neuwo-range-thumb-size)) / 2);
-  border: var(--neuwo-range-thumb-border) solid var(--neuwo-color-blue);
+  border: var(--neuwo-range-thumb-border) solid var(--neuwo-color-blue-ink);
   border-radius: var(--neuwo-radius-full);
-  background: var(--neuwo-color-white);
+  background: var(--neuwo-color-on-brand);
   box-shadow: 0 0 0 var(--neuwo-range-thumb-ring) var(--neuwo-tint-blue-15), var(--neuwo-shadow-sm);
   transition: transform var(--neuwo-transition-fast), box-shadow var(--neuwo-transition-fast);
 }
@@ -73,9 +73,9 @@
   box-sizing: border-box;
   width: var(--neuwo-range-thumb-size);
   height: var(--neuwo-range-thumb-size);
-  border: var(--neuwo-range-thumb-border) solid var(--neuwo-color-blue);
+  border: var(--neuwo-range-thumb-border) solid var(--neuwo-color-blue-ink);
   border-radius: var(--neuwo-radius-full);
-  background: var(--neuwo-color-white);
+  background: var(--neuwo-color-on-brand);
   box-shadow: 0 0 0 var(--neuwo-range-thumb-ring) var(--neuwo-tint-blue-15);
 }
 

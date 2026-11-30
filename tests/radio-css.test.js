@@ -15,7 +15,7 @@ const recipes = ["../src/components/selection/form-check.css", "../src/component
   .map((path) => read(path).replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]*\{[\s\S]*?\}\s*\}/g, ""))
   .join("\n");
 const accents = Array.from(recipes.matchAll(/([^{}]+)\{([^{}]*)\}/g))
-  .filter(([, , body]) => body.includes("border-color: var(--neuwo-color-red)"))
+  .filter(([, , body]) => body.includes("border-color: var(--neuwo-color-red-ink)"))
   .flatMap(([, selectors]) => splitTopLevel(selectors.trim()));
 const accentedBy = (el) => accents.filter((selector) => el.matches(selector));
 

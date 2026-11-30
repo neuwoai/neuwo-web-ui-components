@@ -71,7 +71,7 @@ p {
 
 a,
 .neuwo-link {
-  color: var(--neuwo-color-blue);
+  color: var(--neuwo-color-blue-ink);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   transition: color var(--neuwo-transition-fast);
@@ -80,11 +80,11 @@ a,
 /* Default hover: deepen the same blue. */
 a:hover,
 .neuwo-link:hover {
-  color: var(--neuwo-color-blue-dark);
+  color: var(--neuwo-color-blue-ink-hover);
 }
 
 .neuwo-link--hover-green:hover {
-  color: var(--neuwo-color-green);
+  color: var(--neuwo-color-green-ink);
 }
 
 /* Type only, kept in step with the eyebrow type badge.css restates. */

@@ -69,7 +69,7 @@ neuwo-copy {
 /* The outcome glyph replaces the sheets and the button is held solid, so the state reads without hovering. */
 neuwo-copy[data-neuwo-state="copied"] > .neuwo-copy > .neuwo-copy__button {
   opacity: 1;
-  color: var(--neuwo-color-green);
+  color: var(--neuwo-color-green-ink);
   border-color: var(--neuwo-tint-green-25);
 }
 
@@ -80,7 +80,7 @@ neuwo-copy[data-neuwo-state="copied"] > .neuwo-copy > .neuwo-copy__button::befor
 
 neuwo-copy[data-neuwo-state="failed"] > .neuwo-copy > .neuwo-copy__button {
   opacity: 1;
-  color: var(--neuwo-color-red);
+  color: var(--neuwo-color-red-ink);
   border-color: var(--neuwo-tint-red-20);
 }
 

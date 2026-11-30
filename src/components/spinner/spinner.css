@@ -31,11 +31,11 @@ neuwo-spinner {
 }
 
 .neuwo-spinner--blue {
-  color: var(--neuwo-color-blue);
+  color: var(--neuwo-color-blue-ink);
 }
 
 .neuwo-spinner--green {
-  color: var(--neuwo-color-green);
+  color: var(--neuwo-color-green-ink);
 }
 
 @keyframes neuwo-spinner-spin {

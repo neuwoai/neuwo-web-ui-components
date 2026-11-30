@@ -26,7 +26,7 @@
 
 /* A button matches :focus-visible only after a key press, so a clicked dropdown would show no focus where a clicked text field does. */
 .neuwo-combobox__trigger:focus {
-  border-color: var(--neuwo-color-blue);
+  border-color: var(--neuwo-color-blue-ink);
   outline: var(--neuwo-outline-focus);
   outline-offset: var(--neuwo-outline-focus-offset);
   box-shadow: var(--neuwo-shadow-focus);
@@ -47,7 +47,7 @@
 
 /* Not on the trigger itself: what the user types into the searchable one keeps the text colour. */
 .neuwo-combobox__trigger[data-placeholder] .neuwo-combobox__value {
-  color: var(--neuwo-color-grey-400);
+  color: var(--neuwo-color-text-muted);
 }
 
 /* An empty span would collapse a trigger with no selection and no placeholder to its padding. */
@@ -100,7 +100,7 @@
 }
 
 .neuwo-combobox__option[aria-selected="true"] {
-  color: var(--neuwo-color-blue);
+  color: var(--neuwo-color-blue-ink);
 }
 
 .neuwo-combobox__group {

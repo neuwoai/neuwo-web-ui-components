@@ -46,8 +46,8 @@ describe("spinner.css recipe", () => {
   });
 
   it("colours blue and green from the brand tokens", () => {
-    expect(rule(".neuwo-spinner--blue").trim()).toBe("color: var(--neuwo-color-blue);");
-    expect(rule(".neuwo-spinner--green").trim()).toBe("color: var(--neuwo-color-green);");
+    expect(rule(".neuwo-spinner--blue").trim()).toBe("color: var(--neuwo-color-blue-ink);");
+    expect(rule(".neuwo-spinner--green").trim()).toBe("color: var(--neuwo-color-green-ink);");
   });
 
   it("turns at 0.6s, and fades instead under reduced motion", () => {

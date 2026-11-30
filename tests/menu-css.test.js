@@ -107,7 +107,7 @@ describe("menu.css recipe", () => {
 
   it("mutes the start icon, blue on hover unless disabled", () => {
     expect(rule(".neuwo-menu-item__start").color).toBe("var(--neuwo-color-text-muted)");
-    expect(rule('.neuwo-menu-item__control:not([aria-disabled="true"]):hover > .neuwo-menu-item__start').color).toBe("var(--neuwo-color-blue)");
+    expect(rule('.neuwo-menu-item__control:not([aria-disabled="true"]):hover > .neuwo-menu-item__start').color).toBe("var(--neuwo-color-blue-ink)");
   });
 
   it("sets the hint and the heading muted and small, the hint at the inline end", () => {
@@ -148,14 +148,14 @@ describe("menu.css recipe", () => {
       "mask-image": "var(--neuwo-icon-dot)",
       "-webkit-mask-image": "var(--neuwo-icon-dot)",
     });
-    expect(rule('.neuwo-menu-item__control[aria-checked="true"]')).toEqual({ color: "var(--neuwo-color-blue)" });
+    expect(rule('.neuwo-menu-item__control[aria-checked="true"]')).toEqual({ color: "var(--neuwo-color-blue-ink)" });
     expect(rule('.neuwo-menu-item__control[aria-checked="true"] > .neuwo-menu-item__check')).toEqual({ visibility: "visible" });
   });
 
   it("colours both tones' label and icon, hover included, and tints their hover", () => {
     for (const [tone, colour, tint] of [
-      ["red", "var(--neuwo-color-red)", "color-mix(in srgb, var(--neuwo-color-red) 12%, transparent)"],
-      ["green", "var(--neuwo-color-green)", "var(--neuwo-tint-green-10)"],
+      ["red", "var(--neuwo-color-red-ink)", "color-mix(in srgb, var(--neuwo-color-red) 12%, transparent)"],
+      ["green", "var(--neuwo-color-green-ink)", "var(--neuwo-tint-green-10)"],
     ]) {
       const control = `.neuwo-menu-item--${tone} > .neuwo-menu-item__control`;
       for (const selector of [control, `${control} > .neuwo-menu-item__start`, `${control}:hover > .neuwo-menu-item__start`]) {

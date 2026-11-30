@@ -43,7 +43,7 @@ describe("form-check.css recipe", () => {
     for (const token of ["--neuwo-icon-check", "--neuwo-icon-dot"]) expect(tokens, token).toMatch(new RegExp(`${token}: url\\("data:image/svg\\+xml,[^"]*"\\);`));
     const shared = body('.neuwo-form-check__input:checked::before,\n.neuwo-form-check__input[type="checkbox"]:indeterminate::before');
     expect(shared).toContain('content: "";');
-    expect(shared).toContain("background: var(--neuwo-color-white);");
+    expect(shared).toContain("background: var(--neuwo-color-on-brand);");
   });
 
   it("draws the marks in CanvasText under forced colours, where the forced Canvas background would hide them", () => {
@@ -54,7 +54,7 @@ describe("form-check.css recipe", () => {
   it("uses the disabled token and a red error accent, with no hex colour literals", () => {
     expect(css).toContain("var(--neuwo-opacity-disabled)");
     expect(css).toContain(".neuwo-form-check--error > .neuwo-form-check__input");
-    expect(css).toContain("var(--neuwo-color-red)");
+    expect(css).toContain("var(--neuwo-color-red-ink)");
     expect(css).toContain("var(--neuwo-shadow-danger)");
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
@@ -86,7 +86,7 @@ describe("controls.css, the selection shell", () => {
   });
 
   it("reserves one line for the error message in red", () => {
-    expect(controls).toMatch(/\.neuwo-choice__error\s*\{[^}]*display: block;[^}]*min-height: 1lh;[^}]*var\(--neuwo-font-size-sm\)[^}]*var\(--neuwo-color-red\)/);
+    expect(controls).toMatch(/\.neuwo-choice__error\s*\{[^}]*display: block;[^}]*min-height: 1lh;[^}]*var\(--neuwo-font-size-sm\)[^}]*var\(--neuwo-color-red-ink\)/);
     expect(controls).not.toContain(".control-error");
     expect(controls).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });

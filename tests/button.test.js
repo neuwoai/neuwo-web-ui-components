@@ -798,7 +798,7 @@ describe("button.css", () => {
   });
 
   it("keeps a solid link button white on hover over typography's a:hover", () => {
-    expect(buttonCss).toMatch(/\.neuwo-btn--solid:hover \{[^}]*color: var\(--neuwo-color-white\);/);
+    expect(buttonCss).toMatch(/\.neuwo-btn--solid:hover \{[^}]*color: var\(--neuwo-color-on-brand\);/);
   });
 
   it("lays the control out with a gap token for icons", () => {

@@ -42,12 +42,12 @@ describe("combobox.css recipe", () => {
   });
 
   it("greys the placeholder text of the button trigger only, not what the user types into the searchable one", () => {
-    expect(rule(".neuwo-combobox__trigger[data-placeholder] .neuwo-combobox__value")).toContain("var(--neuwo-color-grey-400)");
+    expect(rule(".neuwo-combobox__trigger[data-placeholder] .neuwo-combobox__value")).toContain("var(--neuwo-color-text-muted)");
     expect(rule(".neuwo-combobox__trigger[data-placeholder]")).toBeNull();
   });
 
   it("marks the selected option with blue text and no check-mark gutter", () => {
-    expect(rule('.neuwo-combobox__option[aria-selected="true"]')).toContain("color: var(--neuwo-color-blue)");
+    expect(rule('.neuwo-combobox__option[aria-selected="true"]')).toContain("color: var(--neuwo-color-blue-ink)");
     expect(css).not.toContain(".neuwo-combobox__option::before");
   });
 

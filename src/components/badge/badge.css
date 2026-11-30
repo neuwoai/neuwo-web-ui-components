@@ -11,7 +11,7 @@ neuwo-badge {
   letter-spacing: 0.08em;
 
   display: inline-block;
-  color: var(--neuwo-color-blue);
+  color: var(--neuwo-color-blue-ink);
   background: var(--neuwo-tint-blue-8);
   border: 1px solid var(--neuwo-tint-blue-20);
   padding: var(--neuwo-space-1) var(--neuwo-space-3);
@@ -20,7 +20,7 @@ neuwo-badge {
 
 /* Colour axis: blue is the base; green swaps the tints. */
 .neuwo-badge--green {
-  color: var(--neuwo-color-green);
+  color: var(--neuwo-color-green-ink);
   background: var(--neuwo-tint-green-8);
   border-color: var(--neuwo-tint-green-20);
 }

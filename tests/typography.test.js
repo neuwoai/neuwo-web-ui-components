@@ -47,10 +47,10 @@ describe("typography stylesheet", () => {
     expect(typographyCss).toMatch(/^a,\n\.neuwo-link \{$/m);
     expect(typographyCss).toMatch(/^a:hover,\n\.neuwo-link:hover \{$/m);
     expect(typographyCss).toMatch(
-      /\.neuwo-link:hover \{[^}]*color:\s*var\(--neuwo-color-blue-dark\)/
+      /\.neuwo-link:hover \{[^}]*color:\s*var\(--neuwo-color-blue-ink-hover\)/
     );
     expect(typographyCss).toMatch(
-      /\.neuwo-link--hover-green:hover \{[^}]*color:\s*var\(--neuwo-color-green\)/
+      /\.neuwo-link--hover-green:hover \{[^}]*color:\s*var\(--neuwo-color-green-ink\)/
     );
     // !important here would leave a consumer no way to override it.
     expect(typographyCss).not.toMatch(/\.neuwo-link--hover-green:hover \{[^}]*!important/);

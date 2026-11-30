@@ -67,8 +67,8 @@ describe("notice.css recipe", () => {
   });
 
   it("gives a filled close button a subtle white background, stronger on hover and keyboard focus", () => {
-    expect(ruleFor(".neuwo-notice__dismiss--filled")).toMatch(/background-color: color-mix\(in srgb, var\(--neuwo-color-white\) 15%, transparent\);/);
-    expect(ruleFor(".neuwo-notice__dismiss--filled:hover,\n.neuwo-notice__dismiss--filled:focus-visible")).toMatch(/background-color: color-mix\(in srgb, var\(--neuwo-color-white\) 25%, transparent\);/);
+    expect(ruleFor(".neuwo-notice__dismiss--filled")).toMatch(/background-color: color-mix\(in srgb, var\(--neuwo-color-overlay\) 15%, transparent\);/);
+    expect(ruleFor(".neuwo-notice__dismiss--filled:hover,\n.neuwo-notice__dismiss--filled:focus-visible")).toMatch(/background-color: color-mix\(in srgb, var\(--neuwo-color-overlay\) 25%, transparent\);/);
     expect(ruleFor(".neuwo-notice__dismiss")).toMatch(/transition: opacity var\(--neuwo-transition-fast\), color var\(--neuwo-transition-fast\), background-color var\(--neuwo-transition-fast\);/);
   });
 
@@ -77,7 +77,7 @@ describe("notice.css recipe", () => {
     const active = ruleFor(".neuwo-notice__dismiss:hover,\n.neuwo-notice__dismiss:focus-visible");
     expect(active).toMatch(/opacity: 1;/);
     expect(active).toMatch(/color: var\(--neuwo-color-heading\);/);
-    expect(active).toMatch(/background-color: color-mix\(in srgb, var\(--neuwo-color-white\) 10%, transparent\);/);
+    expect(active).toMatch(/background-color: color-mix\(in srgb, var\(--neuwo-color-overlay\) 10%, transparent\);/);
     expect(declarations.indexOf(".neuwo-notice__dismiss--filled:hover")).toBeGreaterThan(declarations.indexOf(".neuwo-notice__dismiss:hover"));
   });
 

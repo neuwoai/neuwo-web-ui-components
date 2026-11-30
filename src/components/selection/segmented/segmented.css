@@ -67,7 +67,7 @@ neuwo-segmented:not([hidden]) {
 
 .neuwo-segmented__option[aria-checked="true"] {
   background: var(--neuwo-color-blue);
-  color: var(--neuwo-color-white);
+  color: var(--neuwo-color-on-brand);
 }
 
 .neuwo-segmented__indicator[data-neuwo-placed] ~ .neuwo-segmented__option[aria-checked="true"] {
@@ -80,7 +80,7 @@ neuwo-segmented:not([hidden]) {
 }
 
 .neuwo-segmented--error {
-  border-color: var(--neuwo-color-red);
+  border-color: var(--neuwo-color-red-ink);
   box-shadow: var(--neuwo-shadow-danger);
 }
 

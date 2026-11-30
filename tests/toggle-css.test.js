@@ -69,7 +69,7 @@ describe("toggle.css recipe", () => {
     expect(thumb).toMatch(/\bleft: 0\.25rem;/);
     expect(thumb).toMatch(/transform: translateY\(-50%\);/);
     expect(thumb).toMatch(/transition: transform var\(--neuwo-transition-fast\);/);
-    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after")).toMatch(/^\s*transform: translateY\(-50%\) translateX\(1\.5rem\);\s*$/);
+    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after")).toMatch(/^\s*background: var\(--neuwo-color-on-brand\);\s*transform: translateY\(-50%\) translateX\(1\.5rem\);\s*$/);
     expect(body(".neuwo-form-toggle__track:dir(rtl)::after")).toMatch(/^\s*left: auto;\s*right: 0\.25rem;\s*$/);
     expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track:dir(rtl)::after")).toMatch(/^\s*transform: translateY\(-50%\) translateX\(-1\.5rem\);\s*$/);
     for (const [, transition] of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/transition:\s*([^;]+);/g)) {

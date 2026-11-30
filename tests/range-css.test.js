@@ -14,7 +14,7 @@ describe("range.css recipe", () => {
     expect(css).toContain(".neuwo-range");
     expect(css).toContain("var(--neuwo-glass-bg)");
     expect(css).toContain("var(--neuwo-color-blue)");
-    expect(css).toContain("var(--neuwo-color-white)");
+    expect(css).toContain("var(--neuwo-color-on-brand)");
     expect(css).toContain("var(--neuwo-tint-blue-15)");
     expect(css).toContain("var(--neuwo-radius-full)");
     expect(css).toContain("var(--neuwo-opacity-disabled)");

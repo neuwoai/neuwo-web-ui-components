@@ -93,7 +93,7 @@ neuwo-menu-item:not([hidden]) {
 }
 
 .neuwo-menu-item__control:not([aria-disabled="true"]):hover > .neuwo-menu-item__start {
-  color: var(--neuwo-color-blue);
+  color: var(--neuwo-color-blue-ink);
 }
 
 .neuwo-menu-item__hint {
@@ -138,7 +138,7 @@ neuwo-menu-item:not([hidden]) {
 }
 
 .neuwo-menu-item__control[aria-checked="true"] {
-  color: var(--neuwo-color-blue);
+  color: var(--neuwo-color-blue-ink);
 }
 
 .neuwo-menu-item__control[aria-checked="true"] > .neuwo-menu-item__check {
@@ -197,7 +197,7 @@ neuwo-menu-item:not([hidden]) {
 .neuwo-menu-item--red > .neuwo-menu-item__control,
 .neuwo-menu-item--red > .neuwo-menu-item__control > .neuwo-menu-item__start,
 .neuwo-menu-item--red > .neuwo-menu-item__control:hover > .neuwo-menu-item__start {
-  color: var(--neuwo-color-red);
+  color: var(--neuwo-color-red-ink);
 }
 
 .neuwo-menu-item--red > .neuwo-menu-item__control:hover {
@@ -207,7 +207,7 @@ neuwo-menu-item:not([hidden]) {
 .neuwo-menu-item--green > .neuwo-menu-item__control,
 .neuwo-menu-item--green > .neuwo-menu-item__control > .neuwo-menu-item__start,
 .neuwo-menu-item--green > .neuwo-menu-item__control:hover > .neuwo-menu-item__start {
-  color: var(--neuwo-color-green);
+  color: var(--neuwo-color-green-ink);
 }
 
 .neuwo-menu-item--green > .neuwo-menu-item__control:hover {

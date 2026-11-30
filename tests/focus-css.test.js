@@ -44,7 +44,7 @@ describe("focus recipe", () => {
 
   it.each(BORDERED)("turns the border blue and draws the band in %s", (file, selector) => {
     const body = ruleFor(read(file), selector);
-    expect(body).toMatch(/border-color:\s*var\(--neuwo-color-blue\);/);
+    expect(body).toMatch(/border-color:\s*var\(--neuwo-color-blue-ink\);/);
     expect(body).toMatch(/box-shadow:\s*var\(--neuwo-shadow-focus\);/);
     expect(body).toMatch(/outline:\s*var\(--neuwo-outline-focus\);/);
   });
@@ -78,8 +78,8 @@ describe("focus recipe", () => {
 
   it("lets focus win over the error state on a field", () => {
     const css = read("src/components/fields/field.css");
-    expect(css.match(/^\.neuwo-input--error,\n[^{]*\{([^}]*)\}/m)?.[1]).toMatch(/border-color:\s*var\(--neuwo-color-red\);/);
-    expect(ruleFor(css, ".neuwo-input:focus-visible")).toMatch(/border-color:\s*var\(--neuwo-color-blue\);/);
+    expect(css.match(/^\.neuwo-input--error,\n[^{]*\{([^}]*)\}/m)?.[1]).toMatch(/border-color:\s*var\(--neuwo-color-red-ink\);/);
+    expect(ruleFor(css, ".neuwo-input:focus-visible")).toMatch(/border-color:\s*var\(--neuwo-color-blue-ink\);/);
   });
 
   it("lets focus win over the error state on a checkbox and a radio, whose rules weigh the same", () => {

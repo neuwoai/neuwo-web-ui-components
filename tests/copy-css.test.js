@@ -76,7 +76,7 @@ describe("copy.css recipe", () => {
   it("holds the confirmation solid and green from the host state, so it reads without a hover", () => {
     const rule = ruleFor(COPIED);
     expect(rule).toMatch(/opacity:\s*1/);
-    expect(rule).toMatch(/color:\s*var\(--neuwo-color-green\)/);
+    expect(rule).toMatch(/color:\s*var\(--neuwo-color-green-ink\)/);
     expect(declarations).not.toContain("--done");
   });
 
@@ -121,7 +121,7 @@ describe("copy.css recipe", () => {
       "--neuwo-radius-md",
       "--neuwo-color-text-muted",
       "--neuwo-color-heading",
-      "--neuwo-color-green",
+      "--neuwo-color-green-ink",
       "--neuwo-color-surface-solid",
       "--neuwo-glass-border",
       "--neuwo-glass-border-hover",

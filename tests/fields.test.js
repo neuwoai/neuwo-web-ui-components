@@ -24,7 +24,7 @@ describe("field.css recipe", () => {
     expect(code).toContain("var(--neuwo-radius-lg)");
     expect(code).toContain(".neuwo-input:focus-visible");
     expect(code).toContain("var(--neuwo-shadow-focus)");
-    expect(code).toMatch(/\.neuwo-input::placeholder\s*\{\s*color:\s*var\(--neuwo-color-grey-400\)/);
+    expect(code).toMatch(/\.neuwo-input::placeholder\s*\{\s*color:\s*var\(--neuwo-color-text-muted\)/);
   });
 
   it("draws the required marker in the label's colour, so it never reads as an error", () => {
@@ -50,7 +50,7 @@ describe("field.css recipe", () => {
   });
 
   it("carries a tokenised error state with a reduced-motion guard", () => {
-    expect(code).toMatch(/\.neuwo-input--error,[^{]*\{[^}]*border-color:\s*var\(--neuwo-color-red\)/);
+    expect(code).toMatch(/\.neuwo-input--error,[^{]*\{[^}]*border-color:\s*var\(--neuwo-color-red-ink\)/);
     expect(code).toMatch(/\.neuwo-input--error,[^{]*\{[^}]*box-shadow:\s*var\(--neuwo-shadow-danger\)/);
     expect(code).toMatch(/\.neuwo-input--error,[^{]*\{[^}]*animation:\s*neuwo-field-shake/);
     expect(code).toContain("@keyframes neuwo-field-shake");
