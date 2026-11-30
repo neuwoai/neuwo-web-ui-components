@@ -1,4 +1,4 @@
-:where(neuwo-badge, neuwo-button, neuwo-checkbox, neuwo-combobox, neuwo-copy, neuwo-cta, neuwo-deal-id, neuwo-input, neuwo-logo, neuwo-menu, neuwo-menu-group, neuwo-menu-item, neuwo-nav-item, neuwo-nav-section, neuwo-notice, neuwo-radio, neuwo-radio-group, neuwo-range, neuwo-segmented, neuwo-sidebar, neuwo-spinner, neuwo-status-dot, neuwo-textarea, neuwo-toggle) {
+:where(neuwo-badge, neuwo-button, neuwo-checkbox, neuwo-combobox, neuwo-copy, neuwo-cta, neuwo-deal-id, neuwo-input, neuwo-logo, neuwo-menu, neuwo-menu-group, neuwo-menu-item, neuwo-nav-item, neuwo-nav-section, neuwo-notice, neuwo-radio, neuwo-radio-group, neuwo-range, neuwo-segmented, neuwo-sidebar, neuwo-spinner, neuwo-status-dot, neuwo-textarea, neuwo-theme-switch, neuwo-toggle) {
   box-sizing: border-box;
   font-family: var(--neuwo-font-text);
 
@@ -33,7 +33,8 @@
     .neuwo-sidebar, [class*="neuwo-sidebar__"], [class*="neuwo-sidebar--"],
     .neuwo-spinner, [class*="neuwo-spinner__"], [class*="neuwo-spinner--"],
     .neuwo-status-dot, [class*="neuwo-status-dot__"], [class*="neuwo-status-dot--"],
-    .neuwo-textarea, [class*="neuwo-textarea__"], [class*="neuwo-textarea--"]
+    .neuwo-textarea, [class*="neuwo-textarea__"], [class*="neuwo-textarea--"],
+    .neuwo-theme-switch, [class*="neuwo-theme-switch__"], [class*="neuwo-theme-switch--"]
   ) {
     /* Not on svg: revert would drop its presentation attributes, which browsers apply in the author origin. */
     &:where(:not(svg, svg *)),

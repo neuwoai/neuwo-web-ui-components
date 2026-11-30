@@ -21,6 +21,7 @@ export const LIGHT_COMPONENT_CSS = [
   "src/components/selection/radio/radio-group.css",
   "src/components/pill.css",
   "src/components/selection/segmented/segmented.css",
+  "src/components/theme-switch/theme-switch.css",
   "src/components/selection/toggle/toggle.css",
   "src/components/status-dot/status-dot.css",
 ];

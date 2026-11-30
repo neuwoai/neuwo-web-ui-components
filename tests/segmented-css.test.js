@@ -65,8 +65,8 @@ function mount(placedPill) {
 
 describe("segmented.css recipe", () => {
   it("styles the pill and its options from tokens, with no hex colour literals and no shadow selectors", () => {
-    expect(pill).toMatch(/:is\(\.neuwo-segmented\)\s*\{[^}]*position: relative;[^}]*background: var\(--neuwo-glass-bg-light\);/);
-    expect(pill).toMatch(/:is\(\.neuwo-segmented__option\)\s*\{[^}]*color: var\(--neuwo-color-text-muted\);/);
+    expect(pill).toMatch(/:is\(\.neuwo-segmented, \.neuwo-theme-switch\)\s*\{[^}]*position: relative;[^}]*background: var\(--neuwo-glass-bg-light\);/);
+    expect(pill).toMatch(/:is\(\.neuwo-segmented__option, \.neuwo-theme-switch__option\)\s*\{[^}]*color: var\(--neuwo-color-text-muted\);/);
     expect(css).toMatch(/\.neuwo-segmented__option:focus-visible\s*\{[^}]*box-shadow: var\(--neuwo-shadow-focus\);/);
     expect(css).toMatch(/\.neuwo-segmented__option:disabled\s*\{[^}]*opacity: var\(--neuwo-opacity-disabled\);/);
     expect(css).toMatch(/\.neuwo-segmented--error\s*\{[^}]*border-color: var\(--neuwo-color-red-ink\);[^}]*box-shadow: var\(--neuwo-shadow-danger\);/);
@@ -92,9 +92,9 @@ describe("segmented.css recipe", () => {
 
   it("slides the placed pill and fades the option colours, both stopped under reduced motion", () => {
     expect(css).toMatch(/\.neuwo-segmented__indicator\s*\{[^}]*transition: transform var\(--neuwo-transition-base\), width var\(--neuwo-transition-base\);/);
-    expect(pill).toMatch(/:is\(\.neuwo-segmented__option\)\s*\{[^}]*transition: color var\(--neuwo-transition-fast\);/);
+    expect(pill).toMatch(/:is\(\.neuwo-segmented__option, \.neuwo-theme-switch__option\)\s*\{[^}]*transition: color var\(--neuwo-transition-fast\);/);
     const selectors = rulesIn(reducedMotion).flatMap((rule) => (rule.declarations.get("transition") === "none" ? rule.selectors : []));
-    expect(selectors).toEqual(expect.arrayContaining([".neuwo-segmented__indicator", ":is(.neuwo-segmented__option)"]));
+    expect(selectors).toEqual(expect.arrayContaining([".neuwo-segmented__indicator", ":is(.neuwo-segmented__option, .neuwo-theme-switch__option)"]));
   });
 
   it("hides the form value over the pill, outweighing the reset's sizes", () => {

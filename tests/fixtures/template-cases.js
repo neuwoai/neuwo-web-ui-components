@@ -260,6 +260,11 @@ export const cases = {
     { name: "a disabled group", attrs: { name: "view", value: "json", disabled: "", orientation: "vertical" }, children: [view("visual", "Visual"), view("json", "JSON")] },
     { name: "required with an error", attrs: { name: "view", label: "View", required: "", error: "Choose a view" }, children: [view("visual", "Visual"), view("json", "JSON")] },
   ],
+  "neuwo-theme-switch": [
+    { name: "theme-switch", attrs: {}, children: [] },
+    { name: "theme-switch no-auto", attrs: { "no-auto": "" }, children: [] },
+    { name: "theme-switch renamed", attrs: { label: "Teema", "dark-label": "Tumma", "light-label": "Vaalea", "auto-label": "Automaattinen" }, children: [] },
+  ],
   "neuwo-deal-id": [
     { name: "default", attrs: {}, children: ["NW-CA-2026-04-8A3F"] },
     { name: "small", attrs: { size: "s" }, children: ["NW-1"] },
@@ -587,6 +592,8 @@ export function renderChildren(children, host) {
 }
 
 const REFERENCES = ["for", "aria-describedby", "aria-labelledby", "aria-controls"];
+// A name or form a template mints with ctx.id names no element, so it is told by sharing a minted id's scope.
+const MINTED = ["name", "form"];
 
 /** @type {Window | undefined} */
 let blank;
@@ -611,10 +618,19 @@ export function normalise(html, parsed) {
   /** @type {Map<string, string>} */
   const ids = new Map();
   for (const el of holder.content.querySelectorAll("[id]")) if (!ids.has(el.id)) ids.set(el.id, `id-${ids.size + 1}`);
+  const scopes = Array.from(ids.keys(), (id) => id.slice(0, id.lastIndexOf("-") + 1)).filter((scope) => scope.startsWith("neuwo"));
+  /** @type {Map<string, string>} */
+  const minted = new Map();
   for (const el of holder.content.querySelectorAll("*")) {
     if (el.hasAttribute("id")) el.id = ids.get(el.id);
     for (const name of REFERENCES) {
       if (el.hasAttribute(name)) el.setAttribute(name, el.getAttribute(name).replace(/\S+/g, (token) => ids.get(token) ?? token));
+    }
+    for (const name of MINTED) {
+      const value = el.getAttribute(name);
+      if (value === null || ids.has(value) || !scopes.some((scope) => value.startsWith(scope))) continue;
+      if (!minted.has(value)) minted.set(value, `minted-${minted.size + 1}`);
+      el.setAttribute(name, /** @type {string} */ (minted.get(value)));
     }
   }
   for (const el of holder.content.querySelectorAll("*")) {

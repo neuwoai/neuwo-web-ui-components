@@ -644,7 +644,7 @@ light DOM elements (`<neuwo-button>`, `<neuwo-badge>`, `<neuwo-deal-id>`, `<neuw
 `<neuwo-logo>`, `<neuwo-copy>`, `<neuwo-notice>`, `<neuwo-cta>`, `<neuwo-input>`, `<neuwo-textarea>`,
 `<neuwo-range>`, `<neuwo-combobox>`, `<neuwo-checkbox>`, `<neuwo-toggle>`, `<neuwo-radio>`,
 `<neuwo-radio-group>`, `<neuwo-segmented>`, `<neuwo-menu>`, `<neuwo-menu-group>`,
-`<neuwo-menu-item>`, `<neuwo-sidebar>`, `<neuwo-nav-section>`, `<neuwo-nav-item>` and `<neuwo-spinner>`) into their markup; MDX reads its own
+`<neuwo-menu-item>`, `<neuwo-sidebar>`, `<neuwo-nav-section>`, `<neuwo-nav-item>`, `<neuwo-spinner>` and `<neuwo-theme-switch>`) into their markup; MDX reads its own
 `jsxImportSource` option, not tsconfig's, so set it there too (in
 `@mdx-js/*` or Next's MDX config). Elements recognise markup React rendered, from Client or Server
 Components, and leave it to React, so without the setting a light DOM tag React renders stays bare.
@@ -652,7 +652,7 @@ The same setting adds every element to JSX with each attribute's allowed values 
 event's `detail`, so a misspelt variant fails the type check. React stays an optional peer
 dependency. A working project with controlled and uncontrolled forms is in [demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/react-vite).
 
-React renders the markup of all twenty-four elements itself, so they show from the first paint.
+React renders the markup of all twenty-five elements itself, so they show from the first paint.
 
 React 19 sets a property where the element has one and binds events, so the elements behave like
 native controls:
@@ -675,6 +675,9 @@ native controls:
   as you drive a checkbox's.
 - Cancel the notice's `dismiss` and drive `hidden` from state. Left alone, the element hides
   itself by setting `hidden` on a host React renders, which React does not know about.
+- Bind the theme switch's `change` in lower case, `onchange`, which hears only the element's own
+  event. React's `onChange` also reports the click on the radio inside, before `<html>` changes, so
+  it runs twice, the first time with the old theme.
 
 React 18 passes every prop to a custom element as a text attribute. `disabled={false}` becomes
 `disabled="false"`, which the element reads as disabled. `onClick` and `onInput` still work, but
@@ -867,7 +870,7 @@ export function Neuwo() {
 }
 ```
 
-Render `<Neuwo />` once in the root layout. Because the JSX runtime expands all twenty-four elements,
+Render `<Neuwo />` once in the root layout. Because the JSX runtime expands all twenty-five elements,
 the server-rendered HTML carries their full markup and they are on-brand from the first paint,
 before the bundle has run. Import `neuwo.css` instead of `neuwo-components.css` to add the
 typography and page surface. A working project is in [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/nextjs).
@@ -891,6 +894,7 @@ React's own controlled inputs do.
 | Toggle / Switch | `<neuwo-toggle>` | Stable |
 | Radio group | `<neuwo-radio-group>` / `<neuwo-radio>` | Stable |
 | Segmented control | `<neuwo-segmented>` | Stable |
+| Theme switch | `<neuwo-theme-switch>` | Stable |
 | Badge | `<neuwo-badge>` | Stable |
 | Deal-ID chip | `<neuwo-deal-id>` | Stable |
 | Status dot | `<neuwo-status-dot>` | Stable |
@@ -928,6 +932,8 @@ Published styling files, for direct linking or non-web use:
 | Radio group recipe | `@neuwo/web-ui-library--demo/components/selection/radio/radio-group.css` |
 | Toggle recipe | `@neuwo/web-ui-library--demo/components/selection/toggle/toggle.css` |
 | Segmented control recipe | `@neuwo/web-ui-library--demo/components/selection/segmented/segmented.css` |
+| Pill and its segments (segmented control, theme switch) | `@neuwo/web-ui-library--demo/components/pill.css` |
+| Theme switch recipe (link it with `pill.css`) | `@neuwo/web-ui-library--demo/components/theme-switch/theme-switch.css` |
 | Logo files | `@neuwo/web-ui-library--demo/logos/neuwo-logo--bg-dark.svg` |
 
 ## Restyling from the host
@@ -1056,6 +1062,13 @@ through the two tokens.
 | `.neuwo-segmented__option-label` | the `<span>` around each option's label |
 | `.neuwo-segmented__options` | the hidden `<select>` that keeps your `<option>` children |
 | `.neuwo-segmented__form-value` | the visually hidden native input that submits the value |
+| `.neuwo-theme-switch` | the theme switch's `role="radiogroup"` pill, a row of equal columns, around the radios, the indicator and the segments |
+| `.neuwo-theme-switch--no-auto` | the pill, by `no-auto` |
+| `.neuwo-theme-switch__input` | each visually hidden native radio, with `--dark`, `--light` or `--auto`; the one `<html>` names is checked once the element runs |
+| `.neuwo-theme-switch__indicator` | the brand-blue pill behind the selected segment, which slides a column per step |
+| `.neuwo-theme-switch__option` | each segment's `<label>`, with `--dark`, `--light` or `--auto`; the selected one draws its icon in `--neuwo-color-on-brand` |
+| `.neuwo-theme-switch__icon` | the segment's icon, a mask over `currentColor` |
+| `.neuwo-theme-switch__label` | the segment's visually hidden name |
 | `.neuwo-menu` | the menu's popover panel, `role="menu"`, with the id `<id>-panel` on a root menu |
 | `.neuwo-menu--drill` | a submenu's panel while it drills in over its parent's |
 | `.neuwo-menu--covered` | a panel while a submenu drills in over it, hidden |
@@ -2038,6 +2051,38 @@ A client navigation then swaps the page and leaves the sidebar as the reader had
 sections and its scroll included, while the new `current` moves the mark and opens the new page's
 sections. A hard reload opens the remembered sections through `remember`, whose script the server
 render carries. [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/nextjs) is the working app.
+
+## Theme switch
+
+`<neuwo-theme-switch>` is a pill of icon segments, Dark, Light and Auto, tied to the
+`data-neuwo-theme` attribute on `<html>`. It shows the page's theme, which no attribute or a value
+it does not know makes Dark, and follows every later change to the attribute, whoever makes it, so
+every switch on a page moves together. A pick sets the attribute on `<html>` to `dark`, `light` or
+`auto` and fires a bubbling `change` on the element, and the read-only `value` property gives the
+page's theme.
+
+```html
+<neuwo-theme-switch onchange="localStorage.setItem('neuwo-theme', this.value)"></neuwo-theme-switch>
+<neuwo-theme-switch no-auto label="Teema" dark-label="Tumma" light-label="Vaalea"></neuwo-theme-switch>
+```
+
+- **Two forms.** Three-way by default; `no-auto` drops the Auto segment, for a site that offers
+  only dark and light. On a page set to `auto` such a switch shows no segment selected, and a pick
+  sets `dark` or `light`.
+- **Names.** `label` names the radiogroup (Theme by default), and `dark-label`, `light-label` and
+  `auto-label` name the segments (Dark, Light and Auto) and give each its hover title; set them to
+  the visitor's language.
+- **Storing the choice and applying it before the first paint are the site's.** The switch stores
+  nothing: store `this.value` on `change`, as above, and set the stored value on `<html>` before
+  the page paints, from a script in `<head>` or on the server, so a stored Light never flashes dark.
+- **Right from the first frame.** Served or React-rendered markup shows the page's theme before
+  the script runs, from CSS keyed on the attribute. Once the element runs, the checked radio
+  carries the selection, so a switch inside a shadow root shows it too. The pill slides from one
+  segment to the next, never on the first paint and not under reduced motion.
+- **Native radios.** Each segment is a visually hidden radio with a `<label>`, so the arrow keys
+  move and pick as on any radio group, and Home and End pick the first and last segment. The radios
+  belong to no form, so a site's form never submits or resets them. The element writes nothing in
+  its own markup: only the radios' `checked` property and, on a pick, the attribute on `<html>`.
 
 ## Spinner
 

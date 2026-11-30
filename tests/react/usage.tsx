@@ -100,6 +100,7 @@ export function Usage() {
       </neuwo-segmented>
       <neuwo-segmented defaultValue="visual" required form="search" no-error-line onInput={(e) => e.currentTarget.commit("json")} />
       <neuwo-segmented {...register("view")} />
+      <neuwo-theme-switch no-auto dark-label="Tumma" onchange={(event) => event.currentTarget.value} />
       <neuwo-input type="number" min={0} max="10" step={0.5} minlength={1} maxlength="5" />
       <neuwo-range min="0" max={100} step={10} />
       <neuwo-textarea rows="4" minlength={2} maxlength={200} />
@@ -142,6 +143,8 @@ export function Usage() {
       <neuwo-nav-section open="open" />
       {/* @ts-expect-error a navigate reports a string href */}
       <neuwo-sidebar onnavigate={(e) => e.detail.href.toFixed()} />
+      {/* @ts-expect-error the theme switch's value is the theme's name */}
+      <neuwo-theme-switch onchange={(event) => event.currentTarget.value.toFixed()} />
       {/* @ts-expect-error not an element the library defines */}
       <neuwo-nope />
     </>

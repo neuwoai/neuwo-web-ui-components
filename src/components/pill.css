@@ -1,4 +1,4 @@
-:is(.neuwo-segmented) {
+:is(.neuwo-segmented, .neuwo-theme-switch) {
   position: relative;
   display: inline-flex;
   gap: 0.125rem;
@@ -8,7 +8,7 @@
   background: var(--neuwo-glass-bg-light);
 }
 
-:is(.neuwo-segmented__option) {
+:is(.neuwo-segmented__option, .neuwo-theme-switch__option) {
   position: relative;
   z-index: 1;
   padding: var(--neuwo-space-1) var(--neuwo-space-4);
@@ -35,7 +35,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.neuwo-segmented__option) {
+  :is(.neuwo-segmented__option, .neuwo-theme-switch__option) {
     transition: none;
   }
 }

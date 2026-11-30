@@ -220,10 +220,19 @@ describe("JSX types", () => {
     expect(button).not.toContain("onChange");
   });
 
-  it("leaves native events to React's own handlers", () => {
-    expect(types).not.toMatch(/\bonchange\?/);
+  it("leaves native events to React's own handlers, but a change on an element with no value of its own", () => {
+    expect(types.match(/\bonchange\?/g)).toHaveLength(1);
     expect(types).not.toMatch(/\boninput\?/);
     expect(types).not.toContain("onundefined");
+  });
+
+  it("binds the theme switch's own change by name, typed on the element, and gives it no form props", () => {
+    const themeSwitch = block("neuwo-theme-switch");
+    expect(themeSwitch).toContain("onchange?: (event: Event & { currentTarget: NeuwoThemeSwitch; target: NeuwoThemeSwitch }) => void;");
+    expect(themeSwitch).toContain('"no-auto"?: boolean;');
+    expect(themeSwitch).not.toMatch(/\bvalue\?:|defaultValue|onChange/);
+    const generated = jsxElementsTypes({ modules: [{ declarations: [{ kind: "class", name: "Picker", tagName: "x-picker", attributes: [], events: [{ name: "change", type: { text: "Event" } }] }] }] });
+    expect(generated).toContain("onchange?: (event: Event & { currentTarget: Picker; target: Picker }) => void;");
   });
 
   it("re-exports the production runtime with the element types attached", () => {
@@ -252,6 +261,7 @@ describe("JSX change targets", () => {
     "neuwo-textarea": ["", (host) => host.control.dispatchEvent(new Event("change", { bubbles: true }))],
     "neuwo-combobox": [OPTIONS, (host) => (host.open(), host.querySelector('.neuwo-combobox__option[data-value="b"]').click())],
     "neuwo-segmented": [OPTIONS, (host) => host.querySelector('.neuwo-segmented__option[data-value="b"]').click()],
+    "neuwo-theme-switch": ["", (host) => (host.querySelector(".neuwo-theme-switch__option--light").click(), document.documentElement.removeAttribute("data-neuwo-theme"))],
   };
 
   it("lists every element with a change event, so a new one must decide its target", () => {

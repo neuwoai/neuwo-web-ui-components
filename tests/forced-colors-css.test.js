@@ -55,7 +55,7 @@ describe("forced colours", () => {
         expect(rule.declarations.get("outline-offset"), `${file} ${rule.selectors[0]}`).toBe("var(--neuwo-outline-focus-offset)");
       }
     }
-    expect(rings).toBe(8);
+    expect(rings).toBe(9);
   });
 
   it("removes an outline only from a focused element whose part inside takes the system's own ring, which forced colours paint", () => {

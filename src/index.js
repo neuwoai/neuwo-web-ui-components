@@ -22,6 +22,7 @@ import "./components/sidebar/neuwo-nav-item.js"; // self-registers <neuwo-nav-it
 import "./components/sidebar/neuwo-nav-section.js"; // self-registers <neuwo-nav-section>
 import "./components/sidebar/neuwo-sidebar.js"; // self-registers <neuwo-sidebar>
 import "./components/spinner/neuwo-spinner.js"; // self-registers <neuwo-spinner>
+import "./components/theme-switch/neuwo-theme-switch.js"; // self-registers <neuwo-theme-switch>
 
 export { NeuwoButton } from "./components/button/neuwo-button.js";
 export { NeuwoInput } from "./components/fields/input/neuwo-input.js";
@@ -47,3 +48,4 @@ export { NeuwoNavItem } from "./components/sidebar/neuwo-nav-item.js";
 export { NeuwoNavSection } from "./components/sidebar/neuwo-nav-section.js";
 export { NeuwoSidebar } from "./components/sidebar/neuwo-sidebar.js";
 export { NeuwoSpinner } from "./components/spinner/neuwo-spinner.js";
+export { NeuwoThemeSwitch } from "./components/theme-switch/neuwo-theme-switch.js";

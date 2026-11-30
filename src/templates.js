@@ -21,6 +21,7 @@ import { sidebarTemplate } from "./components/sidebar/sidebar.template.js";
 import { spinnerTemplate } from "./components/spinner/spinner.template.js";
 import { statusDotTemplate } from "./components/status-dot/status-dot.template.js";
 import { textareaTemplate } from "./components/fields/textarea/textarea.template.js";
+import { themeSwitchTemplate } from "./components/theme-switch/theme-switch.template.js";
 import { toggleTemplate } from "./components/selection/toggle/toggle.template.js";
 
 /** @type {Record<string, import("./core/template.js").Template>} */
@@ -48,5 +49,6 @@ export const templates = {
   "neuwo-spinner": spinnerTemplate,
   "neuwo-status-dot": statusDotTemplate,
   "neuwo-textarea": textareaTemplate,
+  "neuwo-theme-switch": themeSwitchTemplate,
   "neuwo-toggle": toggleTemplate,
 };

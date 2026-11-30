@@ -59,6 +59,7 @@ const EXPECTED_TAGS = [
   "neuwo-status-dot", "neuwo-cta", "neuwo-notice", "neuwo-logo", "neuwo-copy",
   "neuwo-menu", "neuwo-menu-group", "neuwo-menu-item",
   "neuwo-nav-item", "neuwo-nav-section", "neuwo-sidebar", "neuwo-spinner",
+  "neuwo-theme-switch",
 ];
 
 // Removed on purpose: the combobox replaces `neuwo-select`, and `foundation/navigation.css` `neuwo-dropdown`.
@@ -322,6 +323,14 @@ describe("custom-elements.json", () => {
   it("documents the spinner's attributes", () => {
     const attrs = attributesFor(manifest, "neuwo-spinner");
     for (const a of ["size", "variant", "label"]) expect(attrs).toContain(a);
+  });
+
+  it("documents the theme switch's attributes and its change event", () => {
+    const attrs = attributesFor(manifest, "neuwo-theme-switch");
+    expect([...attrs].sort()).toEqual(["auto-label", "dark-label", "label", "light-label", "no-auto"]);
+    const events = declByTag(manifest, "neuwo-theme-switch").events;
+    expect(events.map((event) => [event.name, event.type?.text])).toEqual([["change", "Event"]]);
+    expect(events[0].description).toBe("the visitor picked a theme; read it from value");
   });
 
   it("documents the cta's attributes", () => {

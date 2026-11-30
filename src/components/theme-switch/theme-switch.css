@@ -1,0 +1,158 @@
+neuwo-theme-switch:not([hidden]) {
+  display: inline-flex;
+}
+
+.neuwo-theme-switch {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+.neuwo-theme-switch__input,
+.neuwo-theme-switch__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.neuwo-theme-switch__option {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--neuwo-space-1) var(--neuwo-space-2);
+}
+
+.neuwo-theme-switch__option:hover {
+  color: var(--neuwo-color-heading);
+}
+
+.neuwo-theme-switch__input--dark:focus-visible ~ .neuwo-theme-switch__option--dark,
+.neuwo-theme-switch__input--light:focus-visible ~ .neuwo-theme-switch__option--light,
+.neuwo-theme-switch__input--auto:focus-visible ~ .neuwo-theme-switch__option--auto {
+  outline: var(--neuwo-outline-focus);
+  outline-offset: var(--neuwo-outline-focus-offset);
+  box-shadow: var(--neuwo-shadow-focus);
+}
+
+.neuwo-theme-switch__icon {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+}
+
+.neuwo-theme-switch__option--dark .neuwo-theme-switch__icon {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.neuwo-theme-switch__option--light .neuwo-theme-switch__icon {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.neuwo-theme-switch__option--auto .neuwo-theme-switch__icon {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 3.5a8.5 8.5 0 0 1 0 17z' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 3.5a8.5 8.5 0 0 1 0 17z' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Out of the grid in its first cell, whose end lines it names, as an absolute box's auto end is the pill's padding edge. */
+.neuwo-theme-switch__indicator {
+  position: absolute;
+  z-index: 0;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: 0;
+  display: none;
+  background: var(--neuwo-color-blue);
+  border-radius: var(--neuwo-radius-full);
+  pointer-events: none;
+  transition: translate var(--neuwo-transition-base);
+}
+
+:root:not([data-neuwo-theme="light"]):not([data-neuwo-theme="auto"]) neuwo-theme-switch:not(:defined) .neuwo-theme-switch__option--dark,
+:root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__option--light,
+:root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__option--auto,
+neuwo-theme-switch:defined .neuwo-theme-switch__input--dark:checked ~ .neuwo-theme-switch__option--dark,
+neuwo-theme-switch:defined .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__option--light,
+neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__option--auto {
+  color: var(--neuwo-color-on-brand);
+}
+
+:root:not([data-neuwo-theme="light"]):not([data-neuwo-theme="auto"]) neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--dark ~ .neuwo-theme-switch__indicator,
+:root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--light ~ .neuwo-theme-switch__indicator,
+:root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--auto ~ .neuwo-theme-switch__indicator,
+neuwo-theme-switch:defined .neuwo-theme-switch__input--dark:checked ~ .neuwo-theme-switch__indicator,
+neuwo-theme-switch:defined .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__indicator,
+neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__indicator {
+  display: block;
+}
+
+/* Each step is a column and the pill's gap, 0.125rem in pill.css. */
+:root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--light ~ .neuwo-theme-switch__indicator,
+neuwo-theme-switch:defined .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__indicator {
+  translate: calc(100% + 0.125rem);
+}
+
+:root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--auto ~ .neuwo-theme-switch__indicator,
+neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__indicator {
+  translate: calc(2 * (100% + 0.125rem));
+}
+
+:root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--light ~ .neuwo-theme-switch__indicator:dir(rtl),
+neuwo-theme-switch:defined .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__indicator:dir(rtl) {
+  translate: calc(-1 * (100% + 0.125rem));
+}
+
+:root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--auto ~ .neuwo-theme-switch__indicator:dir(rtl),
+neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__indicator:dir(rtl) {
+  translate: calc(-2 * (100% + 0.125rem));
+}
+
+/* Forced colours paint the blue pill and the masked icons over with Canvas, so neither the selection nor the icons would show. */
+@media (forced-colors: active) {
+  .neuwo-theme-switch__icon {
+    background: CanvasText;
+  }
+
+  :root:not([data-neuwo-theme="light"]):not([data-neuwo-theme="auto"]) neuwo-theme-switch:not(:defined) .neuwo-theme-switch__option--dark,
+  :root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__option--light,
+  :root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__option--auto,
+  neuwo-theme-switch:defined .neuwo-theme-switch__input--dark:checked ~ .neuwo-theme-switch__option--dark,
+  neuwo-theme-switch:defined .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__option--light,
+  neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__option--auto {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :root:not([data-neuwo-theme="light"]):not([data-neuwo-theme="auto"]) neuwo-theme-switch:not(:defined) .neuwo-theme-switch__option--dark .neuwo-theme-switch__icon,
+  :root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__option--light .neuwo-theme-switch__icon,
+  :root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__option--auto .neuwo-theme-switch__icon,
+  neuwo-theme-switch:defined .neuwo-theme-switch__input--dark:checked ~ .neuwo-theme-switch__option--dark .neuwo-theme-switch__icon,
+  neuwo-theme-switch:defined .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__option--light .neuwo-theme-switch__icon,
+  neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__option--auto .neuwo-theme-switch__icon {
+    background: HighlightText;
+  }
+
+  .neuwo-theme-switch__indicator {
+    background: Highlight;
+  }
+
+  /* The selected segment opts out above, so its focus outline would stay transparent and its ring would show. */
+  .neuwo-theme-switch__input--dark:focus-visible ~ .neuwo-theme-switch__option--dark,
+  .neuwo-theme-switch__input--light:focus-visible ~ .neuwo-theme-switch__option--light,
+  .neuwo-theme-switch__input--auto:focus-visible ~ .neuwo-theme-switch__option--auto {
+    outline-color: CanvasText;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neuwo-theme-switch__indicator {
+    transition: none;
+  }
+}
