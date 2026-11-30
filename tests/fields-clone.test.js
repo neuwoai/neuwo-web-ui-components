@@ -205,6 +205,32 @@ describe("selection controls copied with cloneNode(true)", () => {
   }
 });
 
+const OWNED =
+  `<neuwo-input name="email" form="signup" label="Email"></neuwo-input>` +
+  `<neuwo-segmented name="view" form="signup" value="json"><option value="table">Table</option><option value="json">JSON</option></neuwo-segmented>`;
+
+describe("controls with an author's name and form, copied with cloneNode(true)", () => {
+  for (const [source, html] of [
+    ["rendered by the elements", OWNED],
+    ["served", expand(OWNED)],
+  ]) {
+    it(`keep the name and form on the native control of a copy of controls ${source}`, () => {
+      const holder = form(html);
+      const originals = Array.from(holder.children);
+      const copies = originals.map((host) => /** @type {Element} */ (host.cloneNode(true)));
+      holder.append(...copies);
+      const owned = (host) => [host.control.getAttribute("name"), host.control.getAttribute("form")];
+      expect(originals.map(owned)).toEqual([
+        ["email", "signup"],
+        ["view", "signup"],
+      ]);
+      expect(copies.map(owned)).toEqual(originals.map(owned));
+      const ids = Array.from(document.querySelectorAll("[id]"), (el) => el.id);
+      expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
+    });
+  }
+});
+
 describe("React roots served without identifierPrefix", () => {
   it("keep React's ids when the elements adopt them before hydration, with no console.error", async () => {
     const errors = vi.spyOn(console, "error");

@@ -75,6 +75,10 @@ export class NeuwoThemeSwitch extends NeuwoElement {
 
   connect() {
     this.#sync();
+    // A copy's checked radio joins the same-named group as it connects, unchecking the original's before the copy is renamed.
+    for (const other of /** @type {Document | ShadowRoot} */ (this.getRootNode()).querySelectorAll("neuwo-theme-switch")) {
+      if (other !== this && other instanceof NeuwoThemeSwitch) other.#sync();
+    }
     this.#observer ??= new MutationObserver(this.#sync);
     this.#observer.observe(this.ownerDocument.documentElement, { attributes: true, attributeFilter: [THEME] });
     // Captured, so a radio's own input and change stop before a listener React put on the host hears them.

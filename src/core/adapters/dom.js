@@ -39,7 +39,7 @@ import { idScope } from "../ids.js";
 const SVG = "http://www.w3.org/2000/svg";
 const ELEMENT = 1;
 const TEXT = 3;
-const REFERENCES = ["id", "for", "aria-describedby", "aria-controls", "aria-labelledby", "aria-activedescendant"];
+const REFERENCES = ["id", "for", "aria-describedby", "aria-controls", "aria-labelledby", "aria-activedescendant", "name", "form"];
 // The HTML and DOM adapters mint ids as neuwo-s1- and neuwo-c1-; React's useId ones are React's to keep unique.
 const MINTED = /^neuwo-[cs]\d+-/;
 

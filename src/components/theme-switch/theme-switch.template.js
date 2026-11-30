@@ -7,9 +7,9 @@ const NAMES = { dark: "Dark", light: "Light", auto: "Auto" };
 
 /**
  * The theme switch: a radiogroup of one radio per theme, the sliding pill, then one label per radio holding its icon
- * and its visually hidden name. The radios share a name and name a form id no element has, so they have no form owner
- * and a site's form never submits or resets them. No radio is checked in the markup: the selected look is CSS keyed
- * on the page's `data-neuwo-theme` until the element runs, and on the checked radio after.
+ * and its visually hidden name. Every radio's name and form are the group's id: the group is no form, so the radios
+ * have no form owner and a site's form never submits or resets them. No radio is checked in the markup: the selected
+ * look is CSS keyed on the page's `data-neuwo-theme` until the element runs, and on the checked radio after.
  * @param {Record<string, string>} attrs
  * @param {import("../../core/template.js").TemplateContext} ctx
  * @returns {import("../../core/template.js").TemplateNode}
@@ -20,17 +20,18 @@ export function themeSwitchTemplate(attrs, ctx) {
   const themes = noAuto ? ["dark", "light"] : ["dark", "light", "auto"];
   /** @param {Theme} theme */
   const nameOf = (theme) => attrs[`${theme}-label`] || NAMES[theme];
+  const group = ctx.id("group");
   return h(
     "div",
-    { class: noAuto ? "neuwo-theme-switch neuwo-theme-switch--no-auto" : "neuwo-theme-switch", role: "radiogroup", "aria-label": attrs.label || "Theme" },
+    { class: noAuto ? "neuwo-theme-switch neuwo-theme-switch--no-auto" : "neuwo-theme-switch", id: group, role: "radiogroup", "aria-label": attrs.label || "Theme" },
     themes.map((theme) =>
       h("input", {
         class: `neuwo-theme-switch__input neuwo-theme-switch__input--${theme}`,
         type: "radio",
         id: ctx.id(theme),
-        name: ctx.id("choice"),
+        name: group,
         value: theme,
-        form: ctx.id("detached"),
+        form: group,
       }),
     ),
     h("span", { class: "neuwo-theme-switch__indicator", "aria-hidden": "true" }),

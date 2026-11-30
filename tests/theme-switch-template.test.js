@@ -26,7 +26,7 @@ describe("themeSwitchTemplate()", () => {
   it("renders a radiogroup named Theme holding the inputs, then the indicator, then the labels", () => {
     const root = render();
     expect(root.tag).toBe("div");
-    expect(root.props).toEqual({ class: "neuwo-theme-switch", role: "radiogroup", "aria-label": "Theme" });
+    expect(root.props).toEqual({ class: "neuwo-theme-switch", id: "c-group", role: "radiogroup", "aria-label": "Theme" });
     expect(root.children.map((child) => `${child.tag}.${classesOf(child)[0]}`)).toEqual([
       "input.neuwo-theme-switch__input",
       "input.neuwo-theme-switch__input",
@@ -49,7 +49,7 @@ describe("themeSwitchTemplate()", () => {
       ["neuwo-theme-switch__input", "neuwo-theme-switch__input--auto"],
     ]);
     expect(new Set(inputs.map((input) => input.props.name)).size).toBe(1);
-    expect(inputs[0].props.name).toBe("c-choice");
+    expect(inputs[0].props.name).toBe("c-group");
     const ids = inputs.map((input) => input.props.id);
     expect(new Set(ids).size).toBe(3);
     expect(ids).toEqual(["c-dark", "c-light", "c-auto"]);
@@ -65,15 +65,12 @@ describe("themeSwitchTemplate()", () => {
     ]);
   });
 
-  it("gives every input a form id no rendered element has, so the radios have no form owner", () => {
+  it("names the group, which is no form, as every radio's name and form, so the radios have no form owner", () => {
     for (const attrs of [{}, { "no-auto": "" }]) {
       const root = render(attrs);
-      const ids = new Set(all(root).map((node) => node.props.id).filter(Boolean));
-      const forms = inputsOf(root).map((input) => input.props.form);
-      expect(new Set(forms).size).toBe(1);
-      expect(forms[0]).toEqual(expect.any(String));
-      expect(ids.has(forms[0])).toBe(false);
-      expect(forms[0]).not.toBe(inputsOf(root)[0].props.name);
+      expect(root.tag).toBe("div");
+      expect(root.props.id).toBe("c-group");
+      for (const input of inputsOf(root)) expect([input.props.name, input.props.form]).toEqual(["c-group", "c-group"]);
     }
   });
 

@@ -208,6 +208,7 @@ describe("<neuwo-theme-switch>", () => {
     const form = attach(document.createElement("form"));
     form.innerHTML = `<input name="email" value="a@example.com"><neuwo-theme-switch></neuwo-theme-switch>`;
     const el = form.querySelector("neuwo-theme-switch");
+    expect(inputsOf(el).map((input) => input.getAttribute("form"))).toEqual(Array(3).fill(el.firstElementChild.id));
     expect(inputsOf(el).map((input) => input.form)).toEqual([null, null, null]);
     expect([...new FormData(form)]).toEqual([["email", "a@example.com"]]);
     form.reset();
@@ -270,6 +271,32 @@ describe("<neuwo-theme-switch>", () => {
     labelOf(el, "dark").click();
     expect(checkedOf(el)).toEqual(["dark"]);
   });
+
+  for (const [source, html] of [
+    ["rendered by the element", `<neuwo-theme-switch></neuwo-theme-switch>`],
+    ["served", expand(`<neuwo-theme-switch></neuwo-theme-switch>`)],
+  ]) {
+    it(`gives a copy of a switch ${source}, made with cloneNode(true), its own radio group`, async () => {
+      page.setAttribute(THEME, "light");
+      const holder = attach(document.createElement("div"));
+      holder.innerHTML = html;
+      const original = holder.firstElementChild;
+      const copy = /** @type {Element} */ (original.cloneNode(true));
+      holder.append(copy);
+      const nameOf = (el) => Array.from(new Set(inputsOf(el).map((input) => input.name)));
+      expect(nameOf(copy)).toHaveLength(1);
+      expect(nameOf(copy)).not.toEqual(nameOf(original));
+      expect([checkedOf(original), checkedOf(copy)]).toEqual([["light"], ["light"]]);
+      labelOf(copy, "auto").click();
+      await settled();
+      expect(page.getAttribute(THEME)).toBe("auto");
+      expect([checkedOf(original), checkedOf(copy)]).toEqual([["auto"], ["auto"]]);
+      labelOf(original, "dark").click();
+      await settled();
+      expect(page.getAttribute(THEME)).toBe("dark");
+      expect([checkedOf(original), checkedOf(copy)]).toEqual([["dark"], ["dark"]]);
+    });
+  }
 
   it("stops following the page once removed, and catches up when it returns", async () => {
     const el = make(`<neuwo-theme-switch></neuwo-theme-switch>`);
