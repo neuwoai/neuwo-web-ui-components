@@ -803,8 +803,8 @@ Every light value follows from ten rules, and the tests hold the tokens and the 
 7. **Brand ink is as near the brand as AA allows.** Brand-coloured text and lines, such as links,
    outline buttons, badges, focus rings, callout accents and errors, are the brand colour in dark.
    In light they are the lightest shade of the same hue that reads at 4.5 : 1 on every background
-   it is drawn on: the page, the white surface and the brand tints laid under it. One ink per hue
-   serves text and lines alike.
+   it is drawn on: the page, the white surface, the inline code chip under a link and the brand
+   tints laid under it. One ink per hue serves text and lines alike.
 8. **Hover darkens in both themes**, by the step from the brand blue to `--neuwo-color-blue-dark`,
    about 8.4 points of OKLCH lightness.
 9. **Ink on a brand fill stays white** in both themes: button labels, the check mark, the checked
@@ -836,9 +836,9 @@ The themed tokens, in hex for reading; `foundation/tokens.css` holds them in OKL
 | `--neuwo-color-on-brand` | `#f1f5f9` | `#f1f5f9` | Text and marks on a brand fill |
 | `--neuwo-color-code-bg` | `#dee9fe` | `#131d30` | The inline code chip |
 | `--neuwo-color-accent-mute` | `#ccdbf3` | `#1e293b` | The neutral the accent gradient mixes in |
-| `--neuwo-color-blue-ink` | `#00768c` | `#0aa5c3`, the brand blue | Blue text and lines: links, focus rings, outline buttons |
-| `--neuwo-color-blue-ink-hover` | `#015c6a` | `#078a9e`, `--neuwo-color-blue-dark` | Their hover |
-| `--neuwo-color-green-ink` | `#487801` | `#8acb46`, the brand green | Green text and lines |
+| `--neuwo-color-blue-ink` | `#037389` | `#0aa5c3`, the brand blue | Blue text and lines: links, focus rings, outline buttons |
+| `--neuwo-color-blue-ink-hover` | `#035a67` | `#078a9e`, `--neuwo-color-blue-dark` | Their hover |
+| `--neuwo-color-green-ink` | `#477502` | `#8acb46`, the brand green | Green text and lines |
 | `--neuwo-color-red-ink` | `#cd1927` | `#ec4041`, `--neuwo-color-red` | Error text and borders |
 
 The brand colours, the greys and the [status colours](#status-colours) keep one value each: they are
@@ -856,7 +856,7 @@ is `var()` of the brand colour, in the hex fallbacks too, so they take the new c
 every browser. Only the ink's light value is the library's own, derived from its brand. A site that
 offers the light theme sets the ink for the new colour inside the guard, as `light-dark()` of its
 light value and the same `var()`: the lightest shade of the new hue that reads at 4.5 : 1 on the
-light page, the white surface and the colour's tints over them.
+light page, the white surface, the inline code chip and the colour's tints over them.
 
 ```css
 :root {
@@ -865,7 +865,7 @@ light page, the white surface and the colour's tints over them.
 
 @supports (color: light-dark(red, red)) {
   :root {
-    --neuwo-color-blue-ink: light-dark(oklch(51.8% 0.143 132), var(--neuwo-color-blue));
+    --neuwo-color-blue-ink: light-dark(oklch(51% 0.141 132), var(--neuwo-color-blue));
   }
 }
 ```
