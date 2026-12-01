@@ -63,7 +63,7 @@ function mount(placedPill) {
   return { indicator: document.querySelector("span"), other, selected, formValue: document.querySelector("input") };
 }
 
-describe("segmented.css recipe", () => {
+describe("the segmented control's recipe, pill.css then segmented.css", () => {
   it("styles the pill and its options from tokens, with no hex colour literals and no shadow selectors", () => {
     expect(pill).toMatch(/:is\(\.neuwo-segmented, \.neuwo-theme-switch\)\s*\{[^}]*position: relative;[^}]*background: var\(--neuwo-glass-bg-light\);/);
     expect(pill).toMatch(/:is\(\.neuwo-segmented__option, \.neuwo-theme-switch__option\)\s*\{[^}]*color: var\(--neuwo-color-text-muted\);/);

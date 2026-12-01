@@ -74,9 +74,13 @@ describe("<neuwo-logo>", () => {
   });
 
   it("falls back to the themed drawing on an unknown variant", () => {
-    expect(inkOf(make(`<neuwo-logo variant="teal"></neuwo-logo>`))).toEqual(INK["bg-dark"]);
     // An inherited object key must not pass for a variant either.
-    expect(inkOf(make(`<neuwo-logo variant="toString"></neuwo-logo>`))).toEqual(INK["bg-dark"]);
+    for (const variant of ["teal", "toString"]) {
+      const el = make(`<neuwo-logo variant="${variant}"></neuwo-logo>`);
+      expect(inkOf(el), variant).toEqual(INK["bg-dark"]);
+      expect(svgOf(el).classList.contains("neuwo-logo--themed"), variant).toBe(true);
+      expect(svgOf(el).querySelector(".neuwo-logo__neu"), variant).not.toBeNull();
+    }
   });
 
   it("names itself Neuwo, and takes a custom name", () => {
