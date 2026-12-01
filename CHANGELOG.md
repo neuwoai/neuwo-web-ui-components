@@ -136,7 +136,9 @@
 ### Fixed
 
 - The `<neuwo-toggle>` thumb stands 3px from the track's ends, off and on, as it does from the top
-  and bottom, where it stood 4px from the ends; it now travels 1.625rem.
+  and bottom, where it stood 4px from the ends; it now travels 1.625rem. It is also placed from the
+  top by layout instead of centred with a transform, which Firefox, and Chromium at some screen
+  scales, rounded apart from the track's border, so on a scaled screen the thumb sat up to 2px high.
 
 ## 0.6.0
 

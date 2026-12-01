@@ -35,17 +35,16 @@ neuwo-toggle:not([hidden]) {
     box-shadow var(--neuwo-transition-fast);
 }
 
-/* Half the track's height less its 1px borders and the thumb, so the thumb stands as far from the ends as from top and bottom. */
+/* Half the track's height less its 1px borders and the thumb, by layout, not a transform, which Firefox rounds apart from the border. */
 .neuwo-form-toggle__track::after {
   content: "";
   position: absolute;
-  top: 50%;
+  inset-block-start: calc(0.25rem - 1px);
   left: calc(0.25rem - 1px);
   width: 1.125rem;
   height: 1.125rem;
   background: var(--neuwo-color-heading);
   border-radius: var(--neuwo-radius-full);
-  transform: translateY(-50%);
   transition: transform var(--neuwo-transition-fast);
 }
 
@@ -55,7 +54,7 @@ neuwo-toggle:not([hidden]) {
 
 .neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after {
   background: var(--neuwo-color-on-brand);
-  transform: translateY(-50%) translateX(1.625rem);
+  transform: translateX(1.625rem);
 }
 
 /* A transform cannot follow the writing direction, so the dir attribute mirrors the thumb, as it does the range fill. */
@@ -65,7 +64,7 @@ neuwo-toggle:not([hidden]) {
 }
 
 .neuwo-form-toggle__input:checked + .neuwo-form-toggle__track:dir(rtl)::after {
-  transform: translateY(-50%) translateX(-1.625rem);
+  transform: translateX(-1.625rem);
 }
 
 .neuwo-form-toggle__input:focus-visible + .neuwo-form-toggle__track {

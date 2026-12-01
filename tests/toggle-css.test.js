@@ -67,17 +67,18 @@ describe("toggle.css recipe", () => {
     const body = (selector) => css.match(new RegExp(`(?<![\\w,]\\s*)${selector.replace(/[.[\]()+:-]/g, "\\$&")}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
     const thumb = body(".neuwo-form-toggle__track::after");
     expect(thumb).toMatch(/\bleft: calc\(0\.25rem - 1px\);/);
-    expect(thumb).toMatch(/transform: translateY\(-50%\);/);
+    expect(thumb).toMatch(/\binset-block-start: calc\(0\.25rem - 1px\);/);
+    expect(css).not.toMatch(/translateY|top: 50%/);
     expect(thumb).toMatch(/transition: transform var\(--neuwo-transition-fast\);/);
-    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after")).toMatch(/^\s*background: var\(--neuwo-color-on-brand\);\s*transform: translateY\(-50%\) translateX\(1\.625rem\);\s*$/);
+    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after")).toMatch(/^\s*background: var\(--neuwo-color-on-brand\);\s*transform: translateX\(1\.625rem\);\s*$/);
     expect(body(".neuwo-form-toggle__track:dir(rtl)::after")).toMatch(/^\s*left: auto;\s*right: calc\(0\.25rem - 1px\);\s*$/);
-    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track:dir(rtl)::after")).toMatch(/^\s*transform: translateY\(-50%\) translateX\(-1\.625rem\);\s*$/);
+    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track:dir(rtl)::after")).toMatch(/^\s*transform: translateX\(-1\.625rem\);\s*$/);
     for (const [, transition] of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/transition:\s*([^;]+);/g)) {
       expect(transition, transition).not.toMatch(/\b(left|right|inset[\w-]*|top|width|margin[\w-]*)\b/);
     }
   });
 
-  it("stands the thumb as far from the track's ends, off and on, as from its top and bottom", () => {
+  it("stands the thumb as far from the track's ends, off and on, as from its top and bottom, placed by layout so a browser rounds it with the border", () => {
     const body = (/** @type {string} */ selector) => css.match(new RegExp(`(?<![\\w,]\\s*)${selector.replace(/[.[\]()+:-]/g, "\\$&")}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
     const px = (/** @type {string} */ name, /** @type {string} */ text) => {
       const value = new RegExp(`${name}: ([^;]+);`).exec(text)?.[1] ?? "";
@@ -94,6 +95,7 @@ describe("toggle.css recipe", () => {
     const size = px("width", thumb);
     const travel = Number(/translateX\(([\d.]+)rem\)/.exec(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after"))?.[1]) * 16;
     const edge = (inner.height - size) / 2;
+    expect(px("inset-block-start", thumb)).toBe(edge);
     expect(px("left", thumb)).toBe(edge);
     expect(inner.width - (px("left", thumb) + travel) - size).toBe(edge);
   });

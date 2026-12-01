@@ -53,8 +53,8 @@ const ALLOWED = {
     "left: calc(0.25rem - 1px)": "the thumb's anchor, which moves by transform as animations must; the dir attribute mirrors it",
     "right: calc(0.25rem - 1px)": "the thumb's anchor in a right-to-left context",
     "left: auto": "releases the left-to-right anchor in a right-to-left context",
-    "transform: translateY(-50%) translateX(1.625rem)": "the checked thumb's slide",
-    "transform: translateY(-50%) translateX(-1.625rem)": "the checked thumb's slide in a right-to-left context",
+    "transform: translateX(1.625rem)": "the checked thumb's slide",
+    "transform: translateX(-1.625rem)": "the checked thumb's slide in a right-to-left context",
   },
   "src/components/selection/segmented/segmented.css": {
     "left: 0": "the pill's origin for the script's physical offsetLeft translate, which already follows the options' order",
