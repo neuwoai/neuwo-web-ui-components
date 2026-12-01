@@ -42,10 +42,11 @@
   in dark, in browsers without `light-dark()` as well. Only the light value is light-specific: a
   site that re-themes a brand colour and offers light sets the ink as
   `light-dark(<its light ink>, var(<the colour>))` inside `@supports (color: light-dark(red, red))`.
-- `--neuwo-gradient-accent-text`, the accent gradient for brand-coloured words: in dark the accent
-  gradient itself, in light from the blue ink to the green one, so the words read at 4.5 : 1, where
-  the fill gradient read 2.59 and 1.80 : 1 on the light page. `<neuwo-cta>` paints its `data-accent`
-  words with it; `--neuwo-gradient-accent` stays the gradient for fills.
+- `--neuwo-gradient-accent-text`, the accent gradient for brand-coloured large text: in dark the
+  accent gradient itself, in light the lightest blue and green that read at 3 : 1, the large-text
+  threshold, on the page and the white surface, where the fill gradient read 2.59 and 1.80 : 1 on
+  the light page. `<neuwo-cta>` paints its `data-accent` words, bold and at least 1.5rem, with it;
+  `--neuwo-gradient-accent` stays the gradient for fills.
 - `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, the inks of the theme-following logo, the
   brand files' fixed colours, so a re-themed brand colour leaves the wordmark as it is.
 - `components/pill.css`, the published pill and segment rules the segmented control and the theme

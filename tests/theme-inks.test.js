@@ -44,13 +44,14 @@ function chromaAt(l, c0, h) {
  * @param {number} c0
  * @param {number} h
  * @param {(ink: ReturnType<typeof rgba>) => ReturnType<typeof rgba>[]} backgrounds
+ * @param {number} [ratio] 4.5 : 1 for text, 3 : 1 for large text
  */
-function derive(name, c0, h, backgrounds) {
+function derive(name, c0, h, backgrounds, ratio = 4.5) {
   for (let tenths = 800; tenths > 0; tenths--) {
     const l = tenths / 10;
     const c = chromaAt(l, c0, h);
     const ink = rgba(l, c, h);
-    if (backgrounds(ink).every((ground) => contrast(ink, ground) >= 4.5)) return { l, c, h };
+    if (backgrounds(ink).every((ground) => contrast(ink, ground) >= ratio)) return { l, c, h };
   }
   throw new Error(`no ink for ${name}`);
 }
@@ -123,25 +124,28 @@ describe("brand inks", () => {
     expect(ring).not.toMatch(/--neuwo-color-blue\)/);
   });
 
-  it("draws the accent text gradient as the accent gradient in dark and in the blue and green inks in light", () => {
+  it("draws the accent text gradient as the accent gradient in dark and in large-text inks in light", () => {
     const fill = tokens.get("--neuwo-gradient-accent") ?? "";
     const stops = [...fill.matchAll(/color-mix\(in srgb, var\(--neuwo-color-(blue|green)\) 90%, var\(--neuwo-color-accent-mute\)\)/g)];
     expect(stops).toHaveLength(2);
+    const hues = { blue: [0.1177, 217.1], green: [0.1766, 131.692] };
     let expected = fill;
-    for (const [stop, hue] of stops) expected = expected.replace(stop, `light-dark(var(--neuwo-color-${hue}-ink), ${stop})`);
+    for (const [stop, hue] of stops) {
+      const [c0, h] = hues[/** @type {"blue" | "green"} */ (hue)];
+      const { l, c } = derive(`${hue} large text`, c0, h, () => [page, surface], 3);
+      expected = expected.replace(stop, `light-dark(oklch(${l}% ${c} ${h}), ${stop})`);
+    }
     expect(tokens.get("--neuwo-gradient-accent-text")).toBe(expected);
     expect(inHex(tokens.get("--neuwo-gradient-accent-text") ?? "", tokens)).toBe(inHex(fill, tokens));
   });
 
-  it("reads each stop of the accent text gradient at 4.5 : 1 on the light page and the white surface", () => {
-    const text = tokens.get("--neuwo-gradient-accent-text") ?? "";
-    const stops = [...text.matchAll(/light-dark\(var\(--neuwo-color-(?:blue|green)-ink\), color-mix\([^()]*\([^()]*\)[^()]*\([^()]*\)\)\)/g)].map(([stop]) => stop);
-    expect(stops).toHaveLength(2);
-    for (const stop of stops) {
-      const colour = resolve(stop, tokens, "light");
-      expect(contrast(colour, page), stop).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(colour, surface), stop).toBeGreaterThanOrEqual(4.5);
-    }
+  it("sets the CTA's accent words, which the gradient draws, at large-text size and bold", () => {
+    const cta = readFileSync(join(root, "src/components/cta/cta.css"), "utf8");
+    const headline = /\.neuwo-cta__headline \{([^}]*)\}/.exec(cta)?.[1] ?? "";
+    expect(headline).toContain("font-weight: var(--neuwo-font-weight-bold);");
+    expect(headline).toContain("font-size: var(--neuwo-font-size-2xl);");
+    expect(tokens.get("--neuwo-font-size-2xl")).toBe("1.5rem");
+    expect(cta).toMatch(/\.neuwo-cta__headline \[data-accent\] \{\s*background: var\(--neuwo-gradient-accent-text\);/);
   });
 
   it("reads the warning callout's light step at 4.5 : 1 on its 8% tint over the light page", () => {
