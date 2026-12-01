@@ -85,7 +85,7 @@ const LIGHT_VALUES = {
   "--neuwo-color-grid-line-light": "oklch(47% 0.0351 256.788 / 0.06)",
   "--neuwo-color-shimmer": "oklch(100% 0 none / 0.8)",
   "--neuwo-color-overlay": "oklch(25.2% 0.0069 247.896)",
-  "--neuwo-color-code-bg": "oklch(93.3% 0.022 262.51)",
+  "--neuwo-color-code-bg": "oklch(95% 0.022 262.51)",
   "--neuwo-color-accent-mute": "oklch(88.7% 0.0368 260.031)",
 };
 
@@ -129,7 +129,7 @@ describe("theme tokens", () => {
   it("keeps each themed colour's hue", () => {
     let checked = 0;
     for (const [name, value] of now) {
-      if (!value.startsWith("light-dark(") || LOGO_INKS.includes(name)) continue;
+      if (!value.startsWith("light-dark(") || LOGO_INKS.includes(name) || name === "--neuwo-color-blue-ink-hover") continue;
       const [a, b] = arms(name).map((arm) => parts(/^var\((--neuwo-[\w-]+)\)$/.exec(arm) ? (now.get(arm.slice(4, -1)) ?? arm) : arm));
       if (!a || !b || a.c === 0 || b.c === 0) continue;
       checked++;
@@ -139,7 +139,7 @@ describe("theme tokens", () => {
     expect(checked).toBeGreaterThan(0);
   });
 
-  it("keeps raised surfaces above the page and the code chip and accent mute at their dark contrast", () => {
+  it("keeps raised surfaces above the page, the accent mute at its dark contrast and the code chip just below the light page, nearer it than in dark", () => {
     for (const scheme of ["light", "dark"]) {
       const pick = (/** @type {string} */ name) => resolve(now.get(name) ?? "", now, /** @type {"light" | "dark"} */ (scheme));
       const page = pick("--neuwo-color-body-bg");
@@ -147,10 +147,10 @@ describe("theme tokens", () => {
     }
     const page = light("--neuwo-color-body-bg");
     const darkPage = dark("--neuwo-color-body-bg");
-    for (const name of ["--neuwo-color-code-bg", "--neuwo-color-accent-mute"]) {
-      expect(Math.abs(contrast(light(name), page) - contrast(dark(name), darkPage)), name).toBeLessThanOrEqual(0.01);
-      expect(contrast(light(name), { r: 0, g: 0, b: 0, a: 1 }), name).toBeLessThan(contrast(page, { r: 0, g: 0, b: 0, a: 1 }));
-    }
+    const black = { r: 0, g: 0, b: 0, a: 1 };
+    expect(Math.abs(contrast(light("--neuwo-color-accent-mute"), page) - contrast(dark("--neuwo-color-accent-mute"), darkPage))).toBeLessThanOrEqual(0.01);
+    for (const name of ["--neuwo-color-code-bg", "--neuwo-color-accent-mute"]) expect(contrast(light(name), black), name).toBeLessThan(contrast(page, black));
+    expect(contrast(light("--neuwo-color-code-bg"), page)).toBeLessThan(contrast(dark("--neuwo-color-code-bg"), darkPage));
   });
 
   it("keeps translucent layers at their alpha", () => {

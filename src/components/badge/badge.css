@@ -28,7 +28,7 @@ neuwo-badge {
 /* Before the border axis, so borderless still wins. */
 @supports (color: light-dark(red, red)) {
   .neuwo-badge {
-    background: light-dark(var(--neuwo-tint-blue-20), var(--neuwo-tint-blue-8));
+    background: light-dark(var(--neuwo-tint-blue-15), var(--neuwo-tint-blue-8));
     border-color: light-dark(var(--neuwo-tint-blue-30), var(--neuwo-tint-blue-20));
   }
 

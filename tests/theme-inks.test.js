@@ -60,8 +60,11 @@ const blue = brand("blue");
 const green = brand("green");
 const red = brand("red");
 
+/** Each scale's steps, lightest first. */
+const STEPS = ["900", "800", "700", "550", "500", "400"];
+
 const BACKGROUNDS = {
-  blue: (/** @type {ReturnType<typeof rgba>} */ ink) => [page, surface, code, over(ink, 0.08, page), over(blue, 0.08, page), over(blue, 0.08, surface), over(blue, 0.1, surface), over(blue, 0.15, surface), over(blue, 0.1, page), over(blue, 0.2, page), over(blue, 0.2, surface)],
+  blue: (/** @type {ReturnType<typeof rgba>} */ ink) => [page, surface, code, over(ink, 0.08, page), over(blue, 0.08, page), over(blue, 0.08, surface), over(blue, 0.1, surface), over(blue, 0.15, surface), over(blue, 0.1, page), over(blue, 0.15, page)],
   green: (/** @type {ReturnType<typeof rgba>} */ ink) => [page, surface, code, over(ink, 0.08, page), over(green, 0.08, page), over(green, 0.08, surface), over(green, 0.1, surface), over(green, 0.2, page), over(green, 0.2, surface)],
   red: (/** @type {ReturnType<typeof rgba>} */ ink) => [page, surface, over(ink, 0.08, page), over(red, 0.12, surface), over(red, 0.12, page)],
 };
@@ -87,15 +90,19 @@ function oklch(text) {
 }
 
 describe("brand inks", () => {
-  it("derives each brand ink from the dark brand by the worst background", () => {
-    /** @type {["blue" | "green" | "red", number, number][]} */
+  it("takes each brand ink's light value from its status scale: the lightest step that reads at 4.5 : 1 on every background it is drawn on", () => {
+    /** @type {["blue" | "green" | "red", string][]} */
     const cases = [
-      ["blue", 0.1177, 217.1],
-      ["green", 0.1766, 131.692],
-      ["red", 0.2089, 25.21],
+      ["blue", "info"],
+      ["green", "success"],
+      ["red", "error"],
     ];
-    for (const [name, c0, h] of cases) {
-      expect(oklch(arms(`--neuwo-color-${name}-ink`)[0]), name).toEqual(derive(name, c0, h, BACKGROUNDS[name]));
+    for (const [name, scale] of cases) {
+      const lightest = STEPS.map((step) => `--neuwo-color-${scale}-${step}`).find((step) => {
+        const colour = resolve(`var(${step})`, tokens, "light");
+        return BACKGROUNDS[name](colour).every((ground) => contrast(colour, ground) >= 4.5);
+      });
+      expect(arms(`--neuwo-color-${name}-ink`)[0], name).toBe(`var(${lightest})`);
     }
   });
 
@@ -106,10 +113,9 @@ describe("brand inks", () => {
     expect(arms("--neuwo-color-blue-ink-hover")[1]).toBe("var(--neuwo-color-blue-dark)");
   });
 
-  it("darkens the hover ink by the brand blue's hover step", () => {
-    const l = Math.round((oklch(arms("--neuwo-color-blue-ink")[0]).l - (66.623 - 58.216)) * 10) / 10;
-    expect(oklch(arms("--neuwo-color-blue-ink-hover")[0])).toEqual({ l, c: chromaAt(l, 0.1005, 212.646), h: 212.646 });
-    expect(l).toBe(41.5);
+  it("darkens the hover ink to the next step down its status scale, at the brand blue's hue as the scale is", () => {
+    expect(arms("--neuwo-color-blue-ink")[0]).toBe("var(--neuwo-color-info-500)");
+    expect(arms("--neuwo-color-blue-ink-hover")[0]).toBe("var(--neuwo-color-info-400)");
   });
 
   it("reads the hover ink at 4.5 : 1 on every background the blue ink is drawn on", () => {

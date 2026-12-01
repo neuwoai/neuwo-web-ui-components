@@ -6,10 +6,10 @@
   --neuwo-color-green: oklch(77.183% 0.1766 131.692);
   --neuwo-color-green-dark: oklch(64.020% 0.1502 131.396);
   --neuwo-color-red: oklch(62.83% 0.2089 25.21);
-  --neuwo-color-blue-ink: light-dark(oklch(49.9% 0.089 217.1), var(--neuwo-color-blue));
-  --neuwo-color-blue-ink-hover: light-dark(oklch(41.5% 0.072 212.646), var(--neuwo-color-blue-dark));
-  --neuwo-color-green-ink: light-dark(oklch(51% 0.14 131.692), var(--neuwo-color-green));
-  --neuwo-color-red-ink: light-dark(oklch(54.3% 0.2089 25.21), var(--neuwo-color-red));
+  --neuwo-color-blue-ink: light-dark(var(--neuwo-color-info-500), var(--neuwo-color-blue));
+  --neuwo-color-blue-ink-hover: light-dark(var(--neuwo-color-info-400), var(--neuwo-color-blue-dark));
+  --neuwo-color-green-ink: light-dark(var(--neuwo-color-success-500), var(--neuwo-color-green));
+  --neuwo-color-red-ink: light-dark(var(--neuwo-color-error-500), var(--neuwo-color-red));
   --neuwo-color-logo-neu: light-dark(var(--neuwo-color-blue), oklch(100% 0 0));
   --neuwo-color-logo-wo: light-dark(oklch(22.93% 0.034 108.8), var(--neuwo-color-blue));
 
@@ -64,7 +64,7 @@
 
   /* Overlay, code chip, accent mute and text on a brand fill */
   --neuwo-color-overlay: light-dark(oklch(25.2% 0.0069 247.896), var(--neuwo-color-white));
-  --neuwo-color-code-bg: light-dark(oklch(93.3% 0.022 262.51), var(--neuwo-color-grey-100));
+  --neuwo-color-code-bg: light-dark(oklch(95% 0.022 262.51), var(--neuwo-color-grey-100));
   --neuwo-color-accent-mute: light-dark(oklch(88.7% 0.0368 260.031), var(--neuwo-color-grey-200));
   --neuwo-color-on-brand: var(--neuwo-color-white);
 

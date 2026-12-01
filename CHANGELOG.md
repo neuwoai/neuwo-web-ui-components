@@ -38,8 +38,9 @@
   as well.
 - Brand inks for brand-coloured text and lines: `--neuwo-color-blue-ink`, `--neuwo-color-blue-ink-hover`,
   `--neuwo-color-green-ink` and `--neuwo-color-red-ink`. In dark each is the brand colour, and the
-  hover ink `--neuwo-color-blue-dark`; in light each is the lightest shade of the brand's hue that
-  reads at 4.5 : 1 on every background it is drawn on. An ink's dark value is `var()` of its brand
+  hover ink `--neuwo-color-blue-dark`; in light each is the lightest step of its hue's status
+  scale that reads at 4.5 : 1 on every background it is drawn on (`info-500`, `success-500` and
+  `error-500`, and `info-400` for the hover). An ink's dark value is `var()` of its brand
   colour, in the fallbacks too, so a brand colour re-themed on `:root` reaches its text and lines
   in dark, in browsers without `light-dark()` as well. Only the light value is light-specific: a
   site that re-themes a brand colour and offers light sets the ink as
@@ -69,8 +70,8 @@
   lightness (`400` is 40%), darkest to brightest, and has that lightness in every scale, so it reads
   at the same contrast on the page. `400` and `500` are the text steps on the light page, as `800`
   and `900` are on the dark one; the README's table gives each step's use in both themes. A step is
-  one fixed colour in both themes. No existing colour changed, and the components draw from the
-  brand inks, not the scales, apart from the warning callout.
+  one fixed colour in both themes. No existing colour changed; the brand inks take their light
+  values from the scales, and only the warning callout reads a scale directly.
 - `.neuwo-callout--warning`, a fourth callout intent, drawn in `--neuwo-color-warning-800` in dark and
   `--neuwo-color-warning-500` in light.
 

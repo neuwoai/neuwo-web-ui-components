@@ -315,9 +315,11 @@ above, inside the `@supports` guard: a browser without `light-dark()` keeps a de
 declaration before the guard is what such a browser shows, which is always dark.
 
 No scale has an unnumbered token, so there is no `--neuwo-color-warning`: name the step. The
-components draw from the brand inks rather than the scales: a field's error is
-`--neuwo-color-red-ink`, `--neuwo-color-red` in dark, at 62.83% lightness, between `error-550` and
-`error-700`. Only the warning callout reads a scale, `800` in dark and `500` in light.
+components draw from the brand inks, which take their light values from the scales: a field's
+error is `--neuwo-color-red-ink`, `--neuwo-color-red` in dark, at 62.83% lightness, between
+`error-550` and `error-700`, and `error-500` in light. The blue ink is `info-500` in light and its
+hover `info-400`, and the green `success-500`. Only the warning callout reads a scale directly, `800`
+in dark and `500` in light.
 
 ### Links
 
@@ -817,12 +819,15 @@ Every light value follows from ten rules, and the tests hold the tokens and the 
    they do in dark.
 4. **Surfaces keep their contrast to the page.** Raised surfaces, such as cards, popups, menus and
    notices, are lighter than the page in both themes, so the light page sits just below white. The
-   inline code chip, which has no room above the light page, sits below it at the same contrast,
-   and keeps about half its dark chroma: all of it reads as lavender near white, and much less as grey.
+   inline code chip, which has no room above the light page, sits just below it, at 95% lightness,
+   nearer the page than the dark chip sits to the dark one, and keeps about half its dark chroma:
+   all of it reads as lavender near white, and much less as grey.
 5. **Translucent layers keep their percentage.** Glass, tints, borders and grid lines keep their
    alpha and change what they are made of: glass is navy in dark and white in light, borders and
    lines are the muted text colour. Brand tints stay as they are, except under a badge or a deal ID,
-   where light takes 2.5 times the dark tint, up to 30%, since a tint reads weaker over a light page.
+   where light takes 2.5 times the dark tint, since a tint reads weaker over a light page: the
+   largest step up to 30% that the chip's text still reads on at 4.5 : 1, so 15% under the blue
+   badge and 20% under the green one.
    Shadows keep their size, and in light take the page's hue at a third of the dark alpha. A layer
    that lightens in dark, white at a percentage, is made of the heading colour in light, apart from
    the badge's shimmer, a white sheen in both themes, at 80% in light, since white shows over a pale
@@ -832,14 +837,14 @@ Every light value follows from ten rules, and the tests hold the tokens and the 
    blue and green spinners and the accent gradients use the exact brand colours in both themes.
 7. **Brand ink is as near the brand as AA allows.** Brand-coloured text and lines, such as links,
    outline buttons, badges, focus rings, callout accents and errors, are the brand colour in dark.
-   In light they are the lightest shade of the same hue that reads at 4.5 : 1 on every background
-   it is drawn on: the page, the white surface, the inline code chip under a link and the brand
-   tints laid under it. One ink per hue serves text and lines alike. The CTA's accent words, the
+   In light they are the lightest step of the hue's status scale, `info` for blue, `success` for
+   green and `error` for red, that reads at 4.5 : 1 on every background it is drawn on: the page,
+   the white surface, the inline code chip under a link and the brand tints laid under it. One ink per hue serves text and lines alike. The CTA's accent words, the
    accent gradient in dark, are bold and at least 1.5rem, large text, so in light they take the
    lightest shades of the two hues that read at 3 : 1, the large-text threshold, on the page and the
    white surface.
-8. **Hover darkens in both themes**, by the step from the brand blue to `--neuwo-color-blue-dark`,
-   about 8.4 points of OKLCH lightness.
+8. **Hover darkens in both themes**: to `--neuwo-color-blue-dark` in dark, and to the next status
+   step down in light, `info-400`.
 9. **Ink on a brand fill stays white** in both themes: button labels, the check mark, the checked
    toggle's knob and the range thumb. A mark on the page rather than on a fill, such as the unchecked
    toggle's knob, is a neutral and follows rule 3.
@@ -867,13 +872,13 @@ The themed tokens, in hex for reading; `foundation/tokens.css` holds them in OKL
 | `--neuwo-color-overlay` | `#202225` | `#f1f5f9` | A layer at a percentage, such as the notice's close button square |
 | `--neuwo-color-shimmer` | `#ffffff` at 80% | `#ffffff` at 25% | The badge's shimmer |
 | `--neuwo-color-on-brand` | `#f1f5f9` | `#f1f5f9` | Text and marks on a brand fill |
-| `--neuwo-color-code-bg` | `#e1e9f8` | `#131d30` | The inline code chip |
+| `--neuwo-color-code-bg` | `#e7effe` | `#131d30` | The inline code chip |
 | `--neuwo-color-accent-mute` | `#ccdbf3` | `#1e293b` | The neutral the accent gradient mixes in |
 | `--neuwo-gradient-accent-text` | `#029ebb` to `#63a102`, at 3 : 1 | `#0c99b5` to `#7fbb45`, the accent gradient | Brand-coloured large text (1.5rem, or 1.17rem bold), such as the CTA's `data-accent` words |
 | `--neuwo-color-blue-ink` | `#016f84` | `#0aa5c3`, the brand blue | Blue text and lines: links, focus rings, outline buttons |
-| `--neuwo-color-blue-ink-hover` | `#025663` | `#078a9e`, `--neuwo-color-blue-dark` | Their hover |
-| `--neuwo-color-green-ink` | `#477502` | `#8acb46`, the brand green | Green text and lines |
-| `--neuwo-color-red-ink` | `#cd1927` | `#ec4041`, `--neuwo-color-red` | Error text and borders |
+| `--neuwo-color-blue-ink-hover` | `#015161` | `#078a9e`, `--neuwo-color-blue-dark` | Their hover |
+| `--neuwo-color-green-ink` | `#447200` | `#8acb46`, the brand green | Green text and lines |
+| `--neuwo-color-red-ink` | `#bb021c` | `#ec4041`, `--neuwo-color-red` | Error text and borders |
 
 The brand colours, the greys and the [status colours](#status-colours) keep one value each: they are
 the palette, and the roles pick from it. The logo's two inks are under [Logo](#logo).
@@ -888,8 +893,8 @@ A brand colour you set on `:root` is a fill in both themes. Text and lines in th
 ink, `--neuwo-color-blue-ink`, `--neuwo-color-green-ink` or `--neuwo-color-red-ink`, whose dark value
 is `var()` of the brand colour, in the fallbacks too, so they take the new colour in dark, in
 browsers without `light-dark()` as well; where `oklch()` and `color-mix()` work, so do the focus
-ring, the tints and the gradients. Only the ink's light value is the library's own, derived
-from its brand. A site that offers the light theme sets the ink for the new colour inside the
+ring, the tints and the gradients. Only the ink's light value is the library's own, a step of
+its brand's status scale. A site that offers the light theme sets the ink for the new colour inside the
 guard, as `light-dark()` of its light value and the same `var()`: the lightest shade of the new hue
 that reads at 4.5 : 1 on the light page, the white surface, the inline code chip and the colour's
 tints over them.
@@ -908,7 +913,7 @@ tints over them.
 
 [Status colours](#status-colours) says why the guard; a browser without `light-dark()` skips the rule
 and keeps the ink's dark value, the new colour. Set `--neuwo-color-blue-ink-hover` the same way with
-`--neuwo-color-blue-dark`, its light value about 8.4 points of OKLCH lightness below the light ink.
+`--neuwo-color-blue-dark`, its light value about 10 points of OKLCH lightness below the light ink.
 
 A custom property that reads another resolves where it is declared, and the library declares the
 inks and the tints on `:root`. So a brand colour re-themed on a wrapper rather than on `:root`
