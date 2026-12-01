@@ -29,6 +29,8 @@ function readTheme() {
   const paint = (element) => {
     if (!element) return null;
     context.clearRect(0, 0, 1, 1);
+    // A colour the canvas cannot parse leaves fillStyle as it was, which would read back the previous colour.
+    context.fillStyle = "transparent";
     context.fillStyle = element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor;
     context.fillRect(0, 0, 1, 1);
     return Array.from(context.getImageData(0, 0, 1, 1).data);
