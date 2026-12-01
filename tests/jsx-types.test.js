@@ -226,13 +226,14 @@ describe("JSX types", () => {
     expect(types).not.toContain("onundefined");
   });
 
-  it("binds the theme switch's own change by name, typed on the element, and gives it no form props", () => {
+  it("binds the theme switch's own change by name, typed on the element, refuses React's onChange and gives it no form props", () => {
     const themeSwitch = block("neuwo-theme-switch");
     expect(themeSwitch).toContain("onchange?: (event: Event & { currentTarget: NeuwoThemeSwitch; target: NeuwoThemeSwitch }) => void;");
+    expect(themeSwitch).toContain("onChange?: never;");
     expect(themeSwitch).toContain('"no-auto"?: boolean;');
-    expect(themeSwitch).not.toMatch(/\bvalue\?:|defaultValue|onChange/);
+    expect(themeSwitch).not.toMatch(/\bvalue\?:|defaultValue|onChange\?: (?!never;)/);
     const generated = jsxElementsTypes({ modules: [{ declarations: [{ kind: "class", name: "Picker", tagName: "x-picker", attributes: [], events: [{ name: "change", type: { text: "Event" } }] }] }] });
-    expect(generated).toContain("onchange?: (event: Event & { currentTarget: Picker; target: Picker }) => void;");
+    expect(generated).toContain("onchange?: (event: Event & { currentTarget: Picker; target: Picker }) => void;\n        onChange?: never;");
   });
 
   it("re-exports the production runtime with the element types attached", () => {

@@ -145,6 +145,8 @@ export function Usage() {
       <neuwo-sidebar onnavigate={(e) => e.detail.href.toFixed()} />
       {/* @ts-expect-error the theme switch's value is the theme's name */}
       <neuwo-theme-switch onchange={(event) => event.currentTarget.value.toFixed()} />
+      {/* @ts-expect-error React's onChange hears the switch's inner radios, so the switch's change binds as onchange */}
+      <neuwo-theme-switch onChange={() => {}} />
       {/* @ts-expect-error not an element the library defines */}
       <neuwo-nope />
     </>

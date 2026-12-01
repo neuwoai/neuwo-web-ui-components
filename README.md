@@ -957,7 +957,7 @@ native controls:
   itself by setting `hidden` on a host React renders, which React does not know about.
 - Bind the theme switch's `change` in lower case, `onchange`, which hears only the element's own
   event. React's `onChange` also reports the click on the radio inside, before `<html>` changes, so
-  it runs twice, the first time with the old theme.
+  it runs twice, the first time with the old theme; the JSX types refuse it.
 - Two React roots that hydrate server markup without an `identifierPrefix` mint the same `useId`
   values, so a theme switch in each would share one radio group. Give each such root its own
   `identifierPrefix`.

@@ -60,7 +60,7 @@ function elementProps(declaration) {
   if (checkable) lines.push("defaultChecked?: boolean;", "defaultValue?: never;", changeHandler(declaration));
   else if (form) lines.push("defaultValue?: string | number;", changeHandler(declaration));
   // React's onChange on an element with no value of its own also reports its inner controls' clicks, so it takes the element's change by name.
-  else if (hasChange(declaration)) lines.push(`onchange?: (event: Event & { currentTarget: ${declaration.name}; target: ${declaration.name} }) => void;`);
+  else if (hasChange(declaration)) lines.push(`onchange?: (event: Event & { currentTarget: ${declaration.name}; target: ${declaration.name} }) => void;`, "onChange?: never;");
   // React 19 binds an on* prop on a custom element to the event of exactly that name, case and all.
   for (const { name, type } of declaration.events ?? []) {
     if (!name || !type?.text.startsWith("CustomEvent")) continue;

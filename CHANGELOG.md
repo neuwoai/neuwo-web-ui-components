@@ -27,7 +27,7 @@
   Content-Security-Policy hash. Served and React-rendered markup shows the selection from the first
   frame. It renders `.neuwo-theme-switch` and its elements, from the new published
   `components/theme-switch/theme-switch.css` and the shared `components/pill.css`. In React, bind
-  `onchange` in lower case.
+  `onchange` in lower case; the JSX types refuse `onChange`.
 - Role tokens whose dark value is what the recipes read before: `--neuwo-color-overlay` (a layer at
   a percentage, such as the notice's close button square), `--neuwo-color-code-bg` (the inline code
   chip) and `--neuwo-color-accent-mute` (the neutral the accent gradient mixes in), each a
