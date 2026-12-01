@@ -10,8 +10,8 @@
   --neuwo-color-blue-ink-hover: light-dark(oklch(43.7% 0.076 212.646), var(--neuwo-color-blue-dark));
   --neuwo-color-green-ink: light-dark(oklch(51.9% 0.143 131.692), var(--neuwo-color-green));
   --neuwo-color-red-ink: light-dark(oklch(54.3% 0.2089 25.21), var(--neuwo-color-red));
-  --neuwo-color-logo-neu: light-dark(var(--neuwo-color-blue), oklch(100% 0 0));
-  --neuwo-color-logo-wo: light-dark(oklch(22.93% 0.034 108.8), var(--neuwo-color-blue));
+  --neuwo-color-logo-neu: light-dark(oklch(66.623% 0.1177 217.10), oklch(100% 0 0));
+  --neuwo-color-logo-wo: light-dark(oklch(22.93% 0.034 108.8), oklch(66.623% 0.1177 217.10));
 
   /* Neutral */
   --neuwo-color-white: oklch(96.826% 0.0069 247.896);

@@ -37,6 +37,8 @@ function parts(colour) {
   return { l: Number(match[1]), c: Number(match[2]), h: match[3] === "none" ? 0 : Number(match[3]), a: match[4] === undefined ? 1 : Number(match[4]) };
 }
 
+const LOGO_INKS = ["--neuwo-color-logo-neu", "--neuwo-color-logo-wo"];
+
 const LIGHT_VALUES = {
   "--neuwo-color-body-bg": "oklch(98.1% 0.006 266.826)",
   "--neuwo-color-surface-solid": "oklch(100% 0 0)",
@@ -79,7 +81,7 @@ describe("theme tokens", () => {
   it("keeps each themed colour's hue", () => {
     let checked = 0;
     for (const [name, value] of now) {
-      if (!value.startsWith("light-dark(") || /\d\s[\d.]+rem/.test(value)) continue;
+      if (!value.startsWith("light-dark(") || /\d\s[\d.]+rem/.test(value) || LOGO_INKS.includes(name)) continue;
       const [a, b] = arms(name).map(parts);
       if (!a || !b || a.c === 0 || b.c === 0) continue;
       checked++;
@@ -170,6 +172,10 @@ describe("theme tokens", () => {
     expect(hex(light("--neuwo-color-logo-wo"))).toBe("#1e1e0a");
     expect(hex(dark("--neuwo-color-logo-neu"))).toBe("#ffffff");
     expect(hex(dark("--neuwo-color-logo-wo"))).toBe(blue);
+  });
+
+  it("draws the logo in the brand files' fixed colours, so a re-themed brand colour leaves the wordmark alone", () => {
+    for (const name of LOGO_INKS) expect(now.get(name), name).not.toContain("var(");
   });
 
   it("ships the light neutrals in the built sheets", () => {
