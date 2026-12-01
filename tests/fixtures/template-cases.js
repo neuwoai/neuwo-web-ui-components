@@ -313,7 +313,7 @@ export const cases = {
   ],
   "neuwo-logo": [
     { name: "default", attrs: {}, children: [] },
-    { name: "logo themed", attrs: {}, children: [] },
+    { name: "bg-dark", attrs: { variant: "bg-dark" }, children: [] },
     { name: "bg-light", attrs: { variant: "bg-light" }, children: [] },
     { name: "bg-dark-alt", attrs: { variant: "bg-dark-alt" }, children: [] },
     { name: "bg-colour", attrs: { variant: "bg-colour" }, children: [] },
