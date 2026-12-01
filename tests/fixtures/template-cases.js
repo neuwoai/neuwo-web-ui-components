@@ -263,6 +263,8 @@ export const cases = {
   "neuwo-theme-switch": [
     { name: "theme-switch", attrs: {}, children: [] },
     { name: "theme-switch no-auto", attrs: { "no-auto": "" }, children: [] },
+    { name: "theme-switch compact", attrs: { compact: "" }, children: [] },
+    { name: "theme-switch compact no-auto", attrs: { compact: "", "no-auto": "" }, children: [] },
     { name: "theme-switch renamed", attrs: { label: "Teema", "dark-label": "Tumma", "light-label": "Vaalea", "auto-label": "Automaattinen" }, children: [] },
   ],
   "neuwo-deal-id": [

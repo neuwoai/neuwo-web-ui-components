@@ -101,6 +101,7 @@ export function Usage() {
       <neuwo-segmented defaultValue="visual" required form="search" no-error-line onInput={(e) => e.currentTarget.commit("json")} />
       <neuwo-segmented {...register("view")} />
       <neuwo-theme-switch no-auto dark-label="Tumma" onchange={(event) => event.currentTarget.value} />
+      <neuwo-theme-switch compact no-auto />
       <neuwo-input type="number" min={0} max="10" step={0.5} minlength={1} maxlength="5" />
       <neuwo-range min="0" max={100} step={10} />
       <neuwo-textarea rows="4" minlength={2} maxlength={200} />

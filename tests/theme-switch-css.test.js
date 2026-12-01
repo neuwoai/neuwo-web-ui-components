@@ -127,7 +127,14 @@ describe("theme-switch.css recipe", () => {
   });
 
   it("keys every selected and placed rule on exactly one of :defined and :not(:defined), so the two never both apply", () => {
-    const keyed = rules.filter((rule) => rule.declarations.get("color") === "var(--neuwo-color-on-brand)" || rule.declarations.has("translate") || rule.selectors.every(placed));
+    const keyed = rules.filter(
+      (rule) =>
+        rule.declarations.get("color") === "var(--neuwo-color-on-brand)" ||
+        (rule.declarations.has("translate") && rule.selectors.every((selector) => selector.includes("__indicator"))) ||
+        rule.declarations.get("--neuwo-theme-switch-shown") === "1" ||
+        rule.declarations.get("pointer-events") === "auto" ||
+        rule.selectors.every(placed),
+    );
     expect(keyed.length).toBeGreaterThan(3);
     for (const selector of keyed.flatMap((rule) => rule.selectors)) {
       expect([selector.includes("neuwo-theme-switch:not(:defined)"), selector.includes("neuwo-theme-switch:defined")], selector).toEqual(expect.arrayContaining([true, false]));

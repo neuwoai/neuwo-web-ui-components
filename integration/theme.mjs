@@ -315,6 +315,53 @@ async function popup(page) {
   return said.join("; ");
 }
 
+/**
+ * The page's theme and the segment whose icon the compact switch `selector` shows, once its icons stop moving.
+ * @param {string} selector
+ */
+async function readCompact(selector) {
+  const host = document.querySelector(selector);
+  const icons = Array.from(host?.querySelectorAll(".neuwo-theme-switch__icon") ?? []);
+  // Headless Chromium advances a transition only while it produces frames, so request them until it ends.
+  for (let count = 0; count < 120 && icons.some((icon) => icon.getAnimations().length > 0); count++) await new Promise((resolve) => requestAnimationFrame(resolve));
+  const shown = icons.filter((icon) => getComputedStyle(icon).opacity === "1").map((icon) => /** @type {HTMLInputElement | null} */ (icon.closest("label"))?.control?.value ?? null);
+  return { theme: document.documentElement.getAttribute("data-neuwo-theme"), shown, found: Boolean(host) };
+}
+
+/** @typedef {Awaited<ReturnType<typeof readCompact>>} CompactState */
+
+/**
+ * @param {string} selector
+ * @returns {Reading<CompactState>}
+ */
+const COMPACT = (selector) => ({
+  read: readCompact,
+  args: [selector],
+  describe: (state) => (state.found ? `<html> has ${attribute(state.theme)}, the compact switch shows ${state.shown.join(", ") || "no icon"}` : `no ${selector} in the page`),
+});
+
+/**
+ * Clicks the three-theme compact switch three times and the two-theme one three times, each click reading the page's
+ * theme and the one icon the switch shows.
+ * @param {import("puppeteer-core").Page} page
+ */
+async function compact(page) {
+  const said = [];
+  for (const [selector, expected] of /** @type {[string, Theme[]][]} */ ([
+    [`${SWITCH}[compact]:not([no-auto])`, ["light", "auto", "dark"]],
+    [`${SWITCH}[compact][no-auto]`, ["light", "dark", "light"]],
+  ])) {
+    await poll(page, `${selector} with no pick`, COMPACT(selector), (state) => state.theme === null && state.shown.join() === "dark");
+    for (const value of expected) {
+      await page.click(selector);
+      await poll(page, `a click on ${selector}`, COMPACT(selector), (state) => state.theme === value && state.shown.join() === value);
+    }
+    await page.evaluate(reset);
+    said.push(`${selector} showed Dark, and each click moved it and the page to ${expected.map((value) => NAMES[value]).join(", ")}, one icon at a time`);
+  }
+  return said.join("; ");
+}
+
 const KEYS = /** @type {[string, Theme][]} */ ([
   ["End", "auto"],
   ["Home", "dark"],
@@ -365,7 +412,8 @@ function keys(page) {
  * The theme checks for `demo/index.html`: each segment of the top switch sets the attribute and the page's colours,
  * Light wins over a dark preference, Auto follows the emulated preference without a reload, the pinned Themes iframes
  * never move, the three sidebar and menu iframes follow every pick, a menu opened in light or dark paints that
- * theme's surface, and the keyboard picks in either direction with the indicator under the picked label.
+ * theme's surface, a compact switch moves to the next theme on each click showing one icon, and the keyboard picks in
+ * either direction with the indicator under the picked label.
  * @param {import("puppeteer-core").Page} page
  * @returns {Promise<CheckResult[]>}
  */
@@ -377,6 +425,7 @@ export async function checkTheme(page) {
     await run(page, "themePinned", () => pinned(page)),
     await run(page, "themeFollow", () => follow(page)),
     await run(page, "themePopup", () => popup(page)),
+    await run(page, "themeCompact", () => compact(page)),
     await keys(page),
   ];
 }

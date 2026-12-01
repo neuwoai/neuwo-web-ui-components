@@ -65,7 +65,7 @@ describe("<neuwo-theme-switch>", () => {
   it("registers a light DOM element on the base, with a read-only value", () => {
     expect(customElements.get("neuwo-theme-switch")).toBe(NeuwoThemeSwitch);
     expect(NeuwoThemeSwitch.prototype).toBeInstanceOf(NeuwoElement);
-    expect(NeuwoThemeSwitch.observedAttributes).toEqual(["label", "dark-label", "light-label", "auto-label", "no-auto"]);
+    expect(NeuwoThemeSwitch.observedAttributes).toEqual(["label", "dark-label", "light-label", "auto-label", "no-auto", "compact"]);
     const el = make(`<neuwo-theme-switch></neuwo-theme-switch>`);
     expect(el.shadowRoot).toBeNull();
     expect(el.firstElementChild.className).toBe("neuwo-theme-switch");
@@ -84,6 +84,12 @@ describe("<neuwo-theme-switch>", () => {
     el.label = null;
     el.noAuto = false;
     expect([el.hasAttribute("label"), el.hasAttribute("no-auto")]).toEqual([false, false]);
+    expect(el.compact).toBe(false);
+    el.compact = true;
+    expect(el.getAttribute("compact")).toBe("");
+    expect(el.querySelector(".neuwo-theme-switch")?.classList.contains("neuwo-theme-switch--compact")).toBe(true);
+    el.compact = false;
+    expect(el.hasAttribute("compact")).toBe(false);
   });
 
   it("shows Dark when <html> has no data-neuwo-theme", () => {
@@ -172,6 +178,40 @@ describe("<neuwo-theme-switch>", () => {
     key(inputOf(two, "dark"), "End");
     expect(page.getAttribute(THEME)).toBe("light");
     expect(document.activeElement).toBe(inputOf(two, "light"));
+  });
+
+  it("compact: Space and Enter on the shown segment pick the next theme, Dark, Light, Auto and round, focus following", () => {
+    const el = make(`<neuwo-theme-switch compact></neuwo-theme-switch>`);
+    const heard = listen(el);
+    const seen = [];
+    for (const name of [" ", "Enter", " "]) {
+      const [shown] = checkedOf(el);
+      const event = key(inputOf(el, /** @type {"dark" | "light" | "auto"} */ (shown)), name);
+      expect(event.defaultPrevented).toBe(true);
+      seen.push(page.getAttribute(THEME));
+      expect(document.activeElement).toBe(inputOf(el, page.getAttribute(THEME)));
+    }
+    expect(seen).toEqual(["light", "auto", "dark"]);
+    expect(heard.map((event) => event.target)).toEqual([el, el, el]);
+    expect(key(inputOf(el, "dark"), "a").defaultPrevented).toBe(false);
+  });
+
+  it("compact with no-auto cycles Dark and Light, and from a page on auto picks Light", () => {
+    page.setAttribute(THEME, "auto");
+    const el = make(`<neuwo-theme-switch compact no-auto></neuwo-theme-switch>`);
+    expect(checkedOf(el)).toEqual([]);
+    key(inputOf(el, "dark"), "Enter");
+    expect(page.getAttribute(THEME)).toBe("light");
+    key(inputOf(el, "light"), " ");
+    expect(page.getAttribute(THEME)).toBe("dark");
+    key(inputOf(el, "dark"), " ");
+    expect(page.getAttribute(THEME)).toBe("light");
+  });
+
+  it("leaves Space and Enter to the radios without compact", () => {
+    const el = make(`<neuwo-theme-switch></neuwo-theme-switch>`);
+    expect(key(inputOf(el, "dark"), "Enter").defaultPrevented).toBe(false);
+    expect(page.getAttribute(THEME)).toBe(null);
   });
 
   it("no-auto selects nothing while the page is on auto, and a pick sets dark or light", () => {

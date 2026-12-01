@@ -1381,6 +1381,7 @@ through the two tokens.
 | `.neuwo-segmented__form-value` | the visually hidden native input that submits the value |
 | `.neuwo-theme-switch` | the theme switch's `role="radiogroup"` pill, a row of equal columns, around the radios, the indicator and the segments |
 | `.neuwo-theme-switch--no-auto` | the pill, by `no-auto` |
+| `.neuwo-theme-switch--compact` | the pill, by `compact`: one cell, the segments stacked in it, no indicator |
 | `.neuwo-theme-switch__input` | each visually hidden native radio, with `--dark`, `--light` or `--auto`; the one `<html>` names is checked once the element runs |
 | `.neuwo-theme-switch__indicator` | the brand-blue pill behind the selected segment, which slides a column per step |
 | `.neuwo-theme-switch__option` | each segment's `<label>`, with `--dark`, `--light` or `--auto`; the selected one draws its icon in `--neuwo-color-on-brand` |
@@ -2397,11 +2398,18 @@ page's theme.
 ```html
 <neuwo-theme-switch onchange="try { localStorage.setItem('neuwo-theme', this.value) } catch {}"></neuwo-theme-switch>
 <neuwo-theme-switch no-auto label="Teema" dark-label="Tumma" light-label="Vaalea"></neuwo-theme-switch>
+<neuwo-theme-switch compact></neuwo-theme-switch>
 ```
 
 - **Two forms.** Three-way by default; `no-auto` drops the Auto segment, for a site that offers
   only dark and light. On a page set to `auto` such a switch shows no segment selected, and a pick
   sets `dark` or `light`.
+- **Compact.** `compact` shows one icon, the page's theme, in a round button the size of the
+  pill's height. A click, or Space or Enter on it, moves to the next theme, Dark, Light, Auto and
+  round, or Dark and Light with `no-auto`, from Light on a page set to `auto`; the old icon rises
+  out as it fades while the new one rises in, and under reduced motion they swap at once. Its hover
+  title names the theme a click picks. It is the same radio group, so the arrow keys still pick,
+  and served markup shows the right icon from the first frame.
 - **Names.** `label` names the radiogroup (Theme by default), and `dark-label`, `light-label` and
   `auto-label` name the segments (Dark, Light and Auto) and give each its hover title; set them to
   the visitor's language.

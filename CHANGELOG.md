@@ -22,8 +22,9 @@
 - `<neuwo-theme-switch>`, a pill of icon segments, Dark, Light and Auto, tied to `data-neuwo-theme`
   on `<html>`: it shows the page's theme, follows any change to the attribute, and on a pick sets it
   and fires a bubbling `change`, with the read-only `value` giving the page's theme. `no-auto` drops
-  the Auto segment, and `label`, `dark-label`, `light-label` and `auto-label` name the group and the
-  segments. It stores nothing: the README shows how to store the pick and apply it before the first
+  the Auto segment; `compact` shows only the page's theme as one icon, which a click, Space or Enter
+  moves to the next theme, the old icon rising out as the new one rises in; and `label`,
+  `dark-label`, `light-label` and `auto-label` name the group and the segments. It stores nothing: the README shows how to store the pick and apply it before the first
   paint in plain HTML, React with Vite, Next.js and Eleventy, with the head script's
   Content-Security-Policy hash. Served and React-rendered markup shows the selection from the first
   frame. It renders `.neuwo-theme-switch` and its elements, from the new published

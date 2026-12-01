@@ -248,6 +248,9 @@ closed.
   value, or none, on their `<html>`, and their bodies have the page's body colour.
 - `themePopup`: in light and then in dark, a click on the first Export button opens the export menu, a top-layer
   popover, with that theme's surface, `rgb(255, 255, 255)` or `rgb(11, 17, 32)`.
+- `themeCompact`: the three-theme compact switch shows Dark, and three clicks move it and `data-neuwo-theme` to
+  Light, Auto and Dark; the two-theme one moves Light, Dark, Light. After each click, once its icons stop moving,
+  exactly one icon is fully shown, the page's theme's.
 - `themeKeys`: in a new tab, the demo loads once left to right and once with `dir="rtl"` on `<html>`. Light is set on
   `<html>`, the labels must run Dark, Light, Auto from left to right and Auto, Light, Dark right to left, and a Tab
   from a button put just before the switch must focus Light's radio; End, Home and ArrowDown must then set the

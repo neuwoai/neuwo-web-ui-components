@@ -20,6 +20,9 @@ const themeOf = (value) => (value === "light" || value === "auto" ? value : "dar
  * markup: native radios with no form owner carry the selection, so a site's form never submits or resets them. The
  * arrow keys move and pick as on any radio group, and Home and End pick the first and last segment. `no-auto` drops
  * the Auto segment; on a page set to `auto` such a switch shows no segment selected, and a pick sets `dark` or `light`.
+ * `compact` shows one icon, the page's theme, in place of the pill: a click, or Space or Enter, moves to the next theme,
+ * Dark, Light, Auto and round (Dark and Light with `no-auto`, from Light on a page set to `auto`), and the old icon
+ * rises out as the new one rises in; the hover title names the theme a click picks.
  *
  * @summary Neuwo theme switch. Public classes: `.neuwo-theme-switch` on the radiogroup pill, with `--no-auto`; `.neuwo-theme-switch__input` on each native radio, with `--dark`, `--light` and `--auto`; `.neuwo-theme-switch__indicator` on the sliding pill; `.neuwo-theme-switch__option` on each segment's `<label>`, with `--dark`, `--light` and `--auto`; `.neuwo-theme-switch__icon` on its icon and `.neuwo-theme-switch__label` on its visually hidden name.
  * @customElement neuwo-theme-switch
@@ -28,6 +31,7 @@ const themeOf = (value) => (value === "light" || value === "auto" ? value : "dar
  * @attr {string} light-label - name and hover title of the Light segment (default Light).
  * @attr {string} auto-label - name and hover title of the Auto segment (default Auto).
  * @attr {boolean} no-auto - drop the Auto segment, for a site that offers only dark and light.
+ * @attr {boolean} compact - one icon of the page's theme instead of the pill; a click, Space or Enter picks the next theme.
  * @fires {Event} change - the visitor picked a theme; read it from value
  * @cssprop --neuwo-color-blue - the sliding pill behind the selected segment; re-theme on :root.
  * @cssprop --neuwo-color-on-brand - the selected segment's icon, on the pill.
@@ -37,7 +41,7 @@ const themeOf = (value) => (value === "light" || value === "auto" ? value : "dar
  */
 export class NeuwoThemeSwitch extends NeuwoElement {
   static template = themeSwitchTemplate;
-  static observedAttributes = ["label", "dark-label", "light-label", "auto-label", "no-auto"];
+  static observedAttributes = ["label", "dark-label", "light-label", "auto-label", "no-auto", "compact"];
 
   /** @type {MutationObserver | null} */
   #observer = null;
@@ -73,6 +77,8 @@ export class NeuwoThemeSwitch extends NeuwoElement {
   }
   get noAuto() { return this.hasAttribute("no-auto"); }
   set noAuto(value) { this.toggleAttribute("no-auto", Boolean(value)); }
+  get compact() { return this.hasAttribute("compact"); }
+  set compact(value) { this.toggleAttribute("compact", Boolean(value)); }
 
   connect() {
     this.#sync();
@@ -132,9 +138,14 @@ export class NeuwoThemeSwitch extends NeuwoElement {
 
   /** @param {KeyboardEvent} event */
   #onKeydown = (event) => {
-    if ((event.key !== "Home" && event.key !== "End") || !this.#inputOf(event.target)) return;
+    if (!this.#inputOf(event.target)) return;
     const inputs = this.#inputs();
-    const next = event.key === "Home" ? inputs[0] : inputs[inputs.length - 1];
+    let next;
+    if (event.key === "Home") next = inputs[0];
+    else if (event.key === "End") next = inputs[inputs.length - 1];
+    // A compact switch shows one icon, so Space and Enter move on from it, as a click does; nothing checked counts as Dark.
+    else if ((event.key === " " || event.key === "Enter") && this.compact) next = inputs[(Math.max(0, inputs.findIndex((input) => input.checked)) + 1) % inputs.length];
+    if (!next) return;
     event.preventDefault();
     next.focus();
     next.click();

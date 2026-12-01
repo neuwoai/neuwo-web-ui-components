@@ -103,6 +103,15 @@ describe("themeSwitchTemplate()", () => {
     expect(labelsOf(root)[0].props.title).toBe("Dark");
   });
 
+  it("marks the root compact and renders no sliding pill, keeping every radio and label", () => {
+    const root = render({ compact: "" });
+    expect(classesOf(root)).toEqual(["neuwo-theme-switch", "neuwo-theme-switch--compact"]);
+    expect(all(root).some((node) => classesOf(node).includes("neuwo-theme-switch__indicator"))).toBe(false);
+    expect(inputsOf(root).map((input) => input.props.value)).toEqual(["dark", "light", "auto"]);
+    expect(labelsOf(root).map(nameOf)).toEqual(["Dark", "Light", "Auto"]);
+    expect(classesOf(render({ compact: "", "no-auto": "" }))).toEqual(["neuwo-theme-switch", "neuwo-theme-switch--no-auto", "neuwo-theme-switch--compact"]);
+  });
+
   it("drops every auto part with no-auto and marks the root", () => {
     const root = render({ "no-auto": "" });
     expect(classesOf(root)).toEqual(["neuwo-theme-switch", "neuwo-theme-switch--no-auto"]);

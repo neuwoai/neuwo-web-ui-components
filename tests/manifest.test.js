@@ -327,7 +327,7 @@ describe("custom-elements.json", () => {
 
   it("documents the theme switch's attributes and its change event", () => {
     const attrs = attributesFor(manifest, "neuwo-theme-switch");
-    expect([...attrs].sort()).toEqual(["auto-label", "dark-label", "label", "light-label", "no-auto"]);
+    expect([...attrs].sort()).toEqual(["auto-label", "compact", "dark-label", "label", "light-label", "no-auto"]);
     const events = declByTag(manifest, "neuwo-theme-switch").events;
     expect(events.map((event) => [event.name, event.type?.text])).toEqual([["change", "Event"]]);
     expect(events[0].description).toBe("the visitor picked a theme; read it from value");
