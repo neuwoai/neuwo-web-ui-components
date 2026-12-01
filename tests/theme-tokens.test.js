@@ -52,7 +52,7 @@ const LIGHT_VALUES = {
   "--neuwo-glass-border-hover": "oklch(47% 0.0351 256.788 / 0.22)",
   "--neuwo-color-grid-line": "oklch(47% 0.0351 256.788 / 0.08)",
   "--neuwo-color-grid-line-light": "oklch(47% 0.0351 256.788 / 0.06)",
-  "--neuwo-color-shimmer": "oklch(25.2% 0.0069 247.896 / 0.25)",
+  "--neuwo-color-shimmer": "oklch(100% 0 none / 0.8)",
   "--neuwo-color-overlay": "oklch(25.2% 0.0069 247.896)",
   "--neuwo-color-code-bg": "oklch(93.3% 0.012 262.51)",
   "--neuwo-color-accent-mute": "oklch(88.7% 0.0368 260.031)",
@@ -116,7 +116,7 @@ describe("theme tokens", () => {
   });
 
   it("keeps translucent layers at their alpha", () => {
-    const names = ["--neuwo-glass-bg", "--neuwo-glass-bg-light", "--neuwo-glass-border", "--neuwo-glass-border-hover", "--neuwo-color-grid-line", "--neuwo-color-grid-line-light", "--neuwo-color-shimmer"];
+    const names = ["--neuwo-glass-bg", "--neuwo-glass-bg-light", "--neuwo-glass-border", "--neuwo-glass-border-hover", "--neuwo-color-grid-line", "--neuwo-color-grid-line-light"];
     for (const name of names) {
       const [a, b] = arms(name).map(parts);
       expect(a?.a, name).toBeDefined();
@@ -134,10 +134,15 @@ describe("theme tokens", () => {
     }
   });
 
-  it("makes the overlay and the shimmer of the heading ink in light", () => {
+  it("makes the overlay of the heading ink in light", () => {
     expect(arms("--neuwo-color-overlay")[0]).toBe(arms("--neuwo-color-heading")[0]);
     expect(arms("--neuwo-color-overlay")[1]).toBe("var(--neuwo-color-white)");
-    expect(arms("--neuwo-color-shimmer")[0]).toBe(`${arms("--neuwo-color-heading")[0].replace(")", "")} / 0.25)`);
+  });
+
+  it("draws the shimmer white in both themes, stronger in light, where white shows over a pale tint only near opaque", () => {
+    const [onLight, onDark] = arms("--neuwo-color-shimmer").map(parts);
+    expect(onDark).toEqual({ l: 100, c: 0, h: 0, a: 0.25 });
+    expect(onLight).toEqual({ l: 100, c: 0, h: 0, a: 0.8 });
   });
 
   it("sets on-brand to white without theming it", () => {

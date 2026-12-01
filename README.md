@@ -817,7 +817,9 @@ Every light value follows from ten rules, and the tests hold the tokens and the 
    lines are the muted text colour. Brand tints stay as they are, except under a badge or a deal ID,
    where light takes 2.5 times the dark tint, up to 30%, since a tint reads weaker over a light page.
    Shadows keep their size, and in light take the page's hue at a third of the dark alpha. A layer
-   that lightens in dark, white at a percentage, is made of the heading colour in light.
+   that lightens in dark, white at a percentage, is made of the heading colour in light, apart from
+   the badge's shimmer, a white sheen in both themes, at 80% in light, since white shows over a pale
+   tint only when nearly opaque.
 6. **Brand fills are the brand.** Solid buttons, checked checkboxes and radios, toggles, the
    selected pill of the segmented control and the theme switch, range fills, status dots, the
    blue and green spinners and the accent gradients use the exact brand colours in both themes.
@@ -856,7 +858,7 @@ The themed tokens, in hex for reading; `foundation/tokens.css` holds them in OKL
 | `--neuwo-color-grid-line`, `--neuwo-color-grid-line-light` | `#4e5c6f` at 8% and 6% | `#94a3b8` at 8% and 6% | Dividers and grid lines |
 | `--neuwo-shadow-sm` to `--neuwo-shadow-xl` | `#1b2130` at 10% to 15% | `#000000` at 30% to 45% | Shadows, the same sizes |
 | `--neuwo-color-overlay` | `#202225` | `#f1f5f9` | A layer at a percentage, such as the notice's close button square |
-| `--neuwo-color-shimmer` | `#202225` at 25% | `#ffffff` at 25% | The badge's shimmer |
+| `--neuwo-color-shimmer` | `#ffffff` at 80% | `#ffffff` at 25% | The badge's shimmer |
 | `--neuwo-color-on-brand` | `#f1f5f9` | `#f1f5f9` | Text and marks on a brand fill |
 | `--neuwo-color-code-bg` | `#e5e9f1` | `#131d30` | The inline code chip |
 | `--neuwo-color-accent-mute` | `#ccdbf3` | `#1e293b` | The neutral the accent gradient mixes in |
