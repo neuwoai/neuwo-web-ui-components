@@ -66,15 +66,36 @@ describe("toggle.css recipe", () => {
   it("moves the thumb by transform alone, from a physical anchor that a right-to-left context mirrors", () => {
     const body = (selector) => css.match(new RegExp(`(?<![\\w,]\\s*)${selector.replace(/[.[\]()+:-]/g, "\\$&")}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
     const thumb = body(".neuwo-form-toggle__track::after");
-    expect(thumb).toMatch(/\bleft: 0\.25rem;/);
+    expect(thumb).toMatch(/\bleft: calc\(0\.25rem - 1px\);/);
     expect(thumb).toMatch(/transform: translateY\(-50%\);/);
     expect(thumb).toMatch(/transition: transform var\(--neuwo-transition-fast\);/);
-    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after")).toMatch(/^\s*background: var\(--neuwo-color-on-brand\);\s*transform: translateY\(-50%\) translateX\(1\.5rem\);\s*$/);
-    expect(body(".neuwo-form-toggle__track:dir(rtl)::after")).toMatch(/^\s*left: auto;\s*right: 0\.25rem;\s*$/);
-    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track:dir(rtl)::after")).toMatch(/^\s*transform: translateY\(-50%\) translateX\(-1\.5rem\);\s*$/);
+    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after")).toMatch(/^\s*background: var\(--neuwo-color-on-brand\);\s*transform: translateY\(-50%\) translateX\(1\.625rem\);\s*$/);
+    expect(body(".neuwo-form-toggle__track:dir(rtl)::after")).toMatch(/^\s*left: auto;\s*right: calc\(0\.25rem - 1px\);\s*$/);
+    expect(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track:dir(rtl)::after")).toMatch(/^\s*transform: translateY\(-50%\) translateX\(-1\.625rem\);\s*$/);
     for (const [, transition] of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/transition:\s*([^;]+);/g)) {
       expect(transition, transition).not.toMatch(/\b(left|right|inset[\w-]*|top|width|margin[\w-]*)\b/);
     }
+  });
+
+  it("stands the thumb as far from the track's ends, off and on, as from its top and bottom", () => {
+    const body = (/** @type {string} */ selector) => css.match(new RegExp(`(?<![\\w,]\\s*)${selector.replace(/[.[\]()+:-]/g, "\\$&")}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+    const px = (/** @type {string} */ name, /** @type {string} */ text) => {
+      const value = new RegExp(`${name}: ([^;]+);`).exec(text)?.[1] ?? "";
+      const rem = /^([\d.]+)rem$/.exec(value);
+      if (rem) return Number(rem[1]) * 16;
+      const less = /^calc\(([\d.]+)rem - (\d+)px\)$/.exec(value);
+      if (less) return Number(less[1]) * 16 - Number(less[2]);
+      throw new Error(`${name}: ${value}`);
+    };
+    const track = body(".neuwo-form-toggle__track");
+    const thumb = body(".neuwo-form-toggle__track::after");
+    expect(track).toContain("border: 1px solid var(--neuwo-glass-border);");
+    const inner = { width: px("width", track) - 2, height: px("height", track) - 2 };
+    const size = px("width", thumb);
+    const travel = Number(/translateX\(([\d.]+)rem\)/.exec(body(".neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after"))?.[1]) * 16;
+    const edge = (inner.height - size) / 2;
+    expect(px("left", thumb)).toBe(edge);
+    expect(inner.width - (px("left", thumb) + travel) - size).toBe(edge);
   });
 
   it("draws the thumb in CanvasText under forced colours, checked included, where the forced Canvas background would hide it", () => {

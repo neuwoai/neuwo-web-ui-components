@@ -128,6 +128,11 @@
   it drew nothing. A site that links the recipes one by one must link
   `components/spinner/spinner.css` with the button's.
 
+### Fixed
+
+- The `<neuwo-toggle>` thumb stands 3px from the track's ends, off and on, as it does from the top
+  and bottom, where it stood 4px from the ends; it now travels 1.625rem.
+
 ## 0.6.0
 
 Menus, menu buttons and a sidebar for a site's own navigation. Each font is now split in two, so an

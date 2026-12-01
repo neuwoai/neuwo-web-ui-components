@@ -35,11 +35,12 @@ neuwo-toggle:not([hidden]) {
     box-shadow var(--neuwo-transition-fast);
 }
 
+/* Half the track's height less its 1px borders and the thumb, so the thumb stands as far from the ends as from top and bottom. */
 .neuwo-form-toggle__track::after {
   content: "";
   position: absolute;
   top: 50%;
-  left: 0.25rem;
+  left: calc(0.25rem - 1px);
   width: 1.125rem;
   height: 1.125rem;
   background: var(--neuwo-color-heading);
@@ -54,17 +55,17 @@ neuwo-toggle:not([hidden]) {
 
 .neuwo-form-toggle__input:checked + .neuwo-form-toggle__track::after {
   background: var(--neuwo-color-on-brand);
-  transform: translateY(-50%) translateX(1.5rem);
+  transform: translateY(-50%) translateX(1.625rem);
 }
 
 /* A transform cannot follow the writing direction, so the dir attribute mirrors the thumb, as it does the range fill. */
 .neuwo-form-toggle__track:dir(rtl)::after {
   left: auto;
-  right: 0.25rem;
+  right: calc(0.25rem - 1px);
 }
 
 .neuwo-form-toggle__input:checked + .neuwo-form-toggle__track:dir(rtl)::after {
-  transform: translateY(-50%) translateX(-1.5rem);
+  transform: translateY(-50%) translateX(-1.625rem);
 }
 
 .neuwo-form-toggle__input:focus-visible + .neuwo-form-toggle__track {
