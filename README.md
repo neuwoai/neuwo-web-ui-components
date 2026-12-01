@@ -804,8 +804,10 @@ Every light value follows from ten rules, and the tests hold the tokens and the 
    light and a dark value.
 2. **One hue per colour.** A role keeps its hue in both themes. Light changes its lightness, and its
    chroma only where sRGB cannot hold the dark chroma at the new lightness.
-3. **Neutrals keep their contrast.** Text, muted text and headings read at the same contrast on the
-   page in both themes: 13.06, 7.56 and 17.70 to 1.
+3. **Neutrals keep their steps.** The light heading is the brand's near-black, read at the contrast
+   of `#222222` on the light page, about 15 to 1, rather than black. Text and muted text keep the
+   share of the heading's contrast they have in dark, about 74% and 43%, so they step down from it as
+   they do in dark.
 4. **Surfaces keep their contrast to the page.** Raised surfaces, such as cards, popups, menus and
    notices, are lighter than the page in both themes, so the light page sits just below white. The
    inline code chip, which has no room above the light page, sits below it at the same contrast.
@@ -842,15 +844,15 @@ The themed tokens, in hex for reading; `foundation/tokens.css` holds them in OKL
 | `--neuwo-color-body-bg` | `#f7f9fd` | `#080d1a` | The page |
 | `--neuwo-color-surface-solid` | `#ffffff` | `#0b1120` | Raised surfaces |
 | `--neuwo-color-header-solid-bg` | `#f7f9fd` at 95% | `#080d1a` at 95% | A solid header over the page |
-| `--neuwo-color-text` | `#262e37` | `#cbd5e1` | Body text |
-| `--neuwo-color-text-muted` | `#445264` | `#94a3b8` | Secondary text |
-| `--neuwo-color-heading` | `#101315` | `#f1f5f9` | Headings |
+| `--neuwo-color-text` | `#313942` | `#cbd5e1` | Body text |
+| `--neuwo-color-text-muted` | `#4e5c6f` | `#94a3b8` | Secondary text |
+| `--neuwo-color-heading` | `#202225` | `#f1f5f9` | Headings |
 | `--neuwo-glass-bg`, `--neuwo-glass-bg-light` | `#ffffff` at 60% and 40% | `#0f172a` at 60% and 40% | Glass panels |
-| `--neuwo-glass-border`, `--neuwo-glass-border-hover` | `#445264` at 12% and 22% | `#94a3b8` at 12% and 22% | Borders |
-| `--neuwo-color-grid-line`, `--neuwo-color-grid-line-light` | `#445264` at 8% and 6% | `#94a3b8` at 8% and 6% | Dividers and grid lines |
+| `--neuwo-glass-border`, `--neuwo-glass-border-hover` | `#4e5c6f` at 12% and 22% | `#94a3b8` at 12% and 22% | Borders |
+| `--neuwo-color-grid-line`, `--neuwo-color-grid-line-light` | `#4e5c6f` at 8% and 6% | `#94a3b8` at 8% and 6% | Dividers and grid lines |
 | `--neuwo-shadow-sm` to `--neuwo-shadow-xl` | `#1b2130` at 10% to 15% | `#000000` at 30% to 45% | Shadows, the same sizes |
-| `--neuwo-color-overlay` | `#101315` | `#f1f5f9` | A layer at a percentage, such as the notice's close button square |
-| `--neuwo-color-shimmer` | `#101315` at 25% | `#ffffff` at 25% | The badge's shimmer |
+| `--neuwo-color-overlay` | `#202225` | `#f1f5f9` | A layer at a percentage, such as the notice's close button square |
+| `--neuwo-color-shimmer` | `#202225` at 25% | `#ffffff` at 25% | The badge's shimmer |
 | `--neuwo-color-on-brand` | `#f1f5f9` | `#f1f5f9` | Text and marks on a brand fill |
 | `--neuwo-color-code-bg` | `#dee9fe` | `#131d30` | The inline code chip |
 | `--neuwo-color-accent-mute` | `#ccdbf3` | `#1e293b` | The neutral the accent gradient mixes in |

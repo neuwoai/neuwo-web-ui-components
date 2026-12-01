@@ -58,12 +58,12 @@
   --neuwo-color-header-solid-bg: light-dark(oklch(98.1% 0.006 266.826 / 0.95), oklch(16.140% 0.0289 266.826 / 0.95));
 
   /* Text */
-  --neuwo-color-text: light-dark(oklch(29.6% 0.0198 252.894), oklch(86.898% 0.0198 252.894));
-  --neuwo-color-text-muted: light-dark(oklch(43.3% 0.0351 256.788), oklch(71.067% 0.0351 256.788));
-  --neuwo-color-heading: light-dark(oklch(18.3% 0.0069 247.896), oklch(96.826% 0.0069 247.896));
+  --neuwo-color-text: light-dark(oklch(34% 0.0198 252.894), oklch(86.898% 0.0198 252.894));
+  --neuwo-color-text-muted: light-dark(oklch(47% 0.0351 256.788), oklch(71.067% 0.0351 256.788));
+  --neuwo-color-heading: light-dark(oklch(25.2% 0.0069 247.896), oklch(96.826% 0.0069 247.896));
 
   /* Overlay, code chip, accent mute and text on a brand fill */
-  --neuwo-color-overlay: light-dark(oklch(18.3% 0.0069 247.896), var(--neuwo-color-white));
+  --neuwo-color-overlay: light-dark(oklch(25.2% 0.0069 247.896), var(--neuwo-color-white));
   --neuwo-color-code-bg: light-dark(oklch(93.3% 0.031 262.51), var(--neuwo-color-grey-100));
   --neuwo-color-accent-mute: light-dark(oklch(88.7% 0.0368 260.031), var(--neuwo-color-grey-200));
   --neuwo-color-on-brand: var(--neuwo-color-white);
@@ -77,8 +77,8 @@
   /* Glass */
   --neuwo-glass-bg: light-dark(oklch(100% 0 0 / 0.6), oklch(20.768% 0.0398 265.755 / 0.6));
   --neuwo-glass-bg-light: light-dark(oklch(100% 0 0 / 0.4), oklch(20.768% 0.0398 265.755 / 0.4));
-  --neuwo-glass-border: light-dark(oklch(43.3% 0.0351 256.788 / 0.12), oklch(71.067% 0.0351 256.788 / 0.12));
-  --neuwo-glass-border-hover: light-dark(oklch(43.3% 0.0351 256.788 / 0.22), oklch(71.067% 0.0351 256.788 / 0.22));
+  --neuwo-glass-border: light-dark(oklch(47% 0.0351 256.788 / 0.12), oklch(71.067% 0.0351 256.788 / 0.12));
+  --neuwo-glass-border-hover: light-dark(oklch(47% 0.0351 256.788 / 0.22), oklch(71.067% 0.0351 256.788 / 0.22));
   --neuwo-glass-blur: var(--neuwo-blur-xl);
 
   /* Disabled state */
@@ -124,11 +124,11 @@
   );
 
   /* Grid lines */
-  --neuwo-color-grid-line: light-dark(oklch(43.3% 0.0351 256.788 / 0.08), oklch(71.067% 0.0351 256.788 / 0.08));
-  --neuwo-color-grid-line-light: light-dark(oklch(43.3% 0.0351 256.788 / 0.06), oklch(71.067% 0.0351 256.788 / 0.06));
+  --neuwo-color-grid-line: light-dark(oklch(47% 0.0351 256.788 / 0.08), oklch(71.067% 0.0351 256.788 / 0.08));
+  --neuwo-color-grid-line-light: light-dark(oklch(47% 0.0351 256.788 / 0.06), oklch(71.067% 0.0351 256.788 / 0.06));
 
   /* Shimmer */
-  --neuwo-color-shimmer: light-dark(oklch(18.3% 0.0069 247.896 / 0.25), oklch(100% 0 none / 0.25));
+  --neuwo-color-shimmer: light-dark(oklch(25.2% 0.0069 247.896 / 0.25), oklch(100% 0 none / 0.25));
 
   /* Partners */
   --neuwo-partner-logo-filter: grayscale(100%) brightness(0.8) invert(1);

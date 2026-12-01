@@ -43,17 +43,17 @@ const LIGHT_VALUES = {
   "--neuwo-color-body-bg": "oklch(98.1% 0.006 266.826)",
   "--neuwo-color-surface-solid": "oklch(100% 0 0)",
   "--neuwo-color-header-solid-bg": "oklch(98.1% 0.006 266.826 / 0.95)",
-  "--neuwo-color-text": "oklch(29.6% 0.0198 252.894)",
-  "--neuwo-color-text-muted": "oklch(43.3% 0.0351 256.788)",
-  "--neuwo-color-heading": "oklch(18.3% 0.0069 247.896)",
+  "--neuwo-color-text": "oklch(34% 0.0198 252.894)",
+  "--neuwo-color-text-muted": "oklch(47% 0.0351 256.788)",
+  "--neuwo-color-heading": "oklch(25.2% 0.0069 247.896)",
   "--neuwo-glass-bg": "oklch(100% 0 0 / 0.6)",
   "--neuwo-glass-bg-light": "oklch(100% 0 0 / 0.4)",
-  "--neuwo-glass-border": "oklch(43.3% 0.0351 256.788 / 0.12)",
-  "--neuwo-glass-border-hover": "oklch(43.3% 0.0351 256.788 / 0.22)",
-  "--neuwo-color-grid-line": "oklch(43.3% 0.0351 256.788 / 0.08)",
-  "--neuwo-color-grid-line-light": "oklch(43.3% 0.0351 256.788 / 0.06)",
-  "--neuwo-color-shimmer": "oklch(18.3% 0.0069 247.896 / 0.25)",
-  "--neuwo-color-overlay": "oklch(18.3% 0.0069 247.896)",
+  "--neuwo-glass-border": "oklch(47% 0.0351 256.788 / 0.12)",
+  "--neuwo-glass-border-hover": "oklch(47% 0.0351 256.788 / 0.22)",
+  "--neuwo-color-grid-line": "oklch(47% 0.0351 256.788 / 0.08)",
+  "--neuwo-color-grid-line-light": "oklch(47% 0.0351 256.788 / 0.06)",
+  "--neuwo-color-shimmer": "oklch(25.2% 0.0069 247.896 / 0.25)",
+  "--neuwo-color-overlay": "oklch(25.2% 0.0069 247.896)",
   "--neuwo-color-code-bg": "oklch(93.3% 0.031 262.51)",
   "--neuwo-color-accent-mute": "oklch(88.7% 0.0368 260.031)",
 };
@@ -70,11 +70,21 @@ describe("theme tokens", () => {
     for (const [name, value] of Object.entries(LIGHT_VALUES)) expect(arms(name)[0], name).toBe(value);
   });
 
-  it("gives the neutrals the dark contrast on the light page", () => {
-    for (const name of ["--neuwo-color-text", "--neuwo-color-text-muted", "--neuwo-color-heading"]) {
-      const onLight = contrast(light(name), light("--neuwo-color-body-bg"));
-      const onDark = contrast(dark(name), dark("--neuwo-color-body-bg"));
-      expect(Math.abs(onLight - onDark), name).toBeLessThanOrEqual(0.05);
+  it("draws the light heading at the contrast of #222222 on the light page", () => {
+    const page = light("--neuwo-color-body-bg");
+    const grey = { r: 0x22 / 255, g: 0x22 / 255, b: 0x22 / 255, a: 1 };
+    expect(Math.abs(contrast(light("--neuwo-color-heading"), page) - contrast(grey, page))).toBeLessThanOrEqual(0.05);
+  });
+
+  it("gives text and muted text their dark contrast relative to the heading, at the lightest tenth that reaches it", () => {
+    const share = (/** @type {(name: string) => import("../scripts/colour-fallback.js").Rgba} */ pick, /** @type {string} */ name) =>
+      contrast(pick(name), pick("--neuwo-color-body-bg")) / contrast(pick("--neuwo-color-heading"), pick("--neuwo-color-body-bg"));
+    for (const name of ["--neuwo-color-text", "--neuwo-color-text-muted"]) {
+      expect(share(light, name), name).toBeGreaterThanOrEqual(share(dark, name));
+      const [l, rest] = /** @type {[string, string]} */ (arms(name)[0].replace("oklch(", "").split("% "));
+      const lighter = resolve(`oklch(${(Number(l) + 0.1).toFixed(1)}% ${rest}`, now, "light");
+      const page = light("--neuwo-color-body-bg");
+      expect(contrast(lighter, page) / contrast(light("--neuwo-color-heading"), page), name).toBeLessThan(share(dark, name));
     }
   });
 
