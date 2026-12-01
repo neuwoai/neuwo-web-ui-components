@@ -1,7 +1,8 @@
 :is(.neuwo-segmented, .neuwo-theme-switch) {
+  --neuwo-pill-gap: 0.125rem;
   position: relative;
   display: inline-flex;
-  gap: 0.125rem;
+  gap: var(--neuwo-pill-gap);
   padding: var(--neuwo-space-1);
   border: 1px solid var(--neuwo-glass-border);
   border-radius: var(--neuwo-radius-full);

@@ -91,25 +91,24 @@ neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-the
   display: block;
 }
 
-/* Each step is a column and the pill's gap, 0.125rem in pill.css. */
 :root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--light ~ .neuwo-theme-switch__indicator,
 neuwo-theme-switch:defined .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__indicator {
-  translate: calc(100% + 0.125rem);
+  translate: calc(100% + var(--neuwo-pill-gap));
 }
 
 :root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--auto ~ .neuwo-theme-switch__indicator,
 neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__indicator {
-  translate: calc(2 * (100% + 0.125rem));
+  translate: calc(2 * (100% + var(--neuwo-pill-gap)));
 }
 
 :root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--light ~ .neuwo-theme-switch__indicator:dir(rtl),
 neuwo-theme-switch:defined .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__indicator:dir(rtl) {
-  translate: calc(-1 * (100% + 0.125rem));
+  translate: calc(-1 * (100% + var(--neuwo-pill-gap)));
 }
 
 :root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch__input--auto ~ .neuwo-theme-switch__indicator:dir(rtl),
 neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__indicator:dir(rtl) {
-  translate: calc(-2 * (100% + 0.125rem));
+  translate: calc(-2 * (100% + var(--neuwo-pill-gap)));
 }
 
 /* Forced colours paint the blue pill and the masked icons over with Canvas, so neither the selection nor the icons would show. */

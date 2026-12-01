@@ -52,7 +52,8 @@ const INDICATORS = (theme) => [`${BEFORE[theme]} .neuwo-theme-switch__input--${t
 /** @param {string} selector */
 const placed = (selector) => selector.endsWith(" ~ .neuwo-theme-switch__indicator");
 const FOCUS = THEMES.map((theme) => `.neuwo-theme-switch__input--${theme}:focus-visible ~ .neuwo-theme-switch__option--${theme}`);
-const GAP = /:is\(\.neuwo-segmented, \.neuwo-theme-switch\)\s*\{[^}]*gap: ([^;]+);/.exec(pill)?.[1];
+const PILL = /:is\(\.neuwo-segmented, \.neuwo-theme-switch\)\s*\{([^}]*)\}/.exec(strip(pill))?.[1] ?? "";
+const GAP = "var(--neuwo-pill-gap)";
 
 const DRAWINGS = {
   dark: "%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E",
@@ -138,7 +139,9 @@ describe("theme-switch.css recipe", () => {
   });
 
   it("draws the selected segment on the brand-blue pill, hidden until a selection places it, sliding a column and the pill's gap per step", () => {
-    expect(GAP).toBe("0.125rem");
+    expect(PILL).toMatch(/--neuwo-pill-gap: 0\.125rem;/);
+    expect(PILL).toMatch(/(?<![\w-])gap: var\(--neuwo-pill-gap\);/);
+    expect(strip(css)).not.toContain("0.125rem");
     expect(declared(ruleOf(rules, ".neuwo-theme-switch__indicator"))).toEqual({
       position: "absolute",
       "z-index": "0",
