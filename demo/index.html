@@ -117,6 +117,7 @@
       }
       .reskin {
         --neuwo-color-blue: darkslateblue;
+        --neuwo-color-blue-ink: var(--neuwo-color-blue);
       }
       h2 {
         margin-top: 2.5rem;
@@ -311,7 +312,7 @@
       });
     </script>
 
-    <h2>Token re-theming (set on an ancestor, inherited by the button)</h2>
+    <h2>Token re-theming (the brand colour and its ink set on an ancestor, inherited by the button)</h2>
     <div class="row reskin">
       <neuwo-button variant="solid">Re-themed</neuwo-button>
       <neuwo-button variant="outline">Re-themed</neuwo-button>
@@ -1641,7 +1642,7 @@
 
       <neuwo-notice class="reskin" position="static" dismissible>
         <span slot="title">Re-themed notice</span>
-        Same recipe, a different <code>--neuwo-color-blue</code> on the wrapper.
+        Same recipe, a different <code>--neuwo-color-blue</code> and <code>--neuwo-color-blue-ink</code> on the wrapper.
         <neuwo-button slot="actions" variant="outline" size="sm">Undo</neuwo-button>
       </neuwo-notice>
     </div>

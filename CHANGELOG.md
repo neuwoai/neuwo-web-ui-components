@@ -37,9 +37,13 @@
 - Brand inks for brand-coloured text and lines: `--neuwo-color-blue-ink`, `--neuwo-color-blue-ink-hover`,
   `--neuwo-color-green-ink` and `--neuwo-color-red-ink`. In dark each is the brand colour, and the
   hover ink `--neuwo-color-blue-dark`; in light each is the lightest shade of the brand's hue that
-  reads at 4.5 : 1 on every background it is drawn on. A site that re-themes a brand colour and offers
-  the light theme sets the matching ink's light value too.
-- `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, the inks of the theme-following logo.
+  reads at 4.5 : 1 on every background it is drawn on. A site that re-themes a brand colour sets the
+  matching ink with it, as `var()` of the colour outside any `@supports` guard, since a browser
+  without `light-dark()` otherwise keeps the old colour in text and lines from the hex fallbacks.
+  Only the light value is light-specific: a site that offers light also sets the ink as
+  `light-dark(<its light ink>, var(<the colour>))` inside `@supports (color: light-dark(red, red))`.
+- `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, the inks of the theme-following logo, the
+  brand files' fixed colours, so a re-themed brand colour leaves the wordmark as it is.
 - `components/pill.css`, the published pill and segment rules the segmented control and the theme
   switch share.
 - `<neuwo-spinner>`, a loading ring for any page, not only inside a button. It is as tall as the
@@ -86,7 +90,11 @@
   white and brand primitives; brand primitives stay only as fills. Dark renders as before. A site
   that restyled component text through a neutral primitive, such as `--neuwo-color-grey-400` for
   muted text, sets the role instead, here `--neuwo-color-text-muted`. The focus ring,
-  `--neuwo-shadow-focus-ring`, is drawn in `--neuwo-color-blue-ink`.
+  `--neuwo-shadow-focus-ring`, is drawn in `--neuwo-color-blue-ink`. A token that reads another
+  resolves where it is declared, and the inks are declared on `:root`, so a brand colour re-themed on
+  a wrapper now reaches only the solid fills inside it, where before it reached its text and lines
+  too. A site that re-themes a part of the page sets the ink on the same element, as
+  `var(--neuwo-color-blue)` and, where it offers light, a guarded `light-dark()`.
 - `<neuwo-logo>` without a `variant` follows the theme: the `bg-dark` drawing in dark and the
   `bg-light` inks in light. It looks the same in dark, but its markup changed: the `<svg>` carries
   `.neuwo-logo--themed` instead of `.neuwo-logo--bg-dark`, and the letters' paths carry

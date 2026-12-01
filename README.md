@@ -152,12 +152,16 @@ Tokens are custom properties on `:root` and inherit through every component, so 
 setting them after the stylesheet:
 
 ```css
-:root { --neuwo-color-blue: oklch(77% 0.18 132); }
+:root {
+  --neuwo-color-blue: oklch(77% 0.18 132);
+  --neuwo-color-blue-ink: var(--neuwo-color-blue);
+}
 ```
 
-Blue fills take the new colour in both themes, and blue text and lines take it in dark. A site that
-also offers the light theme sets the colour's light ink as well; see
-[Re-theming a brand colour](#re-theming-a-brand-colour).
+A brand colour reaches fills directly and text and lines through its ink, so set the two together:
+without the ink, a browser without `light-dark()` keeps the old colour in text and lines. A site
+that also offers the light theme gives the ink a light value, and one that re-themes a part of the
+page sets both on that part; see [Re-theming a brand colour](#re-theming-a-brand-colour).
 
 For Neuwo typography on native headings and text as well, link `neuwo.css` instead. It is
 `neuwo-components.css` plus typography, the page surface and the Markdown surface
@@ -849,10 +853,16 @@ which `light-dark()` cannot carry.
 
 ### Re-theming a brand colour
 
-A brand colour you set is a fill in both themes and the ink in dark, but the light ink is the one the
-library derived from its own brand. A site that re-themes a brand colour and offers the light theme
-sets the ink's light value too, the lightest shade of the new hue that reads at 4.5 : 1 on the light
-page, the white surface and the colour's tints over them, inside the `light-dark()` guard:
+A brand colour you set is a fill in both themes. Text and lines in that colour read its ink,
+`--neuwo-color-blue-ink`, `--neuwo-color-green-ink` or `--neuwo-color-red-ink`, whose dark value is
+`var()` of the brand colour, so set the ink with the colour, in up to two steps:
+
+- **Always, outside the guard**: the ink as `var()` of the brand colour. A browser without
+  `light-dark()` takes every colour token from the library's hex fallbacks, which hold the old ink,
+  so without this line its text and lines keep the old colour.
+- **When the site offers the light theme, inside the guard**: the ink as `light-dark()` of its light
+  value and the same `var()`. Only the light arm is light-specific: the lightest shade of the new
+  hue that reads at 4.5 : 1 on the light page, the white surface and the colour's tints over them.
 
 ```css
 :root {
@@ -867,10 +877,23 @@ page, the white surface and the colour's tints over them, inside the `light-dark
 }
 ```
 
-The ink before the guard is for a browser without `light-dark()`, which would otherwise keep the
-library's hex fallback, the old blue (see [Status colours](#status-colours) for why the guard). Set
-`--neuwo-color-blue-ink-hover` the same way, about 8.4 points of OKLCH lightness below the light ink,
-and `var(--neuwo-color-blue-dark)` in dark.
+[Status colours](#status-colours) says why the guard. Set `--neuwo-color-blue-ink-hover` the same way
+with `--neuwo-color-blue-dark`, its light value about 8.4 points of OKLCH lightness below the light ink.
+
+A custom property that reads another resolves where it is declared, and the library declares the
+inks and the tints on `:root`. So a brand colour re-themed on a wrapper rather than on `:root`
+reaches the solid fills inside it but not the text and lines, which keep the ink `:root` resolved.
+Set the ink on the same element as the colour, in the same two steps:
+
+```css
+.partner-band {
+  --neuwo-color-blue: darkslateblue;
+  --neuwo-color-blue-ink: var(--neuwo-color-blue);
+}
+```
+
+The logo is not a brand colour: its two inks are the brand files' fixed colours, so a re-themed blue
+leaves the wordmark as it is.
 
 ## React
 
@@ -2413,7 +2436,8 @@ inlines the SVG, so a logo costs no request.
 
 The theme-following drawing is the `bg-dark` drawing in dark and takes the `bg-light` inks in light:
 its letters are painted by `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, which hold
-`light-dark()` pairs, so it follows either switch and a pinned part of the page. A named `variant`
+`light-dark()` pairs of the files' fixed colours, so it follows either switch and a pinned part of
+the page, and a re-themed brand colour leaves it as it is. A named `variant`
 renders its file's inks whatever the theme, so pin one only on a background that does not change
 with the theme, such as a brand-coloured band.
 
