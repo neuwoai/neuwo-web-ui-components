@@ -42,7 +42,7 @@
 }
 
 @media (forced-colors: active) {
-  /* The theme's palette, light or dark, rather than the dark one the list declares for its scrollbar. */
+  /* The contrast theme's palette for its scrollbar, light or dark, rather than the scheme the list inherits, dark unless the page sets one. */
   :is(.neuwo-combobox__popup, .neuwo-menu) {
     color-scheme: light dark;
   }

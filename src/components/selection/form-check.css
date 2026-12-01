@@ -88,7 +88,7 @@ neuwo-checkbox:not([hidden]) {
   box-shadow: var(--neuwo-shadow-focus);
 }
 
-/* Forced colours replace the white token with Canvas, the box's own colour, so the marks would vanish. */
+/* Forced colours replace the on-brand token with Canvas, the box's own colour, so the marks would vanish. */
 @media (forced-colors: active) {
   .neuwo-form-check__input:checked::before,
   .neuwo-form-check__input[type="checkbox"]:indeterminate::before {

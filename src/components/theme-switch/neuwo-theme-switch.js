@@ -12,8 +12,8 @@ const themeOf = (value) => (value === "light" || value === "auto" ? value : "dar
 
 /**
  * Theme switch: a pill of icon segments, Dark, Light and Auto, tied to the `data-neuwo-theme` attribute on `<html>`.
- * It shows the page's theme, which no attribute or an unknown value makes Dark, and follows every later change to
- * the attribute, whoever makes it. A pick sets the attribute on `<html>` and fires `change`; storing the choice and
+ * It shows the page's theme, Dark when the attribute is absent or unknown, and follows every later change to the
+ * attribute, whoever makes it. A pick sets the attribute on `<html>` and fires `change`; storing the choice and
  * applying it before the first paint are the site's, for example with
  * `onchange="localStorage.setItem('neuwo-theme', this.value)"` and a head script. Served or React-rendered markup
  * shows the page's theme from the first frame, before the script runs, and the element writes nothing in its own

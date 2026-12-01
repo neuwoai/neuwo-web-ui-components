@@ -2353,9 +2353,9 @@ render carries. [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components
 ## Theme switch
 
 `<neuwo-theme-switch>` is a pill of icon segments, Dark, Light and Auto, tied to the
-`data-neuwo-theme` attribute on `<html>`. It shows the page's theme, which no attribute or a value
-it does not know makes Dark, and follows every later change to the attribute, whoever makes it, so
-every switch on a page moves together. A pick sets the attribute on `<html>` to `dark`, `light` or
+`data-neuwo-theme` attribute on `<html>`. It shows the page's theme, Dark when the attribute is
+absent or unknown, and follows every later change to the attribute, whoever makes it, so every
+switch on a page moves together. A pick sets the attribute on `<html>` to `dark`, `light` or
 `auto` and fires a bubbling `change` on the element, and the read-only `value` property gives the
 page's theme.
 
