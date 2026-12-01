@@ -54,7 +54,7 @@ const LIGHT_VALUES = {
   "--neuwo-color-grid-line-light": "oklch(47% 0.0351 256.788 / 0.06)",
   "--neuwo-color-shimmer": "oklch(25.2% 0.0069 247.896 / 0.25)",
   "--neuwo-color-overlay": "oklch(25.2% 0.0069 247.896)",
-  "--neuwo-color-code-bg": "oklch(93.3% 0.031 262.51)",
+  "--neuwo-color-code-bg": "oklch(93.3% 0.012 262.51)",
   "--neuwo-color-accent-mute": "oklch(88.7% 0.0368 260.031)",
 };
 

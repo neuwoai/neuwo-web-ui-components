@@ -810,7 +810,8 @@ Every light value follows from ten rules, and the tests hold the tokens and the 
    they do in dark.
 4. **Surfaces keep their contrast to the page.** Raised surfaces, such as cards, popups, menus and
    notices, are lighter than the page in both themes, so the light page sits just below white. The
-   inline code chip, which has no room above the light page, sits below it at the same contrast.
+   inline code chip, which has no room above the light page, sits below it at the same contrast,
+   and keeps under a third of its dark chroma, which near white would read as lavender.
 5. **Translucent layers keep their percentage.** Glass, tints, borders and grid lines keep their
    alpha and change what they are made of: glass is navy in dark and white in light, borders and
    lines are the muted text colour. Brand tints stay as they are. Shadows keep their size, and in
@@ -854,7 +855,7 @@ The themed tokens, in hex for reading; `foundation/tokens.css` holds them in OKL
 | `--neuwo-color-overlay` | `#202225` | `#f1f5f9` | A layer at a percentage, such as the notice's close button square |
 | `--neuwo-color-shimmer` | `#202225` at 25% | `#ffffff` at 25% | The badge's shimmer |
 | `--neuwo-color-on-brand` | `#f1f5f9` | `#f1f5f9` | Text and marks on a brand fill |
-| `--neuwo-color-code-bg` | `#dee9fe` | `#131d30` | The inline code chip |
+| `--neuwo-color-code-bg` | `#e5e9f1` | `#131d30` | The inline code chip |
 | `--neuwo-color-accent-mute` | `#ccdbf3` | `#1e293b` | The neutral the accent gradient mixes in |
 | `--neuwo-gradient-accent-text` | `#037389` to `#477502`, the blue and green inks | `#0c99b5` to `#7fbb45`, the accent gradient | Brand-coloured words, such as the CTA's `data-accent` words |
 | `--neuwo-color-blue-ink` | `#037389` | `#0aa5c3`, the brand blue | Blue text and lines: links, focus rings, outline buttons |

@@ -64,7 +64,7 @@
 
   /* Overlay, code chip, accent mute and text on a brand fill */
   --neuwo-color-overlay: light-dark(oklch(25.2% 0.0069 247.896), var(--neuwo-color-white));
-  --neuwo-color-code-bg: light-dark(oklch(93.3% 0.031 262.51), var(--neuwo-color-grey-100));
+  --neuwo-color-code-bg: light-dark(oklch(93.3% 0.012 262.51), var(--neuwo-color-grey-100));
   --neuwo-color-accent-mute: light-dark(oklch(88.7% 0.0368 260.031), var(--neuwo-color-grey-200));
   --neuwo-color-on-brand: var(--neuwo-color-white);
 
