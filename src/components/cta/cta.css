@@ -67,7 +67,7 @@ neuwo-cta {
 }
 
 .neuwo-cta__headline [data-accent] {
-  background: var(--neuwo-gradient-accent);
+  background: var(--neuwo-gradient-accent-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

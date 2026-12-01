@@ -61,9 +61,10 @@ describe("cta.css recipe", () => {
     expect(ruleFor(".neuwo-cta__glow")).toMatch(/z-index: -1/);
   });
 
-  it("paints accent fragments anywhere in the headline with the brand gradient", () => {
+  it("paints accent fragments anywhere in the headline with the accent text gradient, which reads the inks in light", () => {
     const accent = ruleFor(".neuwo-cta__headline [data-accent]");
-    expect(accent).toContain("var(--neuwo-gradient-accent)");
+    expect(accent).toContain("background: var(--neuwo-gradient-accent-text);");
+    expect(accent).not.toContain("var(--neuwo-gradient-accent)");
     expect(accent).toContain("background-clip: text");
     expect(accent).toContain("color: transparent");
   });

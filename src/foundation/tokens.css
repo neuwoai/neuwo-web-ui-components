@@ -109,6 +109,11 @@
     color-mix(in srgb, var(--neuwo-color-blue) 90%, var(--neuwo-color-accent-mute)) 0 10%,
     color-mix(in srgb, var(--neuwo-color-green) 90%, var(--neuwo-color-accent-mute)) 90% 100%
   );
+  --neuwo-gradient-accent-text: linear-gradient(
+    135deg,
+    light-dark(var(--neuwo-color-blue-ink), color-mix(in srgb, var(--neuwo-color-blue) 90%, var(--neuwo-color-accent-mute))) 0 10%,
+    light-dark(var(--neuwo-color-green-ink), color-mix(in srgb, var(--neuwo-color-green) 90%, var(--neuwo-color-accent-mute))) 90% 100%
+  );
   /* Pair with `background-size: 200% 100%` and `animation: neuwo-shimmer 4s ease-in-out infinite` for the looping accent. */
   --neuwo-gradient-accent-shimmer: linear-gradient(
     90deg,
@@ -342,6 +347,7 @@
     --neuwo-tint-green-30: #8acb464d;
     --neuwo-tint-red-20: #ec404133;
     --neuwo-gradient-accent: linear-gradient(135deg, #0c99b5 0 10%, #7fbb45 90% 100%);
+    --neuwo-gradient-accent-text: linear-gradient(135deg, #0c99b5 0 10%, #7fbb45 90% 100%);
     --neuwo-color-grid-line: #94a3b814;
     --neuwo-color-grid-line-light: #94a3b80f;
     --neuwo-color-shimmer: #ffffff40;

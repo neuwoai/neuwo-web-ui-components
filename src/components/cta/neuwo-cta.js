@@ -8,9 +8,10 @@ import { ctaTemplate } from "./cta.template.js";
  * buttons on a branded surface. Two variants: `banner` (a flat horizontal bar
  * for page-foot CTAs) and `spotlight` (a centred hero card framed by an animated
  * gradient border that comes alive on hover). Wrap headline words in an element
- * with `data-accent` to paint just those words with the brand gradient. With the
- * `pulse` attribute, the first action button radiates a ring synced to the
- * surface shimmer, whatever its variant, and `intensity` scales that ring. On the
+ * with `data-accent` to paint just those words with the brand gradient, drawn in
+ * the brand inks in the light theme so they stay readable. With the `pulse`
+ * attribute, the first action button radiates a ring synced to the surface
+ * shimmer, whatever its variant, and `intensity` scales that ring. On the
  * spotlight, hovering the card plays one burst of that ring on the button instead,
  * and hovering the button itself plays none.
  * Presentational; the actions are `<neuwo-button>`s, and an optional `field`

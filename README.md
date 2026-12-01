@@ -804,7 +804,8 @@ Every light value follows from ten rules, and the tests hold the tokens and the 
    outline buttons, badges, focus rings, callout accents and errors, are the brand colour in dark.
    In light they are the lightest shade of the same hue that reads at 4.5 : 1 on every background
    it is drawn on: the page, the white surface, the inline code chip under a link and the brand
-   tints laid under it. One ink per hue serves text and lines alike.
+   tints laid under it. One ink per hue serves text and lines alike, and the CTA's accent words,
+   the accent gradient in dark, run from the blue ink to the green one in light.
 8. **Hover darkens in both themes**, by the step from the brand blue to `--neuwo-color-blue-dark`,
    about 8.4 points of OKLCH lightness.
 9. **Ink on a brand fill stays white** in both themes: button labels, the check mark, the checked
@@ -836,6 +837,7 @@ The themed tokens, in hex for reading; `foundation/tokens.css` holds them in OKL
 | `--neuwo-color-on-brand` | `#f1f5f9` | `#f1f5f9` | Text and marks on a brand fill |
 | `--neuwo-color-code-bg` | `#dee9fe` | `#131d30` | The inline code chip |
 | `--neuwo-color-accent-mute` | `#ccdbf3` | `#1e293b` | The neutral the accent gradient mixes in |
+| `--neuwo-gradient-accent-text` | `#037389` to `#477502`, the blue and green inks | `#0c99b5` to `#7fbb45`, the accent gradient | Brand-coloured words, such as the CTA's `data-accent` words |
 | `--neuwo-color-blue-ink` | `#037389` | `#0aa5c3`, the brand blue | Blue text and lines: links, focus rings, outline buttons |
 | `--neuwo-color-blue-ink-hover` | `#035a67` | `#078a9e`, `--neuwo-color-blue-dark` | Their hover |
 | `--neuwo-color-green-ink` | `#477502` | `#8acb46`, the brand green | Green text and lines |

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { oklchToSrgb, resolve, tokensOf } from "../scripts/colour-fallback.js";
+import { inHex, oklchToSrgb, resolve, tokensOf } from "../scripts/colour-fallback.js";
 import { contrast, over } from "./fixtures/contrast.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -121,6 +121,27 @@ describe("brand inks", () => {
     const ring = tokens.get("--neuwo-shadow-focus-ring") ?? "";
     expect(ring.match(/--neuwo-color-blue-ink\)/g)).toHaveLength(2);
     expect(ring).not.toMatch(/--neuwo-color-blue\)/);
+  });
+
+  it("draws the accent text gradient as the accent gradient in dark and in the blue and green inks in light", () => {
+    const fill = tokens.get("--neuwo-gradient-accent") ?? "";
+    const stops = [...fill.matchAll(/color-mix\(in srgb, var\(--neuwo-color-(blue|green)\) 90%, var\(--neuwo-color-accent-mute\)\)/g)];
+    expect(stops).toHaveLength(2);
+    let expected = fill;
+    for (const [stop, hue] of stops) expected = expected.replace(stop, `light-dark(var(--neuwo-color-${hue}-ink), ${stop})`);
+    expect(tokens.get("--neuwo-gradient-accent-text")).toBe(expected);
+    expect(inHex(tokens.get("--neuwo-gradient-accent-text") ?? "", tokens)).toBe(inHex(fill, tokens));
+  });
+
+  it("reads each stop of the accent text gradient at 4.5 : 1 on the light page and the white surface", () => {
+    const text = tokens.get("--neuwo-gradient-accent-text") ?? "";
+    const stops = [...text.matchAll(/light-dark\(var\(--neuwo-color-(?:blue|green)-ink\), color-mix\([^()]*\([^()]*\)[^()]*\([^()]*\)\)\)/g)].map(([stop]) => stop);
+    expect(stops).toHaveLength(2);
+    for (const stop of stops) {
+      const colour = resolve(stop, tokens, "light");
+      expect(contrast(colour, page), stop).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colour, surface), stop).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   it("reads the warning callout's light step at 4.5 : 1 on its 8% tint over the light page", () => {

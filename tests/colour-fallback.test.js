@@ -96,6 +96,7 @@ describe("colour token fallbacks", () => {
 
   it("keeps a gradient's and a shadow's shape, swapping only the colours", () => {
     expect(fallback("--neuwo-gradient-accent")).toBe("linear-gradient(135deg, #0c99b5 0 10%, #7fbb45 90% 100%)");
+    expect(fallback("--neuwo-gradient-accent-text")).toBe(fallback("--neuwo-gradient-accent"));
     expect(fallback("--neuwo-shadow-sm")).toBe("0 0.0625rem 0.125rem #0000004d");
     expect(fallback("--neuwo-color-shimmer")).toBe("#ffffff40");
   });
