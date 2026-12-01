@@ -819,8 +819,8 @@ Every light value follows from ten rules, and the tests hold the tokens and the 
    Shadows keep their size, and in light take the page's hue at a third of the dark alpha. A layer
    that lightens in dark, white at a percentage, is made of the heading colour in light.
 6. **Brand fills are the brand.** Solid buttons, checked checkboxes and radios, toggles, the
-   selected pill of the segmented control and the theme switch, range fills, status dots and the
-   accent gradients use the exact brand colours in both themes.
+   selected pill of the segmented control and the theme switch, range fills, status dots, the
+   blue and green spinners and the accent gradients use the exact brand colours in both themes.
 7. **Brand ink is as near the brand as AA allows.** Brand-coloured text and lines, such as links,
    outline buttons, badges, focus rings, callout accents and errors, are the brand colour in dark.
    In light they are the lightest shade of the same hue that reads at 4.5 : 1 on every background
@@ -2405,8 +2405,10 @@ page's theme.
 
 `<neuwo-spinner>` is a loading ring for anything that waits on data: inline in a sentence, beside
 a label, or alone in a panel. Unset, it is as tall as the text around it and takes the text's
-colour; `size="m"` (1.5rem) and `size="l"` (2.5rem) suit a panel, and `variant="blue"` or
-`"green"` gives a ring of its own the brand colour. The stroke grows with the ring.
+colour, drawn fainter in the light theme, where a ring in the text colour reads heavier;
+`size="m"` (1.5rem) and `size="l"` (2.5rem) suit a panel, and `variant="blue"` or `"green"` gives
+a ring of its own the brand colour, the fill rather than the ink in both themes, since a ring is a
+mark, not text. The stroke grows with the ring.
 
 ```html
 <neuwo-spinner id="segments-loading" size="l" label="Loading segments"></neuwo-spinner>

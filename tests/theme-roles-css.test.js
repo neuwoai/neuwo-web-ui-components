@@ -21,7 +21,7 @@ const FILES = [...sheets(join(ROOT, "src/components")), ...sheets(join(ROOT, "sr
 const NEUTRAL = /var\(--neuwo-color-(white|grey-[\w-]+)\)/;
 const BRAND = /var\(--neuwo-color-(blue|blue-light|blue-dark|green|green-dark|red)\)/;
 const FILL_PROPERTIES = new Set(["background", "background-color", "background-image", "box-shadow"]);
-const DOT = new Set([".neuwo-status-dot", ".neuwo-status-dot--blue"]);
+const MARKS = new Set([".neuwo-status-dot", ".neuwo-status-dot--blue", ".neuwo-spinner--blue", ".neuwo-spinner--green"]);
 
 describe("recipes read theme roles", () => {
   it("covers the sheets", () => {
@@ -48,7 +48,7 @@ describe("recipes read theme roles", () => {
             const fill = rule.declarations.get("background") ?? rule.declarations.get("background-color");
             if (fill && fill.includes(match[0])) continue;
           }
-          if (property === "color" && rule.selectors.every((selector) => DOT.has(selector))) continue;
+          if (property === "color" && rule.selectors.every((selector) => MARKS.has(selector))) continue;
           found.push(`${rule.selectors.join(", ")} { ${property}: ${value} }`);
         }
       }

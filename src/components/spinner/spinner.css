@@ -31,11 +31,19 @@ neuwo-spinner {
 }
 
 .neuwo-spinner--blue {
-  color: var(--neuwo-color-blue-ink);
+  color: var(--neuwo-color-blue);
 }
 
 .neuwo-spinner--green {
-  color: var(--neuwo-color-green-ink);
+  color: var(--neuwo-color-green);
+}
+
+/* A ring in the text colour reads heavier on the light page than on the dark one, so light draws it fainter. */
+@supports (color: light-dark(red, red)) {
+  .neuwo-spinner:not(.neuwo-spinner--blue, .neuwo-spinner--green, .neuwo-btn__spinner) {
+    border-color: light-dark(color-mix(in srgb, currentColor 20%, transparent), color-mix(in srgb, currentColor 35%, transparent));
+    border-block-start-color: light-dark(color-mix(in srgb, currentColor 60%, transparent), currentColor);
+  }
 }
 
 @keyframes neuwo-spinner-spin {

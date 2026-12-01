@@ -40,14 +40,23 @@ describe("spinner.css recipe", () => {
     expect(ring).toContain("border-radius: var(--neuwo-radius-full);");
   });
 
+  it("draws a ring in the text colour fainter in light and as it was in dark, leaving coloured and button rings alone", () => {
+    const guard = css.indexOf("@supports (color: light-dark(red, red)) {");
+    expect(guard).toBeGreaterThan(-1);
+    const block = css.slice(guard);
+    expect(block).toContain(".neuwo-spinner:not(.neuwo-spinner--blue, .neuwo-spinner--green, .neuwo-btn__spinner) {");
+    expect(block).toContain("border-color: light-dark(color-mix(in srgb, currentColor 20%, transparent), color-mix(in srgb, currentColor 35%, transparent));");
+    expect(block).toContain("border-block-start-color: light-dark(color-mix(in srgb, currentColor 60%, transparent), currentColor);");
+  });
+
   it("sizes m and l by font size, so the stroke follows", () => {
     expect(rule(".neuwo-spinner--m").trim()).toBe("font-size: 1.5rem;");
     expect(rule(".neuwo-spinner--l").trim()).toBe("font-size: 2.5rem;");
   });
 
-  it("colours blue and green from the brand inks", () => {
-    expect(rule(".neuwo-spinner--blue").trim()).toBe("color: var(--neuwo-color-blue-ink);");
-    expect(rule(".neuwo-spinner--green").trim()).toBe("color: var(--neuwo-color-green-ink);");
+  it("colours blue and green from the brand fills, since a ring is a mark, not text", () => {
+    expect(rule(".neuwo-spinner--blue").trim()).toBe("color: var(--neuwo-color-blue);");
+    expect(rule(".neuwo-spinner--green").trim()).toBe("color: var(--neuwo-color-green);");
   });
 
   it("turns at 0.6s, and fades instead under reduced motion", () => {
