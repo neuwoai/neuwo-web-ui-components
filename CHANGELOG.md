@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
+
+A light theme beside the dark one, with a theme switch to pick it in two forms, a pill and a compact
+icon, plus a spinner element, status colour scales and a warning callout. Dark stays the default. It
+adds elements, attributes, classes and tokens, declares `color-scheme: dark` on the root, moves the
+segmented control's base rules into the new `components/pill.css` and has the recipes read role
+tokens, so it is a minor release. A page that sets a light `background` but no `color` sets its
+colour; a site that links the recipes one by one links `components/pill.css` before the segmented
+recipe and `components/spinner/spinner.css` with the button's; and a consumer that parses the
+published CSS, such as the design system, reads `light-dark()` and takes its second value for dark.
 
 ### Added
 

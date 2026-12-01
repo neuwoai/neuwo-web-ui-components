@@ -1,6 +1,6 @@
 {
   "name": "@neuwo/web-ui-library--demo",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Neuwo Web UI Library: vanilla custom elements and published CSS recipes for the Neuwo design language.",
   "keywords": [
     "neuwo",
@@ -25,10 +25,24 @@
     "CHANGELOG.md"
   ],
   "exports": {
-    ".": { "types": "./dist/types/elements.d.ts", "default": "./dist/bundler/neuwo.js" },
-    "./server": { "types": "./dist/server/index.d.ts", "default": "./dist/server.js" },
-    "./jsx-runtime": { "types": "./dist/types/jsx-runtime.d.ts", "react-server": "./dist/jsx-runtime.react-server.js", "default": "./dist/bundler/jsx-runtime.js" },
-    "./jsx-dev-runtime": { "types": "./dist/types/jsx-dev-runtime.d.ts", "react-server": "./dist/jsx-dev-runtime.react-server.js", "default": "./dist/bundler/jsx-dev-runtime.js" },
+    ".": {
+      "types": "./dist/types/elements.d.ts",
+      "default": "./dist/bundler/neuwo.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./jsx-runtime": {
+      "types": "./dist/types/jsx-runtime.d.ts",
+      "react-server": "./dist/jsx-runtime.react-server.js",
+      "default": "./dist/bundler/jsx-runtime.js"
+    },
+    "./jsx-dev-runtime": {
+      "types": "./dist/types/jsx-dev-runtime.d.ts",
+      "react-server": "./dist/jsx-dev-runtime.react-server.js",
+      "default": "./dist/bundler/jsx-dev-runtime.js"
+    },
     "./neuwo.css": "./dist/neuwo.css",
     "./neuwo-components.css": "./dist/neuwo-components.css",
     "./foundation/*": "./dist/foundation/*",
