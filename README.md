@@ -700,9 +700,14 @@ parts, such as scrollbars and date pickers.
 The library's default is `:where(:root) { color-scheme: dark; }`. It weighs nothing, so any rule a
 site writes beats it, and the attribute's rules come after it. Because it sits on the root, a page
 that sets nothing gets a dark canvas, dark scrollbars and dark native form controls wherever it
-leaves them unstyled, in a component's slot too. A page that keeps a scheme of its own sets it, as `color-scheme` on `html` in any
-rule, or as `data-neuwo-theme`. The components then follow that scheme, so to keep them dark on a
-light page, pin a wrapper around them with `data-neuwo-theme="dark"` or `color-scheme: dark`.
+leaves them unstyled, in a component's slot too. Its default text colour is dark-scheme too: an
+element with no `color` takes `CanvasText`, white or nearly, so a page that sets a light
+`background` but no `color` shows its own text white on white. A page that keeps a scheme of its
+own sets it, as `color-scheme` on `html` in any rule, or as `data-neuwo-theme`. A
+`<meta name="color-scheme">` alone, which Next.js's `viewport.colorScheme` emits, does not keep it,
+since the root rule overrides the meta tag. The components then follow the page's scheme, so to
+keep them dark on a light page, pin a wrapper around them with `data-neuwo-theme="dark"` or
+`color-scheme: dark`.
 
 Light needs `light-dark()`: Chrome 123, Firefox 120 and Safari 17.5. An older browser renders dark
 through the hex fallbacks at the end of `tokens.css`, whatever the switch says, and the attribute's

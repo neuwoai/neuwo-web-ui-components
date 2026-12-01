@@ -75,10 +75,14 @@
 - The library declares `color-scheme: dark` on the root, as `:where(:root)`, which weighs nothing, so
   any rule a site writes wins. A host page that sets nothing therefore gets a dark canvas, dark
   scrollbars and dark native form controls wherever it leaves them unstyled, in a component's slot
-  too, where the browser's light defaults showed before. The sidebar's entry links, section names,
-  section toggles and menu button keep the browser's own focus ring, which now draws light on the
-  dark sidebar instead of near-black. To keep the page's own scheme, set `color-scheme` on `html` or
-  set `data-neuwo-theme`. A page that already sets `color-scheme` to `light` or `light dark` now gets the
+  too, where the browser's light defaults showed before. Its default text colour changes with them:
+  an element with no `color` takes the dark scheme's `CanvasText`, white or nearly, so a page that
+  sets a light `background` but no `color` shows its own text white on white. The sidebar's entry
+  links, section names, section toggles and menu button keep the browser's own focus ring, which now
+  draws light on the dark sidebar instead of near-black. To keep the page's own scheme, set
+  `color-scheme` on `html` in CSS or set `data-neuwo-theme`. A scheme declared only through
+  `<meta name="color-scheme">`, which Next.js's `viewport.colorScheme` emits, does not keep it: the
+  root rule overrides the meta tag. A page that already sets `color-scheme` to `light` or `light dark` now gets the
   light theme, or the operating system's, in the components as well; to keep them dark there, put
   `data-neuwo-theme="dark"` (or `color-scheme: dark`) on a wrapper around them.
 - The field and popup recipes no longer declare `color-scheme: dark`; the fields, the combobox list
