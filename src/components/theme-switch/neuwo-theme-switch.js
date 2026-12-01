@@ -22,7 +22,7 @@ const themeOf = (value) => (value === "light" || value === "auto" ? value : "dar
  * the Auto segment; on a page set to `auto` such a switch shows no segment selected, and a pick sets `dark` or `light`.
  * `compact` shows one icon, the page's theme, in place of the pill: a click, or Space or Enter, moves to the next theme,
  * Dark, Light, Auto and round (Dark and Light with `no-auto`, from Light on a page set to `auto`), and the old icon
- * rises out as the new one rises in; the hover title names the page's theme.
+ * slides out as the new one slides in from the inline end; the hover title names the page's theme.
  *
  * @summary Neuwo theme switch. Public classes: `.neuwo-theme-switch` on the radiogroup pill, with `--no-auto`; `.neuwo-theme-switch__input` on each native radio, with `--dark`, `--light` and `--auto`; `.neuwo-theme-switch__indicator` on the sliding pill; `.neuwo-theme-switch__option` on each segment's `<label>`, with `--dark`, `--light` and `--auto`; `.neuwo-theme-switch__icon` on its icon and `.neuwo-theme-switch__label` on its visually hidden name.
  * @customElement neuwo-theme-switch

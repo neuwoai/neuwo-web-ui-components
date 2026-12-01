@@ -2411,10 +2411,11 @@ page's theme.
   sets `dark` or `light`.
 - **Compact.** `compact` shows one icon, the page's theme, in a round button the size of the
   pill's height. A click, or Space or Enter on it, moves to the next theme, Dark, Light, Auto and
-  round, or Dark and Light with `no-auto`, from Light on a page set to `auto`; the old icon rises
-  out as it fades while the new one rises in, over 400ms, and under reduced motion they swap at
-  once. Its hover title names the page's theme. It is the same radio group, so the arrow keys still
-  pick, and served markup shows the right icon from the first frame; a click needs the script.
+  round, or Dark and Light with `no-auto`, from Light on a page set to `auto`. The old icon slides
+  out towards the inline start as it fades while the new one slides in from the inline end, over
+  400ms, mirrored on a right-to-left page; under reduced motion they swap at once. Its hover title
+  names the page's theme. It is the same radio group, so the arrow keys still pick, and served
+  markup shows the right icon from the first frame; a click needs the script.
 - **Names.** `label` names the radiogroup (Theme by default), and `dark-label`, `light-label` and
   `auto-label` name the segments (Dark, Light and Auto) and give each its hover title; set them to
   the visitor's language.

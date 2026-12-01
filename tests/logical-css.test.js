@@ -49,6 +49,9 @@ const ALLOWED = {
     "left: 50%": "centring a top-centre or bottom-centre notice, which is the same in either direction",
     "transform: translateX(-50%)": "the centring's half-width step back",
   },
+  "src/components/theme-switch/theme-switch.css": {
+    "transform: translateX(calc((var(--neuwo-theme-switch-shown, 0) - 1) * 100% * var(--neuwo-theme-switch-side)))": "the compact icon's slide, which --neuwo-theme-switch-side mirrors right to left",
+  },
   "src/components/selection/toggle/toggle.css": {
     "left: calc(0.25rem - 1px)": "the thumb's anchor, which moves by transform as animations must; the dir attribute mirrors it",
     "right: calc(0.25rem - 1px)": "the thumb's anchor in a right-to-left context",

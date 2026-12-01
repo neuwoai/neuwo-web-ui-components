@@ -71,7 +71,7 @@ describe("the compact theme switch's recipe", () => {
     expect(read("", null, null)).toEqual({ shown: [], pointer: [] });
   });
 
-  it("stacks the segments in one cell, the pointer off them all but the shown one, and hides each icon one below", () => {
+  it("stacks the segments in one cell, the pointer off them all but the shown one, and hides each icon one along, towards the inline end", () => {
     const outside = flatRules(css.replace(/@media[^{]*\{(?:[^{}]|\{[^{}]*\})*\}/g, ""));
     const of = (/** @type {string} */ selector) => Object.fromEntries(outside.filter((rule) => rule.selectors.includes(selector)).flatMap((rule) => [...rule.declarations]));
     expect(of(".neuwo-theme-switch--compact > .neuwo-theme-switch__option")).toMatchObject({ "grid-area": "1 / 1", overflow: "hidden", "pointer-events": "none" });
@@ -79,9 +79,11 @@ describe("the compact theme switch's recipe", () => {
     expect(icon).toMatchObject({
       background: "var(--neuwo-color-text-muted)",
       opacity: "var(--neuwo-theme-switch-shown, 0)",
-      translate: "0 calc((1 - var(--neuwo-theme-switch-shown, 0)) * 200%)",
-      transform: "translateY(calc((var(--neuwo-theme-switch-shown, 0) - 1) * 100%))",
+      "--neuwo-theme-switch-side": "1",
+      translate: "calc((1 - var(--neuwo-theme-switch-shown, 0)) * 200% * var(--neuwo-theme-switch-side))",
+      transform: "translateX(calc((var(--neuwo-theme-switch-shown, 0) - 1) * 100% * var(--neuwo-theme-switch-side)))",
     });
+    expect(of(".neuwo-theme-switch--compact .neuwo-theme-switch__icon:dir(rtl)")).toEqual({ "--neuwo-theme-switch-side": "-1" });
     expect(icon.transition).toBe("opacity var(--neuwo-transition-slow), transform var(--neuwo-transition-slow), translate var(--neuwo-theme-switch-drop, 0s var(--neuwo-transition-slow))");
     expect(rules.filter((rule) => rule.declarations.get("--neuwo-theme-switch-shown") === "1").every((rule) => rule.declarations.get("--neuwo-theme-switch-drop") === "var(--neuwo-transition-slow)")).toBe(true);
     expect(of(".neuwo-theme-switch--compact:hover .neuwo-theme-switch__icon")).toEqual({ background: "var(--neuwo-color-heading)" });

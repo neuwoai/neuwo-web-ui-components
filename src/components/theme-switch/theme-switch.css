@@ -121,13 +121,18 @@ neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-the
   pointer-events: none;
 }
 
-/* An icon rests one below and rises in for the page's theme; leaving, it rises out as it fades, then drops back unseen. */
+/* An icon rests one along and slides in for the page's theme; leaving, it slides on as it fades, then jumps back unseen. */
 .neuwo-theme-switch--compact .neuwo-theme-switch__icon {
+  --neuwo-theme-switch-side: 1;
   background: var(--neuwo-color-text-muted);
   opacity: var(--neuwo-theme-switch-shown, 0);
-  translate: 0 calc((1 - var(--neuwo-theme-switch-shown, 0)) * 200%);
-  transform: translateY(calc((var(--neuwo-theme-switch-shown, 0) - 1) * 100%));
+  translate: calc((1 - var(--neuwo-theme-switch-shown, 0)) * 200% * var(--neuwo-theme-switch-side));
+  transform: translateX(calc((var(--neuwo-theme-switch-shown, 0) - 1) * 100% * var(--neuwo-theme-switch-side)));
   transition: opacity var(--neuwo-transition-slow), transform var(--neuwo-transition-slow), translate var(--neuwo-theme-switch-drop, 0s var(--neuwo-transition-slow));
+}
+
+.neuwo-theme-switch--compact .neuwo-theme-switch__icon:dir(rtl) {
+  --neuwo-theme-switch-side: -1;
 }
 
 .neuwo-theme-switch--compact:hover .neuwo-theme-switch__icon {
