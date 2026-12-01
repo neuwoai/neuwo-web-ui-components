@@ -22,7 +22,7 @@ const themeOf = (value) => (value === "light" || value === "auto" ? value : "dar
  * the Auto segment; on a page set to `auto` such a switch shows no segment selected, and a pick sets `dark` or `light`.
  * `compact` shows one icon, the page's theme, in place of the pill: a click, or Space or Enter, moves to the next theme,
  * Dark, Light, Auto and round (Dark and Light with `no-auto`, from Light on a page set to `auto`), and the old icon
- * rises out as the new one rises in; the hover title names the theme a click picks.
+ * rises out as the new one rises in; the hover title names the page's theme.
  *
  * @summary Neuwo theme switch. Public classes: `.neuwo-theme-switch` on the radiogroup pill, with `--no-auto`; `.neuwo-theme-switch__input` on each native radio, with `--dark`, `--light` and `--auto`; `.neuwo-theme-switch__indicator` on the sliding pill; `.neuwo-theme-switch__option` on each segment's `<label>`, with `--dark`, `--light` and `--auto`; `.neuwo-theme-switch__icon` on its icon and `.neuwo-theme-switch__label` on its visually hidden name.
  * @customElement neuwo-theme-switch
@@ -94,6 +94,7 @@ export class NeuwoThemeSwitch extends NeuwoElement {
     this.addEventListener("input", this.#onPick, true);
     this.addEventListener("change", this.#onPick, true);
     this.addEventListener("keydown", this.#onKeydown);
+    this.addEventListener("click", this.#onClick);
   }
 
   disconnect() {
@@ -101,6 +102,7 @@ export class NeuwoThemeSwitch extends NeuwoElement {
     this.removeEventListener("input", this.#onPick, true);
     this.removeEventListener("change", this.#onPick, true);
     this.removeEventListener("keydown", this.#onKeydown);
+    this.removeEventListener("click", this.#onClick);
   }
 
   updated() {
@@ -136,6 +138,25 @@ export class NeuwoThemeSwitch extends NeuwoElement {
     this.dispatchEvent(new Event("change", { bubbles: true }));
   };
 
+  /** The radio after the checked one, round the cycle; nothing checked counts as Dark. */
+  #next() {
+    const inputs = this.#inputs();
+    return inputs[(Math.max(0, inputs.findIndex((input) => input.checked)) + 1) % inputs.length];
+  }
+
+  /**
+   * A compact switch shows only the page's theme, whose label takes the pointer so its title names it; a click there
+   * moves on instead of re-picking it.
+   * @param {MouseEvent} event
+   */
+  #onClick = (event) => {
+    if (!this.compact || !(event.target instanceof Element)) return;
+    const label = event.target.closest("label");
+    if (!label || !this.contains(label)) return;
+    event.preventDefault();
+    this.#next()?.click();
+  };
+
   /** @param {KeyboardEvent} event */
   #onKeydown = (event) => {
     if (!this.#inputOf(event.target)) return;
@@ -143,8 +164,7 @@ export class NeuwoThemeSwitch extends NeuwoElement {
     let next;
     if (event.key === "Home") next = inputs[0];
     else if (event.key === "End") next = inputs[inputs.length - 1];
-    // A compact switch shows one icon, so Space and Enter move on from it, as a click does; nothing checked counts as Dark.
-    else if ((event.key === " " || event.key === "Enter") && this.compact) next = inputs[(Math.max(0, inputs.findIndex((input) => input.checked)) + 1) % inputs.length];
+    else if ((event.key === " " || event.key === "Enter") && this.compact) next = this.#next();
     if (!next) return;
     event.preventDefault();
     next.focus();

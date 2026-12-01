@@ -196,6 +196,28 @@ describe("<neuwo-theme-switch>", () => {
     expect(key(inputOf(el, "dark"), "a").defaultPrevented).toBe(false);
   });
 
+  it("compact: a click on the shown segment, whose title names the page's theme, picks the next theme", () => {
+    const el = make(`<neuwo-theme-switch compact></neuwo-theme-switch>`);
+    const heard = listen(el);
+    const reached = listen(document, ["change", "input"]);
+    const seen = [];
+    for (let turn = 0; turn < 3; turn++) {
+      const shown = el.value;
+      expect(labelOf(el, shown).title).toBe({ dark: "Dark", light: "Light", auto: "Auto" }[shown]);
+      labelOf(el, shown).click();
+      seen.push(page.getAttribute(THEME));
+      expect(checkedOf(el)).toEqual([page.getAttribute(THEME)]);
+    }
+    expect(seen).toEqual(["light", "auto", "dark"]);
+    expect(heard.map((event) => event.target)).toEqual([el, el, el]);
+    expect(reached.map((event) => [event.type, event.target])).toEqual([["change", el], ["change", el], ["change", el]]);
+    const two = make(`<neuwo-theme-switch compact no-auto></neuwo-theme-switch>`);
+    labelOf(two, "dark").click();
+    expect(page.getAttribute(THEME)).toBe("light");
+    labelOf(two, "light").click();
+    expect(page.getAttribute(THEME)).toBe("dark");
+  });
+
   it("compact with no-auto cycles Dark and Light, and from a page on auto picks Light", () => {
     page.setAttribute(THEME, "auto");
     const el = make(`<neuwo-theme-switch compact no-auto></neuwo-theme-switch>`);

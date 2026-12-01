@@ -114,7 +114,7 @@ neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-the
   translate: calc(-2 * (100% + var(--neuwo-pill-gap)));
 }
 
-/* Compact: the segments stack in one cell, so only the next theme's takes the pointer, and a click there moves on. */
+/* Compact: the segments stack in one cell, and only the page's theme's takes the pointer, so its title names it; the element moves on from a click. */
 .neuwo-theme-switch--compact > .neuwo-theme-switch__option {
   grid-area: 1 / 1;
   overflow: hidden;
@@ -127,7 +127,7 @@ neuwo-theme-switch:defined .neuwo-theme-switch__input--auto:checked ~ .neuwo-the
   opacity: var(--neuwo-theme-switch-shown, 0);
   translate: 0 calc((1 - var(--neuwo-theme-switch-shown, 0)) * 200%);
   transform: translateY(calc((var(--neuwo-theme-switch-shown, 0) - 1) * 100%));
-  transition: opacity var(--neuwo-transition-base), transform var(--neuwo-transition-base), translate var(--neuwo-theme-switch-drop, 0s var(--neuwo-transition-base));
+  transition: opacity var(--neuwo-transition-slow), transform var(--neuwo-transition-slow), translate var(--neuwo-theme-switch-drop, 0s var(--neuwo-transition-slow));
 }
 
 .neuwo-theme-switch--compact:hover .neuwo-theme-switch__icon {
@@ -144,21 +144,7 @@ neuwo-theme-switch:defined .neuwo-theme-switch--compact > .neuwo-theme-switch__i
 neuwo-theme-switch:defined .neuwo-theme-switch--compact > .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__option--auto,
 neuwo-theme-switch:defined .neuwo-theme-switch--compact.neuwo-theme-switch--no-auto > .neuwo-theme-switch__input--dark:not(:checked) + .neuwo-theme-switch__input--light:not(:checked) ~ .neuwo-theme-switch__option--dark {
   --neuwo-theme-switch-shown: 1;
-  --neuwo-theme-switch-drop: var(--neuwo-transition-base);
-}
-
-/* The next theme round the cycle: Dark, Light, Auto, or Dark and Light with no-auto. */
-:root:not([data-neuwo-theme="light"]):not([data-neuwo-theme="auto"]) neuwo-theme-switch:not(:defined) .neuwo-theme-switch--compact > .neuwo-theme-switch__option--light,
-:root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch--compact > .neuwo-theme-switch__option--auto,
-:root[data-neuwo-theme="light"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch--compact.neuwo-theme-switch--no-auto > .neuwo-theme-switch__option--dark,
-:root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch--compact:not(.neuwo-theme-switch--no-auto) > .neuwo-theme-switch__option--dark,
-:root[data-neuwo-theme="auto"] neuwo-theme-switch:not(:defined) .neuwo-theme-switch--compact.neuwo-theme-switch--no-auto > .neuwo-theme-switch__option--light,
-neuwo-theme-switch:defined .neuwo-theme-switch--compact > .neuwo-theme-switch__input--dark:checked ~ .neuwo-theme-switch__option--light,
-neuwo-theme-switch:defined .neuwo-theme-switch--compact > .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__option--auto,
-neuwo-theme-switch:defined .neuwo-theme-switch--compact.neuwo-theme-switch--no-auto > .neuwo-theme-switch__input--light:checked ~ .neuwo-theme-switch__option--dark,
-neuwo-theme-switch:defined .neuwo-theme-switch--compact > .neuwo-theme-switch__input--auto:checked ~ .neuwo-theme-switch__option--dark,
-neuwo-theme-switch:defined .neuwo-theme-switch--compact.neuwo-theme-switch--no-auto > .neuwo-theme-switch__input--dark:not(:checked) + .neuwo-theme-switch__input--light:not(:checked) ~ .neuwo-theme-switch__option--light {
-  z-index: 2;
+  --neuwo-theme-switch-drop: var(--neuwo-transition-slow);
   pointer-events: auto;
 }
 

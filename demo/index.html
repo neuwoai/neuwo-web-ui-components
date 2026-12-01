@@ -1331,7 +1331,7 @@
       </neuwo-segmented>
     </div>
 
-    <h2>Theme switch (sets data-neuwo-theme on this page)</h2>
+    <h2>Theme switch (sets data-neuwo-theme on this page; no-auto, compact)</h2>
     <p>
       A pick sets <code>data-neuwo-theme</code> on this page's <code>&lt;html&gt;</code>, and every switch here
       follows it. The page stores nothing, so a reload starts dark again.
@@ -1341,23 +1341,16 @@
       <neuwo-theme-switch no-auto></neuwo-theme-switch>
       <neuwo-theme-switch label="Teema" dark-label="Tumma" light-label="Vaalea" auto-label="Automaattinen"
                           lang="fi"></neuwo-theme-switch>
+      <neuwo-theme-switch compact></neuwo-theme-switch>
+      <neuwo-theme-switch compact no-auto></neuwo-theme-switch>
     </div>
     <p>
       The second drops the Auto segment with <code>no-auto</code>, so it shows no segment selected while the page
       is on Auto. The third is renamed in Finnish, as a site in another language would; hover a segment for its
-      title.
+      title. The last two are <code>compact</code>: they show only the page's theme, and a click, or Space or
+      Enter, moves to the next one, Dark, Light, Auto and round, or Dark and Light with <code>no-auto</code>, the
+      old icon rising out as the new one rises in. Hover one for the page's theme.
     </p>
-
-    <h2>Compact theme switch (compact: one icon, a click moves to the next theme)</h2>
-    <p>
-      <code>compact</code> shows only the page's theme. A click, or Space or Enter, moves to the next one, Dark,
-      Light, Auto and round, and the old icon rises out as the new one rises in; with <code>no-auto</code> it
-      cycles Dark and Light. Hover it for the name of the theme a click picks.
-    </p>
-    <div class="row">
-      <neuwo-theme-switch compact></neuwo-theme-switch>
-      <neuwo-theme-switch compact no-auto></neuwo-theme-switch>
-    </div>
 
     <h2>Error + softening (every control)</h2>
     <p>
