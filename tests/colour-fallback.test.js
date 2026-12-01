@@ -36,12 +36,38 @@ describe("colour token fallbacks", () => {
     expect(colourFallbackCss(":root {\n  --neuwo-c: light-dark(oklch(100% 0 0), oklch(0% 0 0));\n}\n")).toContain("--neuwo-c: #000000;");
   });
 
-  it("give every token built from oklch(), color-mix() or light-dark() a value with none of them in it", () => {
+  it("keeps a light-dark() value's bare var() dark arm as var(), so a re-themed colour on :root reaches the token", () => {
+    const css = ":root {\n  --neuwo-b: oklch(0% 0 0);\n  --neuwo-c: light-dark(oklch(100% 0 0), var(--neuwo-b));\n  --neuwo-d: light-dark(oklch(100% 0 0), color-mix(in srgb, var(--neuwo-b) 50%, transparent));\n}\n";
+    const out = colourFallbackCss(css);
+    expect(out).toContain("--neuwo-b: #000000;");
+    expect(out).toContain("--neuwo-c: var(--neuwo-b);");
+    expect(out).toContain("--neuwo-d: #00000080;");
+  });
+
+  it("give every token built from oklch(), color-mix() or light-dark() a value with none of them in it, a bare var() dark arm kept as it is", () => {
     const built = [...tokens].filter(([, value]) => /(oklch|color-mix|light-dark)\(/.test(value)).map(([name]) => name);
     expect(built.length).toBeGreaterThan(0);
+    /** @type {Record<string, string>} */
+    const kept = {};
     for (const name of built) {
       expect(fallback(name), name).toBeDefined();
-      expect(fallback(name), name).not.toMatch(/oklch|color-mix|light-dark|var\(/);
+      expect(fallback(name), name).not.toMatch(/oklch|color-mix|light-dark/);
+      if (fallback(name)?.includes("var(")) kept[name] = fallback(name) ?? "";
+    }
+    expect(kept).toEqual({
+      "--neuwo-color-blue-ink": "var(--neuwo-color-blue)",
+      "--neuwo-color-blue-ink-hover": "var(--neuwo-color-blue-dark)",
+      "--neuwo-color-green-ink": "var(--neuwo-color-green)",
+      "--neuwo-color-red-ink": "var(--neuwo-color-red)",
+      "--neuwo-color-overlay": "var(--neuwo-color-white)",
+      "--neuwo-color-code-bg": "var(--neuwo-color-grey-100)",
+      "--neuwo-color-accent-mute": "var(--neuwo-color-grey-200)",
+    });
+    for (const [name, value] of Object.entries(kept)) {
+      expect(tokens.get(name), name).toMatch(new RegExp(`^light-dark\\(.*, ${value.replace(/[()]/g, "\\$&")}\\)$`));
+      const target = /^var\((--neuwo-[\w-]+)\)$/.exec(value)?.[1] ?? "";
+      expect(tokens.has(target), target).toBe(true);
+      expect(fallback(target) ?? tokens.get(target), name).toBe(inHex(tokens.get(name) ?? "", tokens));
     }
     expect([...block.matchAll(/^ {4}(--neuwo-[\w-]+):/gm)].map(([, name]) => name)).toEqual(built);
   });

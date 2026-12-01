@@ -164,7 +164,20 @@ export function inHex(value, tokens) {
 }
 
 /**
- * The `@supports` block that gives every token built from `oklch()`, `color-mix()` or `light-dark()` a hex value.
+ * The `var()` a `light-dark()` value's dark arm is, when that arm is a bare `var()` of a token in `tokens`.
+ * @param {string} value
+ * @param {Map<string, string>} tokens
+ */
+function bareDarkVar(value, tokens) {
+  const inner = /^light-dark\(([\s\S]*)\)$/.exec(value)?.[1];
+  const dark = inner === undefined ? undefined : splitArgs(inner)[1];
+  const name = dark === undefined ? undefined : /^var\((--neuwo-[\w-]+)\)$/.exec(dark)?.[1];
+  return name !== undefined && tokens.has(name) ? `var(${name})` : null;
+}
+
+/**
+ * The `@supports` block that gives every token built from `oklch()`, `color-mix()` or `light-dark()` a hex value, or
+ * keeps a bare `var()` dark arm, so a token re-themed on `:root` still reaches the tokens that read it in dark.
  * @param {string} css the tokens sheet
  * @returns {string}
  */
@@ -172,9 +185,9 @@ export function colourFallbackCss(css) {
   const tokens = tokensOf(css);
   const lines = [...tokens]
     .filter(([, value]) => /(oklch|color-mix|light-dark)\(/.test(value))
-    .map(([name, value]) => `    ${name}: ${inHex(value, tokens)};`);
+    .map(([name, value]) => `    ${name}: ${bareDarkVar(value, tokens) ?? inHex(value, tokens)};`);
   return [
-    `${MARKER} each colour token in hex, for browsers without oklch() or color-mix(), since a custom property cannot fall back by declaration order. */`,
+    `${MARKER} each colour token's dark value in hex, or as the bare var() it is, for browsers without oklch(), color-mix() or light-dark(), since a custom property cannot fall back by declaration order. */`,
     "@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (color: light-dark(red, red))) {",
     "  :root {",
     ...lines,

@@ -37,11 +37,11 @@
 - Brand inks for brand-coloured text and lines: `--neuwo-color-blue-ink`, `--neuwo-color-blue-ink-hover`,
   `--neuwo-color-green-ink` and `--neuwo-color-red-ink`. In dark each is the brand colour, and the
   hover ink `--neuwo-color-blue-dark`; in light each is the lightest shade of the brand's hue that
-  reads at 4.5 : 1 on every background it is drawn on. A site that re-themes a brand colour sets the
-  matching ink with it, as `var()` of the colour outside any `@supports` guard, since a browser
-  without `light-dark()` otherwise keeps the old colour in text and lines from the hex fallbacks.
-  Only the light value is light-specific: a site that offers light also sets the ink as
-  `light-dark(<its light ink>, var(<the colour>))` inside `@supports (color: light-dark(red, red))`.
+  reads at 4.5 : 1 on every background it is drawn on. An ink's dark value is `var()` of its brand
+  colour, in the hex fallbacks too, so a brand colour re-themed on `:root` reaches its text and lines
+  in dark in every browser. Only the light value is light-specific: a site that re-themes a brand
+  colour and offers light sets the ink as `light-dark(<its light ink>, var(<the colour>))` inside
+  `@supports (color: light-dark(red, red))`.
 - `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, the inks of the theme-following logo, the
   brand files' fixed colours, so a re-themed brand colour leaves the wordmark as it is.
 - `components/pill.css`, the published pill and segment rules the segmented control and the theme
@@ -84,8 +84,9 @@
   `neuwo-components.css` and `neuwo.css`, where they held one colour, and some recipes declare
   `light-dark()` inside `@supports (color: light-dark(red, red))`. A consumer that parses the
   published CSS, such as the design system, must read `light-dark()` and take its second value for
-  dark. The hex fallback block at the end of `tokens.css` still holds the dark values, and now also
-  applies in browsers without `light-dark()`.
+  dark. The fallback block at the end of `tokens.css` still holds the dark values, in hex, except
+  that a token whose dark value is another token, such as an ink, keeps it as that `var()`; the
+  block now also applies in browsers without `light-dark()`.
 - Recipes read role tokens and the brand inks for text, lines and surfaces instead of the grey,
   white and brand primitives; brand primitives stay only as fills. Dark renders as before. A site
   that restyled component text through a neutral primitive, such as `--neuwo-color-grey-400` for

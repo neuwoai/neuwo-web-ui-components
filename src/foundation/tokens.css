@@ -261,7 +261,7 @@
   100% { background-position: -200% center; }
 }
 
-/* From `npm run tokens:fallback`: each colour token in hex, for browsers without oklch() or color-mix(), since a custom property cannot fall back by declaration order. */
+/* From `npm run tokens:fallback`: each colour token's dark value in hex, or as the bare var() it is, for browsers without oklch(), color-mix() or light-dark(), since a custom property cannot fall back by declaration order. */
 @supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (color: light-dark(red, red))) {
   :root {
     --neuwo-color-blue: #0aa5c3;
@@ -270,10 +270,10 @@
     --neuwo-color-green: #8acb46;
     --neuwo-color-green-dark: #6a9e30;
     --neuwo-color-red: #ec4041;
-    --neuwo-color-blue-ink: #0aa5c3;
-    --neuwo-color-blue-ink-hover: #078a9e;
-    --neuwo-color-green-ink: #8acb46;
-    --neuwo-color-red-ink: #ec4041;
+    --neuwo-color-blue-ink: var(--neuwo-color-blue);
+    --neuwo-color-blue-ink-hover: var(--neuwo-color-blue-dark);
+    --neuwo-color-green-ink: var(--neuwo-color-green);
+    --neuwo-color-red-ink: var(--neuwo-color-red);
     --neuwo-color-logo-neu: #ffffff;
     --neuwo-color-logo-wo: #0aa5c3;
     --neuwo-color-white: #f1f5f9;
@@ -317,9 +317,9 @@
     --neuwo-color-text: #cbd5e1;
     --neuwo-color-text-muted: #94a3b8;
     --neuwo-color-heading: #f1f5f9;
-    --neuwo-color-overlay: #f1f5f9;
-    --neuwo-color-code-bg: #131d30;
-    --neuwo-color-accent-mute: #1e293b;
+    --neuwo-color-overlay: var(--neuwo-color-white);
+    --neuwo-color-code-bg: var(--neuwo-color-grey-100);
+    --neuwo-color-accent-mute: var(--neuwo-color-grey-200);
     --neuwo-glass-bg: #0f172a99;
     --neuwo-glass-bg-light: #0f172a66;
     --neuwo-glass-border: #94a3b81f;

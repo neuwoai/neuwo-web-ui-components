@@ -152,16 +152,13 @@ Tokens are custom properties on `:root` and inherit through every component, so 
 setting them after the stylesheet:
 
 ```css
-:root {
-  --neuwo-color-blue: oklch(77% 0.18 132);
-  --neuwo-color-blue-ink: var(--neuwo-color-blue);
-}
+:root { --neuwo-color-blue: oklch(77% 0.18 132); }
 ```
 
-A brand colour reaches fills directly and text and lines through its ink, so set the two together:
-without the ink, a browser without `light-dark()` keeps the old colour in text and lines. A site
-that also offers the light theme gives the ink a light value, and one that re-themes a part of the
-page sets both on that part; see [Re-theming a brand colour](#re-theming-a-brand-colour).
+Blue fills take the new colour in both themes, and blue text and lines take it in dark, through the
+blue ink, which reads it. A site that also offers the light theme gives the ink a light value, and
+one that re-themes a part of the page sets the ink on that part too; see
+[Re-theming a brand colour](#re-theming-a-brand-colour).
 
 For Neuwo typography on native headings and text as well, link `neuwo.css` instead. It is
 `neuwo-components.css` plus typography, the page surface and the Markdown surface
@@ -853,21 +850,17 @@ which `light-dark()` cannot carry.
 
 ### Re-theming a brand colour
 
-A brand colour you set is a fill in both themes. Text and lines in that colour read its ink,
-`--neuwo-color-blue-ink`, `--neuwo-color-green-ink` or `--neuwo-color-red-ink`, whose dark value is
-`var()` of the brand colour, so set the ink with the colour, in up to two steps:
-
-- **Always, outside the guard**: the ink as `var()` of the brand colour. A browser without
-  `light-dark()` takes every colour token from the library's hex fallbacks, which hold the old ink,
-  so without this line its text and lines keep the old colour.
-- **When the site offers the light theme, inside the guard**: the ink as `light-dark()` of its light
-  value and the same `var()`. Only the light arm is light-specific: the lightest shade of the new
-  hue that reads at 4.5 : 1 on the light page, the white surface and the colour's tints over them.
+A brand colour you set on `:root` is a fill in both themes. Text and lines in that colour read its
+ink, `--neuwo-color-blue-ink`, `--neuwo-color-green-ink` or `--neuwo-color-red-ink`, whose dark value
+is `var()` of the brand colour, in the hex fallbacks too, so they take the new colour in dark in
+every browser. Only the ink's light value is the library's own, derived from its brand. A site that
+offers the light theme sets the ink for the new colour inside the guard, as `light-dark()` of its
+light value and the same `var()`: the lightest shade of the new hue that reads at 4.5 : 1 on the
+light page, the white surface and the colour's tints over them.
 
 ```css
 :root {
   --neuwo-color-blue: oklch(77% 0.18 132);
-  --neuwo-color-blue-ink: var(--neuwo-color-blue);
 }
 
 @supports (color: light-dark(red, red)) {
@@ -877,13 +870,16 @@ A brand colour you set is a fill in both themes. Text and lines in that colour r
 }
 ```
 
-[Status colours](#status-colours) says why the guard. Set `--neuwo-color-blue-ink-hover` the same way
-with `--neuwo-color-blue-dark`, its light value about 8.4 points of OKLCH lightness below the light ink.
+[Status colours](#status-colours) says why the guard; a browser without `light-dark()` skips the rule
+and keeps the ink's dark value, the new colour. Set `--neuwo-color-blue-ink-hover` the same way with
+`--neuwo-color-blue-dark`, its light value about 8.4 points of OKLCH lightness below the light ink.
 
 A custom property that reads another resolves where it is declared, and the library declares the
 inks and the tints on `:root`. So a brand colour re-themed on a wrapper rather than on `:root`
 reaches the solid fills inside it but not the text and lines, which keep the ink `:root` resolved.
-Set the ink on the same element as the colour, in the same two steps:
+Set the ink on the same element as the colour: as `var()` of the colour outside the guard, which a
+browser without `light-dark()` reads too, and where the site offers light, also as the guarded
+`light-dark()` above.
 
 ```css
 .partner-band {
