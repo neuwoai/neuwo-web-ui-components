@@ -237,20 +237,22 @@ starts with no `data-neuwo-theme` on `<html>` and leaves the page so, with no em
 closed.
 
 - `themeValues`: a click on Light, Auto and Dark in the switch at the top of the page sets `data-neuwo-theme` on
-  `<html>` to that value and makes the body light, `rgb(247, 249, 253)`, or dark, `rgb(8, 13, 26)`. Auto runs under an
-  emulated dark preference, and in Firefox, which cannot emulate one over WebDriver BiDi, under the browser's own.
+  `<html>` to that value and makes the body light, `rgb(247, 249, 253)`, or dark, `rgb(8, 13, 26)`. Light and Auto run
+  under an emulated dark preference, so Light must win over it, and in Firefox, which cannot emulate one over
+  WebDriver BiDi, under the browser's own.
 - `themeAuto`: with Auto picked, an emulated light preference turns the body light and a dark one turns it dark again,
   in the same document. It is `n/a` in Firefox, which cannot emulate a preference.
 - `themePinned`: with no pick and after a click on each segment, the two Themes iframes keep `light` and `dark` on
   their `<html>` and the light and the dark body.
-- `themeFollow`: with no pick and after a click on each segment, the sidebar and menu iframes carry the page's value,
-  or none, on their `<html>`, and their bodies have the page's body colour.
-- `themePopup`: in light, a click on the first Export button opens the export menu, a top-layer popover, with the
-  light surface, `rgb(255, 255, 255)`.
+- `themeFollow`: with no pick and after a click on each segment, the three sidebar and menu iframes carry the page's
+  value, or none, on their `<html>`, and their bodies have the page's body colour.
+- `themePopup`: in light and then in dark, a click on the first Export button opens the export menu, a top-layer
+  popover, with that theme's surface, `rgb(255, 255, 255)` or `rgb(11, 17, 32)`.
 - `themeKeys`: in a new tab, the demo loads once left to right and once with `dir="rtl"` on `<html>`. Light is set on
-  `<html>`, and the first Tab must focus Light's radio; End, Home and ArrowDown must then set the attribute and move
-  focus to Auto, Dark and Light, and the indicator, once it stops moving, must sit under the picked label, whose
-  place right to left is mirrored. The check requests animation frames while it waits, since headless Chromium
+  `<html>`, the labels must run Dark, Light, Auto from left to right and Auto, Light, Dark right to left, and a Tab
+  from a button put just before the switch must focus Light's radio; End, Home and ArrowDown must then set the
+  attribute and move focus to Auto, Dark and Light, and the indicator, once it stops moving, must sit under the
+  picked label. The check requests animation frames while it waits, since headless Chromium
   advances a transition only while it produces frames.
 
 The `next-dev` and `next-prod` targets run the app in `integration/apps/next` under `next dev`, and

@@ -14,6 +14,8 @@ const FRAME_LIMIT = 600;
 const DARK_BODY = [8, 13, 26];
 const LIGHT_BODY = [247, 249, 253];
 const LIGHT_SURFACE = [255, 255, 255];
+const DARK_SURFACE = [11, 17, 32];
+const FOLLOWING = 3;
 const BRAND_BLUE = [10, 165, 195];
 /** @type {Record<Theme, string>} */
 const NAMES = { dark: "Dark", light: "Light", auto: "Auto" };
@@ -209,8 +211,8 @@ async function run(page, check, steps) {
 }
 
 /**
- * Clicks each segment of the top switch in turn, Auto under an emulated dark preference where the browser can
- * emulate one, and reads the attribute and the body.
+ * Clicks each segment of the top switch in turn, Light and Auto under an emulated dark preference where the browser
+ * can emulate one, so Light must win over the preference, and reads the attribute and the body.
  * @param {import("puppeteer-core").Page} page
  */
 async function values(page) {
@@ -219,14 +221,14 @@ async function values(page) {
   for (const value of /** @type {Theme[]} */ (["light", "auto", "dark"])) {
     let expected = value === "light" ? LIGHT_BODY : DARK_BODY;
     let preference = "";
-    if (value === "auto") {
+    if (value !== "dark") {
       try {
         await prefer(page, "dark");
         preference = " under an emulated dark preference";
       } catch (error) {
         if (!(error instanceof UnsupportedOperation)) throw error;
         const { prefersDark } = await page.evaluate(readTheme);
-        expected = prefersDark ? DARK_BODY : LIGHT_BODY;
+        if (value === "auto") expected = prefersDark ? DARK_BODY : LIGHT_BODY;
         preference = ` under the browser's own ${prefersDark ? "dark" : "light"} preference, which it cannot emulate`;
       }
     }
@@ -284,7 +286,7 @@ async function pinned(page) {
  * @param {import("puppeteer-core").Page} page
  */
 async function follow(page) {
-  const same = (state) => state.follow.length > 0 && state.follow.every((frame) => frame.theme === state.theme && near(frame.body, state.body.slice(0, 3)));
+  const same = (state) => state.follow.length === FOLLOWING && state.follow.every((frame) => frame.theme === state.theme && near(frame.body, state.body.slice(0, 3)));
   const start = await poll(page, "with no pick", FOLLOW, (state) => state.theme === null && same(state));
   const said = [];
   for (const value of /** @type {Theme[]} */ (["light", "auto", "dark"])) {
@@ -296,15 +298,21 @@ async function follow(page) {
 }
 
 /**
- * Picks Light and opens the export menu, whose panel is in the top layer.
+ * Picks Light, then Dark, and each time opens the export menu, whose panel is in the top layer.
  * @param {import("puppeteer-core").Page} page
  */
 async function popup(page) {
-  await page.click(option("light"));
-  await poll(page, "a click on Light", PAGE, (state) => state.theme === "light" && near(state.body, LIGHT_BODY));
-  await page.click(EXPORT_TRIGGER);
-  const open = await poll(page, "a click on the first Export button in light", MENU, (state) => Boolean(state.menu?.open) && near(state.menu.background, LIGHT_SURFACE));
-  return `in light, the first Export button opened the menu in the top layer with the background ${css(open.menu.background)}`;
+  const said = [];
+  for (const [value, body, surface] of /** @type {[Theme, number[], number[]][]} */ ([["light", LIGHT_BODY, LIGHT_SURFACE], ["dark", DARK_BODY, DARK_SURFACE]])) {
+    await page.click(option(value));
+    await poll(page, `a click on ${NAMES[value]}`, PAGE, (state) => state.theme === value && near(state.body, body));
+    await page.click(EXPORT_TRIGGER);
+    const open = await poll(page, `a click on the first Export button in ${value}`, MENU, (state) => Boolean(state.menu?.open) && near(state.menu.background, surface));
+    said.push(`in ${value}, the first Export button opened the menu in the top layer with the background ${css(open.menu.background)}`);
+    await page.evaluate(() => document.getElementById("export-panel")?.hidePopover());
+    await poll(page, `the menu closed in ${value}`, MENU, (state) => state.menu?.open === false);
+  }
+  return said.join("; ");
 }
 
 const KEYS = /** @type {[string, Theme][]} */ ([
@@ -314,9 +322,9 @@ const KEYS = /** @type {[string, Theme][]} */ ([
 ]);
 
 /**
- * In a new tab, loads the demo once in each direction, sets Light on `<html>` and tabs to the switch from the start of
- * the page, then presses End, Home and ArrowDown, each time reading the attribute, the focus and the label the settled
- * indicator sits under.
+ * In a new tab, loads the demo once in each direction, sets Light on `<html>`, checks the labels run Dark, Light, Auto
+ * from left to right, mirrored right to left, and tabs to the switch from a button put just before it, then presses
+ * End, Home and ArrowDown, each time reading the attribute, the focus and the label the settled indicator sits under.
  * @param {import("puppeteer-core").Page} page
  */
 function keys(page) {
@@ -330,16 +338,24 @@ function keys(page) {
         if (rtl) document.documentElement.dir = "rtl";
         document.documentElement.setAttribute("data-neuwo-theme", "light");
       }, SWITCH, dir === "rtl");
-      const start = await poll(tab, `${dir}: Light set on <html>`, SWITCH_STATE, (state) => state.theme === "light" && state.under.includes("light") && !state.moving);
+      const order = dir === "rtl" ? "auto, light, dark" : "dark, light, auto";
+      const start = await poll(tab, `${dir}: Light set on <html>`, SWITCH_STATE, (state) => state.theme === "light" && state.under.includes("light") && !state.moving && state.order.join(", ") === order);
+      await tab.evaluate((tag) => {
+        const before = document.createElement("button");
+        before.id = "neuwo-theme-keys-start";
+        document.querySelector(tag)?.before(before);
+        before.focus();
+      }, SWITCH);
       await tab.keyboard.press("Tab");
-      await poll(tab, `${dir}: Tab from the start of the page`, SWITCH_STATE, (state) => state.focused === "light");
+      await tab.evaluate(() => document.getElementById("neuwo-theme-keys-start")?.remove());
+      await poll(tab, `${dir}: Tab from a button just before the switch`, SWITCH_STATE, (state) => state.focused === "light");
       const moves = [];
       for (const [key, value] of KEYS) {
         await tab.keyboard.press(key);
         await poll(tab, `${dir}: ${key}`, SWITCH_STATE, (state) => state.theme === value && state.focused === value && state.under.includes(value) && !state.moving);
         moves.push(`${key} ${NAMES[value]}`);
       }
-      said.push(`${dir}, labels ${start.order.join(", ")} from left to right: Tab focused Light, then ${moves.join(", ")}, each setting the attribute with the indicator under the picked label`);
+      said.push(`${dir}, labels ${start.order.join(", ")} from left to right: Tab from just before the switch focused Light, then ${moves.join(", ")}, each setting the attribute with the indicator under the picked label`);
     }
     return said.join("; ");
   });
@@ -347,9 +363,9 @@ function keys(page) {
 
 /**
  * The theme checks for `demo/index.html`: each segment of the top switch sets the attribute and the page's colours,
- * Auto follows the emulated preference without a reload, the pinned Themes iframes never move, the sidebar and menu
- * iframes follow every pick, a menu opened in light paints the light surface, and the keyboard picks in either
- * direction with the indicator under the picked label.
+ * Light wins over a dark preference, Auto follows the emulated preference without a reload, the pinned Themes iframes
+ * never move, the three sidebar and menu iframes follow every pick, a menu opened in light or dark paints that
+ * theme's surface, and the keyboard picks in either direction with the indicator under the picked label.
  * @param {import("puppeteer-core").Page} page
  * @returns {Promise<CheckResult[]>}
  */
