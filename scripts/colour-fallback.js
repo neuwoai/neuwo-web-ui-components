@@ -176,21 +176,53 @@ function bareDarkVar(value, tokens) {
 }
 
 /**
- * The `@supports` block that gives every token built from `oklch()`, `color-mix()` or `light-dark()` a hex value, or
- * keeps a bare `var()` dark arm, so a token re-themed on `:root` still reaches the tokens that read it in dark.
+ * A value with each `light-dark()` in it replaced by its dark arm, as written.
+ * @param {string} value
+ * @returns {string}
+ */
+export function darkArm(value) {
+  let out = "";
+  let at = 0;
+  for (const match of value.matchAll(/light-dark\(/g)) {
+    if (match.index < at) continue;
+    const open = match.index + "light-dark".length;
+    const end = closingParen(value, open);
+    out += value.slice(at, match.index) + darkArm(splitArgs(value.slice(open + 1, end))[1]);
+    at = end + 1;
+  }
+  return out + value.slice(at);
+}
+
+export const WITHOUT_COLOUR = "@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red))) {";
+export const WITHOUT_LIGHT_DARK = "@supports (color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (not (color: light-dark(red, red))) {";
+
+/**
+ * The two `@supports` blocks that hold each colour token's dark value for an older browser. Without `oklch()` or
+ * `color-mix()`, every token built from them, or from `light-dark()`, takes its hex, or keeps a bare `var()` dark arm.
+ * With both but without `light-dark()`, only the tokens holding `light-dark()` take their dark arms as written, so a
+ * token re-themed on `:root` still reaches every token that reads it, the tints and the gradients included.
  * @param {string} css the tokens sheet
  * @returns {string}
  */
 export function colourFallbackCss(css) {
   const tokens = tokensOf(css);
-  const lines = [...tokens]
+  const hexLines = [...tokens]
     .filter(([, value]) => /(oklch|color-mix|light-dark)\(/.test(value))
     .map(([name, value]) => `    ${name}: ${bareDarkVar(value, tokens) ?? inHex(value, tokens)};`);
+  const darkLines = [...tokens]
+    .filter(([, value]) => value.includes("light-dark("))
+    .map(([name, value]) => `    ${name}: ${darkArm(value)};`);
   return [
-    `${MARKER} each colour token's dark value in hex, or as the bare var() it is, for browsers without oklch(), color-mix() or light-dark(), since a custom property cannot fall back by declaration order. */`,
-    "@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (color: light-dark(red, red))) {",
+    `${MARKER} each colour token's dark value for a browser without oklch() or color-mix(), in hex or as the bare var() it is, and for one without light-dark(), as written, since a custom property cannot fall back by declaration order. */`,
+    WITHOUT_COLOUR,
     "  :root {",
-    ...lines,
+    ...hexLines,
+    "  }",
+    "}",
+    "",
+    WITHOUT_LIGHT_DARK,
+    "  :root {",
+    ...darkLines,
     "  }",
     "}",
     "",

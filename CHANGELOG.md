@@ -11,7 +11,7 @@
   `light-dark(<light>, <dark>)`, so on `<html>` it themes the page and on any element it pins that
   part of the page, top-layer menus and combobox lists included. The light values are the dark ones
   put through ten rules the README publishes and the tests enforce. Light needs `light-dark()`
-  (Chrome 123, Firefox 120, Safari 17.5); an older browser renders dark through the hex fallbacks,
+  (Chrome 123, Firefox 120, Safari 17.5); an older browser renders dark through the fallbacks,
   whatever the switch says. The website-section tokens (`--neuwo-partner-*`,
   `--neuwo-benefits-card-bg`, `--neuwo-hero-blob-*`, `--neuwo-signal-*`) stay dark only.
 - `data-neuwo-theme="dark|light|auto"` on any element, three rules in `tokens.css` that set
@@ -38,7 +38,7 @@
   `--neuwo-color-green-ink` and `--neuwo-color-red-ink`. In dark each is the brand colour, and the
   hover ink `--neuwo-color-blue-dark`; in light each is the lightest shade of the brand's hue that
   reads at 4.5 : 1 on every background it is drawn on. An ink's dark value is `var()` of its brand
-  colour, in the hex fallbacks too, so a brand colour re-themed on `:root` reaches its text and lines
+  colour, in the fallbacks too, so a brand colour re-themed on `:root` reaches its text and lines
   in dark, in browsers without `light-dark()` as well. Only the light value is light-specific: a
   site that re-themes a brand colour and offers light sets the ink as
   `light-dark(<its light ink>, var(<the colour>))` inside `@supports (color: light-dark(red, red))`.
@@ -94,9 +94,11 @@
   `neuwo-components.css` and `neuwo.css`, where they held one colour, and some recipes declare
   `light-dark()` inside `@supports (color: light-dark(red, red))`. A consumer that parses the
   published CSS, such as the design system, must read `light-dark()` and take its second value for
-  dark. The fallback block at the end of `tokens.css` still holds the dark values, in hex, except
-  that a token whose dark value is another token, such as an ink, keeps it as that `var()`; the
-  block now also applies in browsers without `light-dark()`.
+  dark. The fallbacks at the end of `tokens.css` are now two blocks. Where `oklch()` or `color-mix()`
+  is missing, every colour token takes its dark value in hex, as before, except that a token whose
+  dark value is another token, such as an ink, keeps it as that `var()`. Where only `light-dark()`
+  is missing, each token holding `light-dark()` takes its dark value as written, so a brand colour
+  re-themed on `:root` reaches the tints, the focus ring and the gradients there too.
 - Recipes read role tokens and the brand inks for text, lines and surfaces instead of the grey,
   white and brand primitives; brand primitives stay only as fills. Dark renders as before. A site
   that restyled component text through a neutral primitive, such as `--neuwo-color-grey-400` for

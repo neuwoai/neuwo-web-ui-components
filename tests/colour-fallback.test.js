@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { MARKER, colourFallbackCss, hex, inHex, resolve, tokensOf } from "../scripts/colour-fallback.js";
+import { MARKER, WITHOUT_COLOUR, WITHOUT_LIGHT_DARK, colourFallbackCss, darkArm, hex, inHex, resolve, tokensOf } from "../scripts/colour-fallback.js";
 import { distFile } from "./setup/dist.js";
 
 const tokensCss = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/foundation/tokens.css"), "utf8");
 const tokens = tokensOf(tokensCss);
-const block = tokensCss.slice(tokensCss.indexOf(MARKER));
+const block = tokensCss.slice(tokensCss.indexOf(WITHOUT_COLOUR), tokensCss.indexOf(WITHOUT_LIGHT_DARK));
+const lightless = tokensCss.slice(tokensCss.indexOf(WITHOUT_LIGHT_DARK));
 /** @param {string} name */
 const fallback = (name) => block.match(new RegExp(`^ {4}${name}: ([^;]+);$`, "m"))?.[1];
 
@@ -17,7 +18,36 @@ describe("colour token fallbacks", () => {
   });
 
   it("apply only where oklch(), color-mix() or light-dark() is missing, choosing by @supports since a custom property never falls back", () => {
-    expect(block).toContain("@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (color: light-dark(red, red))) {\n  :root {\n");
+    expect(WITHOUT_COLOUR).toBe("@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red))) {");
+    expect(WITHOUT_LIGHT_DARK).toBe("@supports (color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (not (color: light-dark(red, red))) {");
+    expect(tokensCss.indexOf(MARKER)).toBeLessThan(tokensCss.indexOf(WITHOUT_COLOUR));
+    expect(block.startsWith(`${WITHOUT_COLOUR}\n  :root {\n`)).toBe(true);
+    expect(lightless.startsWith(`${WITHOUT_LIGHT_DARK}\n  :root {\n`)).toBe(true);
+  });
+
+  it("gives every token holding light-dark() its dark arm as written where only light-dark() is missing, and no other token", () => {
+    const themed = [...tokens].filter(([, value]) => value.includes("light-dark(")).map(([name]) => name);
+    expect(themed.length).toBeGreaterThan(20);
+    expect([...lightless.matchAll(/^ {4}(--neuwo-[\w-]+): ([^;]+);$/gm)].map(([, name, value]) => [name, value])).toEqual(
+      themed.map((name) => [name, darkArm(tokens.get(name) ?? "")]),
+    );
+    expect(lightless).not.toContain("light-dark(color");
+    expect(lightless.replace(WITHOUT_LIGHT_DARK, "")).not.toContain("light-dark(");
+  });
+
+  it("leaves a brand colour's tints, focus ring and fill gradient to read it where only light-dark() is missing, so a root re-theme reaches them", () => {
+    const value = (/** @type {string} */ name) => lightless.match(new RegExp(`^ {4}${name}: ([^;]+);$`, "m"))?.[1];
+    expect(value("--neuwo-tint-blue-20")).toBeUndefined();
+    expect(value("--neuwo-shadow-focus-ring")).toBeUndefined();
+    expect(value("--neuwo-gradient-accent")).toBeUndefined();
+    expect(tokens.get("--neuwo-shadow-focus-ring")).toContain("var(--neuwo-color-blue-ink)");
+    expect(value("--neuwo-color-blue-ink")).toBe("var(--neuwo-color-blue)");
+    expect(value("--neuwo-color-accent-mute")).toBe("var(--neuwo-color-grey-200)");
+  });
+
+  it("takes each light-dark() in a value to its dark arm, nested ones included", () => {
+    expect(darkArm("0 1px light-dark(oklch(100% 0 0), var(--b)), 0 0 light-dark(red, light-dark(blue, green))")).toBe("0 1px var(--b), 0 0 green");
+    expect(darkArm("var(--a)")).toBe("var(--a)");
   });
 
   it("resolves light-dark() to its light arm in light and its dark arm in dark, through var() and color-mix()", () => {

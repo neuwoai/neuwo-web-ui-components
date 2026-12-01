@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { hex, inHex, resolve, tokensOf, MARKER } from "../scripts/colour-fallback.js";
+import { hex, inHex, resolve, tokensOf, MARKER, WITHOUT_LIGHT_DARK } from "../scripts/colour-fallback.js";
 import { contrast } from "./fixtures/contrast.js";
 import { distFile } from "./setup/dist.js";
 
@@ -172,11 +172,11 @@ describe("theme tokens", () => {
     }
   });
 
-  it("gives every token holding light-dark() a fallback line", () => {
-    const block = tokensCss.slice(tokensCss.indexOf(MARKER));
+  it("gives every token holding light-dark() a line in both fallback blocks, neither holding light-dark()", () => {
+    const block = tokensCss.slice(tokensCss.indexOf(MARKER)).replace(WITHOUT_LIGHT_DARK, "");
     const themed = [...now].filter(([, value]) => value.includes("light-dark(")).map(([name]) => name);
     expect(themed.length).toBeGreaterThan(15);
-    for (const name of themed) expect(block, name).toMatch(new RegExp(`^ {4}${name}:`, "m"));
+    for (const name of themed) expect(block.match(new RegExp(`^ {4}${name}:`, "gm")), name).toHaveLength(2);
     expect(block.slice(block.indexOf("  :root {"))).not.toContain("light-dark(");
   });
 

@@ -311,7 +311,7 @@ added later takes the name of its lightness, so none of these is ever renumbered
 A step is one fixed colour, since its name is its lightness, so it does not follow the
 [theme](#themes). A page that offers the light theme picks a step per theme with `light-dark()`, as
 above, inside the `@supports` guard: a browser without `light-dark()` keeps a declaration that holds a
-`var()` and then drops its colour, and the library's hex fallback covers only its own tokens. The
+`var()` and then drops its colour, and the library's fallbacks cover only its own tokens. The
 declaration before the guard is what such a browser shows, which is always dark.
 
 No scale has an unnumbered token, so there is no `--neuwo-color-warning`: name the step. The
@@ -722,10 +722,11 @@ keep them dark on a light page, pin a wrapper around them with `data-neuwo-theme
 `color-scheme: dark`.
 
 Light needs `light-dark()`: Chrome 123, Firefox 120 and Safari 17.5. An older browser renders dark
-through the hex fallbacks at the end of `tokens.css`, whatever the switch says, and the attribute's
-`light` and `auto` rules sit behind the same feature check, so its native parts stay dark with the
-components. A `color-scheme` a site sets itself has no such check, so prefer the attribute where such
-browsers matter.
+through the fallbacks at the end of `tokens.css`, whatever the switch says: each themed token's dark
+value as written where only `light-dark()` is missing, and hex where `oklch()` or `color-mix()` is
+missing too. The attribute's `light` and `auto` rules sit behind the same feature check, so its
+native parts stay dark with the components. A `color-scheme` a site sets itself has no such check,
+so prefer the attribute where such browsers matter.
 
 ### Applying a stored choice before the first paint
 
@@ -879,8 +880,9 @@ which `light-dark()` cannot carry.
 
 A brand colour you set on `:root` is a fill in both themes. Text and lines in that colour read its
 ink, `--neuwo-color-blue-ink`, `--neuwo-color-green-ink` or `--neuwo-color-red-ink`, whose dark value
-is `var()` of the brand colour, in the hex fallbacks too, so they take the new colour in dark, in
-browsers without `light-dark()` as well. Only the ink's light value is the library's own, derived
+is `var()` of the brand colour, in the fallbacks too, so they take the new colour in dark, in
+browsers without `light-dark()` as well; where `oklch()` and `color-mix()` work, so do the focus
+ring, the tints and the gradients. Only the ink's light value is the library's own, derived
 from its brand. A site that offers the light theme sets the ink for the new colour inside the
 guard, as `light-dark()` of its light value and the same `var()`: the lightest shade of the new hue
 that reads at 4.5 : 1 on the light page, the white surface, the inline code chip and the colour's
@@ -2522,7 +2524,7 @@ npm run build # produce dist/ (neuwo.js, neuwo.css, fonts/, logos/, foundation/*
 npm test      # Vitest + happy-dom
 npm run fonts:subset # cut each font in src/foundation/font-sources into its Latin and extension files (needs Python fonttools and brotli)
 npm run fonts:fallback # print the fallback @font-face rules computed from the woff2 files
-npm run tokens:fallback # rewrite the hex fallbacks at the end of tokens.css from the colour tokens
+npm run tokens:fallback # rewrite the colour fallbacks at the end of tokens.css from the colour tokens
 ```
 
 See CONTRIBUTING.md for how to add or change components and keep the Neuwo Design System in

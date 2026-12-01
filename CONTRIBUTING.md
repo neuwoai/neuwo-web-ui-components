@@ -9,7 +9,7 @@ npm warns on any other.
 ## Principles
 
 - One source of truth. Tokens live once in `src/foundation/tokens.css`; each component's CSS
-  lives once in its own file. Never re-type a value elsewhere. The hex fallbacks at the end of
+  lives once in its own file. Never re-type a value elsewhere. The colour fallbacks at the end of
   `tokens.css` are computed: after changing a colour token, run `npm run tokens:fallback`, which
   `tests/colour-fallback.test.js` checks.
 - The published fonts are computed too. Each full font lives in `src/foundation/font-sources/`, and

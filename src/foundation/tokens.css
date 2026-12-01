@@ -266,8 +266,8 @@
   100% { background-position: -200% center; }
 }
 
-/* From `npm run tokens:fallback`: each colour token's dark value in hex, or as the bare var() it is, for browsers without oklch(), color-mix() or light-dark(), since a custom property cannot fall back by declaration order. */
-@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (color: light-dark(red, red))) {
+/* From `npm run tokens:fallback`: each colour token's dark value for a browser without oklch() or color-mix(), in hex or as the bare var() it is, and for one without light-dark(), as written, since a custom property cannot fall back by declaration order. */
+@supports not ((color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red))) {
   :root {
     --neuwo-color-blue: #0aa5c3;
     --neuwo-color-blue-light: #0bcbe6;
@@ -360,5 +360,37 @@
     --neuwo-shadow-xl: 0 1.25rem 1.5625rem #00000073;
     --neuwo-shadow-glow: 0 0 1.5rem #0aa5c359;
     --neuwo-shadow-focus-ring: 0 0 0 1px #0aa5c3, 0 0 2px 1px #0aa5c399, 0 0 0 4px #0aa5c333;
+  }
+}
+
+@supports (color: oklch(0% 0 0)) and (color: color-mix(in srgb, red, red)) and (not (color: light-dark(red, red))) {
+  :root {
+    --neuwo-color-blue-ink: var(--neuwo-color-blue);
+    --neuwo-color-blue-ink-hover: var(--neuwo-color-blue-dark);
+    --neuwo-color-green-ink: var(--neuwo-color-green);
+    --neuwo-color-red-ink: var(--neuwo-color-red);
+    --neuwo-color-logo-neu: oklch(100% 0 0);
+    --neuwo-color-logo-wo: oklch(66.623% 0.1177 217.10);
+    --neuwo-color-body-bg: oklch(16.140% 0.0289 266.826);
+    --neuwo-color-surface-solid: oklch(18.020% 0.0325 266.625);
+    --neuwo-color-header-solid-bg: oklch(16.140% 0.0289 266.826 / 0.95);
+    --neuwo-color-text: oklch(86.898% 0.0198 252.894);
+    --neuwo-color-text-muted: oklch(71.067% 0.0351 256.788);
+    --neuwo-color-heading: oklch(96.826% 0.0069 247.896);
+    --neuwo-color-overlay: var(--neuwo-color-white);
+    --neuwo-color-code-bg: var(--neuwo-color-grey-100);
+    --neuwo-color-accent-mute: var(--neuwo-color-grey-200);
+    --neuwo-glass-bg: oklch(20.768% 0.0398 265.755 / 0.6);
+    --neuwo-glass-bg-light: oklch(20.768% 0.0398 265.755 / 0.4);
+    --neuwo-glass-border: oklch(71.067% 0.0351 256.788 / 0.12);
+    --neuwo-glass-border-hover: oklch(71.067% 0.0351 256.788 / 0.22);
+    --neuwo-gradient-accent-text: linear-gradient(135deg, color-mix(in srgb, var(--neuwo-color-blue) 90%, var(--neuwo-color-accent-mute)) 0 10%, color-mix(in srgb, var(--neuwo-color-green) 90%, var(--neuwo-color-accent-mute)) 90% 100%);
+    --neuwo-color-grid-line: oklch(71.067% 0.0351 256.788 / 0.08);
+    --neuwo-color-grid-line-light: oklch(71.067% 0.0351 256.788 / 0.06);
+    --neuwo-color-shimmer: oklch(100% 0 none / 0.25);
+    --neuwo-shadow-sm: 0 0.0625rem 0.125rem oklch(0% 0 none / 0.3);
+    --neuwo-shadow-md: 0 0.25rem 0.375rem oklch(0% 0 none / 0.35);
+    --neuwo-shadow-lg: 0 0.625rem 0.9375rem oklch(0% 0 none / 0.4);
+    --neuwo-shadow-xl: 0 1.25rem 1.5625rem oklch(0% 0 none / 0.45);
   }
 }
