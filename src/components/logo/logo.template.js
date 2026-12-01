@@ -19,17 +19,19 @@ function split(svg) {
   return { rootProps, inner };
 }
 
+const BG_DARK = split(bgDark);
+
 const THEMED = {
-  rootProps: split(bgDark).rootProps,
-  inner: split(bgDark)
-    .inner.replaceAll('fill="white"', 'class="neuwo-logo__neu" fill="white"')
+  rootProps: BG_DARK.rootProps,
+  inner: BG_DARK.inner
+    .replaceAll('fill="white"', 'class="neuwo-logo__neu" fill="white"')
     .replaceAll('fill="#0AA5C3"', 'class="neuwo-logo__wo" fill="#0AA5C3"'),
 };
 
 const DRAWINGS = {
   themed: THEMED,
   "bg-light": split(bgLight),
-  "bg-dark": split(bgDark),
+  "bg-dark": BG_DARK,
   "bg-dark-alt": split(bgDarkAlt),
   "bg-colour": split(bgColour),
 };
