@@ -66,7 +66,7 @@ describe("notice.css recipe", () => {
     expect(ruleFor(".neuwo-notice__dismiss:focus-visible::after")).toContain("var(--neuwo-shadow-focus-ring)");
   });
 
-  it("gives a filled close button a subtle white background, stronger on hover and keyboard focus", () => {
+  it("gives a filled close button a subtle overlay background, white in dark and the heading ink in light, stronger on hover and keyboard focus", () => {
     expect(ruleFor(".neuwo-notice__dismiss--filled")).toMatch(/background-color: color-mix\(in srgb, var\(--neuwo-color-overlay\) 15%, transparent\);/);
     expect(ruleFor(".neuwo-notice__dismiss--filled:hover,\n.neuwo-notice__dismiss--filled:focus-visible")).toMatch(/background-color: color-mix\(in srgb, var\(--neuwo-color-overlay\) 25%, transparent\);/);
     expect(ruleFor(".neuwo-notice__dismiss")).toMatch(/transition: opacity var\(--neuwo-transition-fast\), color var\(--neuwo-transition-fast\), background-color var\(--neuwo-transition-fast\);/);

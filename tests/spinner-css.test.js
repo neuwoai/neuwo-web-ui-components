@@ -45,7 +45,7 @@ describe("spinner.css recipe", () => {
     expect(rule(".neuwo-spinner--l").trim()).toBe("font-size: 2.5rem;");
   });
 
-  it("colours blue and green from the brand tokens", () => {
+  it("colours blue and green from the brand inks", () => {
     expect(rule(".neuwo-spinner--blue").trim()).toBe("color: var(--neuwo-color-blue-ink);");
     expect(rule(".neuwo-spinner--green").trim()).toBe("color: var(--neuwo-color-green-ink);");
   });
