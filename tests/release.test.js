@@ -110,6 +110,15 @@ describe("release", () => {
     expect(readme).toContain(`'sha256-${createHash("sha256").update(script ?? "").digest("base64")}'`);
   });
 
+  it("the README's Next.js layout renders the same theme script as the example's", () => {
+    const readme = read("README.md");
+    const script = readme.match(/<script>(try \{[^<]*\})<\/script>/)?.[1];
+    const layouts = [...readme.matchAll(/const THEME_SCRIPT = `([^`]*)`;/g)].map(([, text]) => text);
+    expect(layouts).toHaveLength(1);
+    expect(layouts[0]).toBe(script);
+    expect(readme).toContain("<script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />");
+  });
+
   it("every README CDN URL names a built file at the package's minor version", () => {
     const { urls, problems } = checkCdnUrls(read("README.md"));
     expect(urls).toBeGreaterThan(0);
