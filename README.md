@@ -1394,7 +1394,7 @@ through the two tokens.
 | `.neuwo-menu-item__external`, `.neuwo-menu-item__new-tab` | a `target="_blank"` link's mark and its visually hidden "(opens in a new tab)" |
 | `.neuwo-menu-item__chevron` | the chevron of an item with a submenu, pointing to the inline end |
 | `.neuwo-menu-item__submenu` | the wrapper around the `slot="submenu"` menu |
-| `.neuwo-sidebar` | the sidebar's `<aside>`: the column from 48rem, the glass bar below |
+| `.neuwo-sidebar` | the sidebar's `<aside>`: the column from 48rem, glass in light, and the glass bar below |
 | `.neuwo-sidebar__bar` | the row around the brand and actions wrappers; below 48rem it keeps the menu button's corner clear |
 | `.neuwo-sidebar__brand`, `.neuwo-sidebar__actions` | the wrappers around the `slot="brand"` and `slot="actions"` children; the actions show only below 48rem |
 | `.neuwo-sidebar__menu` | the `<details>` around the menu button and everything the menu shows and hides, its content always shown from 48rem |
@@ -2059,8 +2059,9 @@ above.
 `<neuwo-sidebar>` is a site's navigation down the side of the page: the brand at the top, a nav of
 `<neuwo-nav-item>` entries and folding `<neuwo-nav-section>` sections with the
 [navigation link](#navigation-links) look, and a footer. From 48rem it is a column, sticky at the
-top and the full viewport tall, whose nav takes the slack and scrolls on its own. Below 48rem it is
-a glass bar pinned to the top, with a menu button that shows and hides the nav under it.
+top and the full viewport tall, whose nav takes the slack and scrolls on its own; it is clear over
+the page in dark and the phone menu's white glass, blur included, in light. Below 48rem it is a
+glass bar pinned to the top, with a menu button that shows and hides the nav under it.
 
 ```html
 <div class="shell">

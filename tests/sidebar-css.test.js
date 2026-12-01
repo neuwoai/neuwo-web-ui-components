@@ -87,7 +87,7 @@ describe("sidebar.css recipe", () => {
   });
 
   it("keeps the menu button in the column from 48rem where ::details-content is missing, so the nav stays reachable", () => {
-    expect(code.match(/@supports[^{]*\{/g)).toEqual([FALLBACK]);
+    expect(code.match(/@supports[^{]*\{/g)).toEqual(["@supports (color: light-dark(red, red)) {", FALLBACK]);
     expect(code.indexOf(FALLBACK)).toBeGreaterThan(code.indexOf(`@media ${DESKTOP} {`));
     const rules = fallback();
     expect(of(rules, ".neuwo-sidebar__toggle")).toEqual({
@@ -170,6 +170,31 @@ describe("sidebar.css recipe", () => {
       "backdrop-filter": "blur(var(--neuwo-glass-blur))",
     });
     expect(phone(".neuwo-sidebar__bar")).toMatchObject({ display: "flex", "align-items": "center", "justify-content": "space-between", "padding-block": "var(--neuwo-space-2)" });
+  });
+
+  it("lays the phone bar's glass and blur under the column from 48rem in light, masked away in dark", () => {
+    const at = code.indexOf("@supports (color: light-dark(red, red)) {");
+    expect(at).toBeGreaterThan(-1);
+    const open = code.indexOf("{", at);
+    const block = code.slice(open + 1, closing(code, open, "{", "}"));
+    const media = block.indexOf(`@media ${DESKTOP} {`);
+    expect(media).toBeGreaterThan(-1);
+    const start = block.indexOf("{", media);
+    const layer = of(flatRules(block.slice(start + 1, closing(block, start, "{", "}"))), ".neuwo-sidebar::before");
+    const glass = phone(".neuwo-sidebar");
+    const opaque = "light-dark(var(--neuwo-color-surface-solid), transparent)";
+    expect(layer).toEqual({
+      content: '""',
+      position: "absolute",
+      inset: "0",
+      "z-index": "-1",
+      background: `light-dark(${glass.background}, transparent)`,
+      "-webkit-backdrop-filter": glass["-webkit-backdrop-filter"],
+      "backdrop-filter": glass["backdrop-filter"],
+      "-webkit-mask-image": `linear-gradient(${opaque}, ${opaque})`,
+      "mask-image": `linear-gradient(${opaque}, ${opaque})`,
+    });
+    expect(desktop(".neuwo-sidebar").position).toBe("sticky");
   });
 
   it("wraps actions too wide for the bar's row onto a row of their own below 48rem, kept at the bar's inline end", () => {

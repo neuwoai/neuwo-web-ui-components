@@ -200,6 +200,23 @@ neuwo-nav-item:not([hidden]) {
   }
 }
 
+/* The phone menu's glass on the column in light; the mask hides the layer, blur and all, in dark, where the column stays clear. */
+@supports (color: light-dark(red, red)) {
+  @media (width >= 48rem) {
+    .neuwo-sidebar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: light-dark(var(--neuwo-glass-bg), transparent);
+      -webkit-backdrop-filter: blur(var(--neuwo-glass-blur));
+      backdrop-filter: blur(var(--neuwo-glass-blur));
+      -webkit-mask-image: linear-gradient(light-dark(var(--neuwo-color-surface-solid), transparent), light-dark(var(--neuwo-color-surface-solid), transparent));
+      mask-image: linear-gradient(light-dark(var(--neuwo-color-surface-solid), transparent), light-dark(var(--neuwo-color-surface-solid), transparent));
+    }
+  }
+}
+
 /* Without ::details-content a closed menu's content cannot show in the column, so its button stays there. */
 @supports not selector(::details-content) {
   @media (width >= 48rem) {
