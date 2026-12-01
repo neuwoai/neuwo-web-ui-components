@@ -155,6 +155,10 @@ setting them after the stylesheet:
 :root { --neuwo-color-blue: oklch(77% 0.18 132); }
 ```
 
+Blue fills take the new colour in both themes, and blue text and lines take it in dark. A site that
+also offers the light theme sets the colour's light ink as well; see
+[Re-theming a brand colour](#re-theming-a-brand-colour).
+
 For Neuwo typography on native headings and text as well, link `neuwo.css` instead. It is
 `neuwo-components.css` plus typography, the page surface and the Markdown surface
 (`neuwo-components.css` already carries the navigation link classes).
@@ -274,34 +278,50 @@ out as anywhere else: inside an SVG `<foreignObject>`, `<desc>` or `<title>`, a 
 ### Status colours
 
 The tokens carry four status scales for feedback: `--neuwo-color-success-*`, `--neuwo-color-info-*`,
-`--neuwo-color-warning-*` and `--neuwo-color-error-*`. Each has five steps, named for their OKLCH
-lightness: `400` is 40%, then `550`, `700`, `800` and `900`, darkest to brightest, the same direction
-as the grey scale. A step has the same lightness in every scale, so it reads at the same contrast on
-the page whichever status it colours: about 2, 4, 7.5, 11 and 15 to 1 from `400` to `900`. A step
+`--neuwo-color-warning-*` and `--neuwo-color-error-*`. Each has six steps, named for their OKLCH
+lightness: `400` is 40%, then `500`, `550`, `700`, `800` and `900`, darkest to brightest, the same
+direction as the grey scale. A step has the same lightness in every scale, so it reads at the same
+contrast on the page whichever status it colours: on the dark page about 2, 3.3, 4, 7.5, 11 and 15
+to 1 from `400` to `900`, and on the light page about 8.5, 5.5, 4.4, 2.4, 1.7 and 1.25 to 1. A step
 added later takes the name of its lightness, so none of these is ever renumbered.
 
-| Step | Use it for |
-|---|---|
-| `900`, `800` | Text of any size |
-| `700` | Text, icons and dots |
-| `550` | Borders and large text only |
-| `400` | Fills only, with `900` text on them |
+| Step | On the dark page | On the light page |
+|---|---|---|
+| `900` | Text of any size | Fills only, with `400` text on them |
+| `800` | Text of any size | Fills only |
+| `700` | Text, icons and dots | Fills only |
+| `550` | Borders and large text only | Borders and large text only |
+| `500` | Fills only | Text of any size |
+| `400` | Fills only, with `900` text on them | Text of any size |
 
 ```css
 .quota-warning {
   color: var(--neuwo-color-warning-800);
   border-color: var(--neuwo-color-warning-550);
 }
+
+@supports (color: light-dark(red, red)) {
+  .quota-warning {
+    color: light-dark(var(--neuwo-color-warning-500), var(--neuwo-color-warning-800));
+  }
+}
 ```
 
-No scale has an unnumbered token, so there is no `--neuwo-color-warning`: name the step. The brand
-colours are unchanged, and the components still draw from them: a field's error is
-`--neuwo-color-red`, at 62.83% lightness, between `error-550` and `error-700`.
+A step is one fixed colour, since its name is its lightness, so it does not follow the
+[theme](#themes). A page that offers the light theme picks a step per theme with `light-dark()`, as
+above, inside the `@supports` guard: a browser without `light-dark()` keeps a declaration that holds a
+`var()` and then drops its colour, and the library's hex fallback covers only its own tokens. The
+declaration before the guard is what such a browser shows, which is always dark.
+
+No scale has an unnumbered token, so there is no `--neuwo-color-warning`: name the step. The
+components draw from the brand inks rather than the scales: a field's error is
+`--neuwo-color-red-ink`, `--neuwo-color-red` in dark, at 62.83% lightness, between `error-550` and
+`error-700`. Only the warning callout reads a scale, `800` in dark and `500` in light.
 
 ### Links
 
-The sheet styles bare `<a>` in prose: brand blue, underlined, deepening to `--neuwo-color-blue-dark`
-on hover. Two classes ride along with it.
+The sheet styles bare `<a>` in prose: `--neuwo-color-blue-ink`, the brand blue in dark, underlined,
+deepening to `--neuwo-color-blue-ink-hover` on hover. Two classes ride along with it.
 
 ```html
 <a class="neuwo-link" href="/privacy/">Privacy Policy</a>
@@ -310,8 +330,9 @@ on hover. Two classes ride along with it.
 
 `.neuwo-link` states the same recipe explicitly, for an anchor whose surroundings strip link styling.
 An anchor you put inside a component, such as a link in a checkbox's label, is plain light DOM, so
-the bare `a` rule already reaches it. `.neuwo-link--hover-green` swaps the hover colour to the brand
-green. Both underline at rest and carry the underline into the hover colour, because
+the bare `a` rule already reaches it. `.neuwo-link--hover-green` swaps the hover colour to
+`--neuwo-color-green-ink`, the brand green in dark. Both underline at rest and carry the underline
+into the hover colour, because
 `text-decoration-color` follows `currentColor`.
 
 There is deliberately no `<neuwo-link>` element. Prose is authored in Markdown and CMSes that
@@ -343,7 +364,7 @@ classes:
 - **`.neuwo-body`** is the base ink and paper: the text font, size and line height, `--neuwo-color-text`,
   `--neuwo-color-body-bg`, and the two font-smoothing hints. Put it on `<body>`.
 - **`.neuwo-background__gradient`** is the brand's ambient wash: four translucent blue and green
-  blobs. It reads correctly only over a dark surface, so pair it with `.neuwo-body`.
+  blobs, the same in both themes. It is drawn for the page `.neuwo-body` paints, so pair the two.
 
 Neither class owns a box, a position or a z-index. That is deliberate: where the wash sits and
 how tall it is are page decisions, not brand ones. To reproduce the full-viewport treatment the
@@ -532,19 +553,37 @@ make you link two files and get their order right.
 - **`.neuwo-callout__title`** is the optional label line. A `<span>`, not a heading, so a callout never
   enters the document outline; it is an aside, not a section.
 - **`.neuwo-callout--info`**, **`.neuwo-callout--tip`**, **`.neuwo-callout--warning`** and
-  **`.neuwo-callout--danger`** set the intent. Warning draws `--neuwo-color-warning-800` from the
-  [status colours](#status-colours).
+  **`.neuwo-callout--danger`** set the intent. Info, tip and danger draw the blue, green and red
+  inks, and warning draws `--neuwo-color-warning-800` in dark and `--neuwo-color-warning-500` in
+  light, from the [status colours](#status-colours).
 
 Intent is one property. Each modifier declares `--neuwo-callout-accent` and nothing else, and the block
-reads that knob for both its edge and its tint. So a fifth intent needs no library change:
+reads that knob for both its edge and its tint. So a fifth intent needs no library change. An ink
+follows the theme by itself:
 
 ```css
 .app-callout--preview {
-  --neuwo-callout-accent: var(--neuwo-color-info-800);
+  --neuwo-callout-accent: var(--neuwo-color-green-ink);
 }
 ```
 
-`.app-callout--preview` is your own class, not one the library ships, used beside `.neuwo-callout`.
+A status colour takes one step per theme, inside the `light-dark()` guard, as the warning intent
+does (see [Status colours](#status-colours) for why the guard):
+
+```css
+.app-callout--notice {
+  --neuwo-callout-accent: var(--neuwo-color-info-800);
+}
+
+@supports (color: light-dark(red, red)) {
+  .app-callout--notice {
+    --neuwo-callout-accent: light-dark(var(--neuwo-color-info-500), var(--neuwo-color-info-800));
+  }
+}
+```
+
+`.app-callout--preview` and `.app-callout--notice` are your own classes, not ones the library ships,
+used beside `.neuwo-callout`. Either accent reads at 4.5 : 1 on its tint in both themes.
 
 This is deliberately not `<neuwo-notice>`, and deliberately not an element at all. `notice` is a
 docked glass card with an entrance animation, for a message the visitor did not ask for; a callout
@@ -618,6 +657,221 @@ Four details worth knowing:
 A `copied` event fires after a successful write, with the text in `detail.text`. It bubbles, so it
 is reachable from the document.
 
+## Themes
+
+The library has a dark theme and a light one. Dark is the default and the primary Neuwo look, so a
+page that sets nothing renders dark. Light is the dark theme put through the
+[rules](#the-rules-behind-the-light-values) below, so the two read as one system: the same hues and
+roles, the same contrast where contrast carries meaning, and the exact brand colours wherever the
+brand is a fill. A product can offer dark, light, or the operating system's choice, called auto.
+Which of these it offers, how a visitor picks and where the choice is kept are the product's;
+[`<neuwo-theme-switch>`](#theme-switch) is a ready control for the picking.
+
+### Switching
+
+The switch is the standard `color-scheme` property: every themed colour is written once, as
+`light-dark(<light>, <dark>)`, and resolves by it. The library's attribute sets the same property,
+so the two give identical results:
+
+| `data-neuwo-theme` | `color-scheme` | Theme |
+|---|---|---|
+| `dark`, or none | `dark` | Dark |
+| `light` | `light` | Light |
+| `auto` | `light dark` | The operating system's, following it live with no script |
+
+```html
+<html lang="en" data-neuwo-theme="light">
+```
+
+```css
+html { color-scheme: light dark; }
+```
+
+On `<html>` either one themes the page. On any other element it pins that part of the page, whatever
+the page says, since `color-scheme` inherits: the components inside it, the menus and combobox lists
+they open in the top layer, which inherit from their place in the markup, and the browser's own
+parts, such as scrollbars and date pickers.
+
+```html
+<aside data-neuwo-theme="dark">...</aside>
+```
+
+The library's default is `:where(:root) { color-scheme: dark; }`. It weighs nothing, so any rule a
+site writes beats it, and the attribute's rules come after it. Because it sits on the root, a page
+that sets nothing gets a dark canvas, dark scrollbars and dark native form controls wherever it
+leaves them unstyled, in a component's slot too. A page that keeps a scheme of its own sets it, as `color-scheme` on `html` in any
+rule, or as `data-neuwo-theme`. The components then follow that scheme, so to keep them dark on a
+light page, pin a wrapper around them with `data-neuwo-theme="dark"` or `color-scheme: dark`.
+
+Light needs `light-dark()`: Chrome 123, Firefox 120 and Safari 17.5. An older browser renders dark
+through the hex fallbacks at the end of `tokens.css`, whatever the switch says, and the attribute's
+`light` and `auto` rules sit behind the same feature check, so its native parts stay dark with the
+components. A `color-scheme` a site sets itself has no such check, so prefer the attribute where such
+browsers matter.
+
+### Applying a stored choice before the first paint
+
+A stored choice has to reach `<html>` before the page paints, or a visitor who chose light sees a
+dark flash first. A server that knows the choice, from a cookie say, writes the attribute into
+`<html>` itself. Otherwise a one-line script, first in `<head>` and before the stylesheets, applies
+the stored pick:
+
+```html
+<script>try { const theme = localStorage.getItem("neuwo-theme"); if (theme === "dark" || theme === "light" || theme === "auto") document.documentElement.dataset.neuwoTheme = theme; } catch {}</script>
+```
+
+With nothing stored it sets nothing, so a first visit is dark, the library's default, as it is for a
+visitor without JavaScript. The page stores the pick on the theme switch's `change`:
+
+```html
+<neuwo-theme-switch onchange="try { localStorage.setItem('neuwo-theme', event.currentTarget.value) } catch {}"></neuwo-theme-switch>
+```
+
+- **Plain HTML and Eleventy**: the script goes first in `<head>`, in the layout for Eleventy, and the
+  switch as above. [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/eleventy) puts the switch in the sidebar's `after-nav` slot.
+- **React with Vite**: the script goes first in `<head>` in `index.html`, and the switch binds the
+  same handler as the lower case `onchange` prop (see [React](#react) for why not `onChange`):
+
+  ```tsx
+  <neuwo-theme-switch
+    onchange={(event) => {
+      try {
+        localStorage.setItem("neuwo-theme", event.currentTarget.value);
+      } catch {}
+    }}
+  />
+  ```
+
+- **Next.js**: the root layout renders the script into `<head>`, and `<html>` carries
+  `suppressHydrationWarning`, since the script changes it before React hydrates. The switch binds
+  `onchange` as in Vite.
+
+  ```tsx
+  // app/layout.tsx
+  const THEME_SCRIPT = `try { const theme = localStorage.getItem("neuwo-theme"); if (theme === "dark" || theme === "light" || theme === "auto") document.documentElement.dataset.neuwoTheme = theme; } catch {}`;
+
+  export default function RootLayout({ children }: { children: React.ReactNode }) {
+    return (
+      <html lang="en" suppressHydrationWarning>
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        </head>
+        <body className="neuwo-body">{children}</body>
+      </html>
+    );
+  }
+  ```
+
+No React state holds the theme in either: the switch reads `<html>`. A site that renders
+`data-neuwo-theme` from its own state updates that state from the same `change` event.
+[demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/react-vite) and [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/nextjs) are wired this way.
+
+The script is the same in all three examples, so a Content-Security-Policy that blocks inline scripts
+allows it by one hash, which changes with any change to the script, a space or the storage key
+included:
+
+```text
+Content-Security-Policy: script-src 'self' 'sha256-TfDoH15EYjJvSNekSzqtbgLraNmS2TTfzDa06NhjLzs='
+```
+
+A server that renders each page can give the script a nonce instead. A page that also carries the
+sidebar's [`remember`](#remembered-sections) script lists both hashes in `script-src`.
+
+### The rules behind the light values
+
+Every light value follows from ten rules, and the tests hold the tokens and the recipes to them.
+
+1. **Roles, not raw colours.** A recipe reads a role token for text, lines and surfaces, never a
+   brand or grey primitive; a brand primitive appears in a recipe only as a fill. Each role has a
+   light and a dark value.
+2. **One hue per colour.** A role keeps its hue in both themes. Light changes its lightness, and its
+   chroma only where sRGB cannot hold the dark chroma at the new lightness.
+3. **Neutrals keep their contrast.** Text, muted text and headings read at the same contrast on the
+   page in both themes: 13.06, 7.56 and 17.70 to 1.
+4. **Surfaces keep their contrast to the page.** Raised surfaces, such as cards, popups, menus and
+   notices, are lighter than the page in both themes, so the light page sits just below white. The
+   inline code chip, which has no room above the light page, sits below it at the same contrast.
+5. **Translucent layers keep their percentage.** Glass, tints, borders and grid lines keep their
+   alpha and change what they are made of: glass is navy in dark and white in light, borders and
+   lines are the muted text colour. Brand tints stay as they are. Shadows keep their size, and in
+   light take the page's hue at a third of the dark alpha. A layer that lightens in dark, white at a
+   percentage, is made of the heading colour in light.
+6. **Brand fills are the brand.** Solid buttons, checked checkboxes and radios, toggles, the
+   selected pill of the segmented control and the theme switch, range fills, status dots and the
+   accent gradients use the exact brand colours in both themes.
+7. **Brand ink is as near the brand as AA allows.** Brand-coloured text and lines, such as links,
+   outline buttons, badges, focus rings, callout accents and errors, are the brand colour in dark.
+   In light they are the lightest shade of the same hue that reads at 4.5 : 1 on every background
+   it is drawn on: the page, the white surface and the brand tints laid under it. One ink per hue
+   serves text and lines alike.
+8. **Hover darkens in both themes**, by the step from the brand blue to `--neuwo-color-blue-dark`,
+   about 8.4 points of OKLCH lightness.
+9. **Ink on a brand fill stays white** in both themes: button labels, the check mark, the checked
+   toggle's knob and the range thumb. A mark on the page rather than on a fill, such as the unchecked
+   toggle's knob, is a neutral and follows rule 3.
+10. **Dark is the source.** The light values are derived from the dark ones by these rules, in code,
+    and the dark value of every role is what the recipes read before the light theme, so dark
+    renders as it did.
+
+### Role tokens
+
+The themed tokens, in hex for reading; `foundation/tokens.css` holds them in OKLCH, each as one
+`light-dark()`.
+
+| Token | Light | Dark | For |
+|---|---|---|---|
+| `--neuwo-color-body-bg` | `#f7f9fd` | `#080d1a` | The page |
+| `--neuwo-color-surface-solid` | `#ffffff` | `#0b1120` | Raised surfaces |
+| `--neuwo-color-header-solid-bg` | `#f7f9fd` at 95% | `#080d1a` at 95% | A solid header over the page |
+| `--neuwo-color-text` | `#262e37` | `#cbd5e1` | Body text |
+| `--neuwo-color-text-muted` | `#445264` | `#94a3b8` | Secondary text |
+| `--neuwo-color-heading` | `#101315` | `#f1f5f9` | Headings |
+| `--neuwo-glass-bg`, `--neuwo-glass-bg-light` | `#ffffff` at 60% and 40% | `#0f172a` at 60% and 40% | Glass panels |
+| `--neuwo-glass-border`, `--neuwo-glass-border-hover` | `#445264` at 12% and 22% | `#94a3b8` at 12% and 22% | Borders |
+| `--neuwo-color-grid-line`, `--neuwo-color-grid-line-light` | `#445264` at 8% and 6% | `#94a3b8` at 8% and 6% | Dividers and grid lines |
+| `--neuwo-shadow-sm` to `--neuwo-shadow-xl` | `#1b2130` at 10% to 15% | `#000000` at 30% to 45% | Shadows, the same sizes |
+| `--neuwo-color-overlay` | `#101315` | `#f1f5f9` | A layer at a percentage, such as the notice's close button square |
+| `--neuwo-color-shimmer` | `#101315` at 25% | `#ffffff` at 25% | The badge's shimmer |
+| `--neuwo-color-on-brand` | `#f1f5f9` | `#f1f5f9` | Text and marks on a brand fill |
+| `--neuwo-color-code-bg` | `#dee9fe` | `#131d30` | The inline code chip |
+| `--neuwo-color-accent-mute` | `#ccdbf3` | `#1e293b` | The neutral the accent gradient mixes in |
+| `--neuwo-color-blue-ink` | `#00768c` | `#0aa5c3`, the brand blue | Blue text and lines: links, focus rings, outline buttons |
+| `--neuwo-color-blue-ink-hover` | `#015c6a` | `#078a9e`, `--neuwo-color-blue-dark` | Their hover |
+| `--neuwo-color-green-ink` | `#487801` | `#8acb46`, the brand green | Green text and lines |
+| `--neuwo-color-red-ink` | `#cd1927` | `#ec4041`, `--neuwo-color-red` | Error text and borders |
+
+The brand colours, the greys and the [status colours](#status-colours) keep one value each: they are
+the palette, and the roles pick from it. The logo's two inks are under [Logo](#logo).
+
+The website-section tokens stay dark only: `--neuwo-partner-*`, `--neuwo-benefits-card-bg`,
+`--neuwo-hero-blob-*` and `--neuwo-signal-*`. No component reads them, and some are not colours,
+which `light-dark()` cannot carry.
+
+### Re-theming a brand colour
+
+A brand colour you set is a fill in both themes and the ink in dark, but the light ink is the one the
+library derived from its own brand. A site that re-themes a brand colour and offers the light theme
+sets the ink's light value too, the lightest shade of the new hue that reads at 4.5 : 1 on the light
+page, the white surface and the colour's tints over them, inside the `light-dark()` guard:
+
+```css
+:root {
+  --neuwo-color-blue: oklch(77% 0.18 132);
+  --neuwo-color-blue-ink: var(--neuwo-color-blue);
+}
+
+@supports (color: light-dark(red, red)) {
+  :root {
+    --neuwo-color-blue-ink: light-dark(oklch(51.8% 0.143 132), var(--neuwo-color-blue));
+  }
+}
+```
+
+The ink before the guard is for a browser without `light-dark()`, which would otherwise keep the
+library's hex fallback, the old blue (see [Status colours](#status-colours) for why the guard). Set
+`--neuwo-color-blue-ink-hover` the same way, about 8.4 points of OKLCH lightness below the light ink,
+and `var(--neuwo-color-blue-dark)` in dark.
+
 ## React
 
 Use React 19. Set the JSX import source in `tsconfig.json` (or the equivalent Babel, SWC or
@@ -678,6 +932,9 @@ native controls:
 - Bind the theme switch's `change` in lower case, `onchange`, which hears only the element's own
   event. React's `onChange` also reports the click on the radio inside, before `<html>` changes, so
   it runs twice, the first time with the old theme.
+- Two React roots that hydrate server markup without an `identifierPrefix` mint the same `useId`
+  values, so a theme switch in each would share one radio group. Give each such root its own
+  `identifierPrefix`.
 
 React 18 passes every prop to a custom element as a text attribute. `disabled={false}` becomes
 `disabled="false"`, which the element reads as disabled. `onClick` and `onInput` still work, but
@@ -995,7 +1252,9 @@ through the two tokens.
 | `.neuwo-spinner--m`, `.neuwo-spinner--l` | the ring, by `size` |
 | `.neuwo-spinner--blue`, `.neuwo-spinner--green` | the ring, by `variant` |
 | `.neuwo-logo` | the logo `<svg>` |
+| `.neuwo-logo--themed` | the logo without a `variant`, which follows the theme |
 | `.neuwo-logo--bg-light`, `.neuwo-logo--bg-dark`, `.neuwo-logo--bg-dark-alt`, `.neuwo-logo--bg-colour` | the logo, by `variant` |
+| `.neuwo-logo__neu`, `.neuwo-logo__wo` | the paths of the letters `n e u` and `w o` in the theme-following drawing, filled by `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo` |
 | `.neuwo-copy` | the copy wrapper's root `<div>`, `display: contents`, so it draws no box |
 | `.neuwo-copy__content` | the wrapper around the content to copy |
 | `.neuwo-copy__button` | the copy control, positioned against the host |
@@ -1759,8 +2018,9 @@ a glass bar pinned to the top, with a menu button that shows and hides the nav u
 ```html
 <div class="shell">
   <neuwo-sidebar label="Documentation" current="/guides/setup/">
-    <a slot="brand" href="/"><neuwo-logo variant="bg-dark" label="Neuwo Docs"></neuwo-logo></a>
+    <a slot="brand" href="/"><neuwo-logo label="Neuwo Docs"></neuwo-logo></a>
     <button slot="actions" type="button" aria-label="Setup">...</button>
+    <neuwo-theme-switch slot="after-nav"></neuwo-theme-switch>
     <neuwo-nav-item href="/">Getting Started</neuwo-nav-item>
     <neuwo-nav-section label="Guides">
       <neuwo-nav-item href="/guides/">Introduction</neuwo-nav-item>
@@ -1834,6 +2094,9 @@ The places, as slots:
 | (default) | the `<neuwo-nav-item>` entries and `<neuwo-nav-section>` sections, in the nav | in the menu |
 | `after-nav` | between the nav and the footer, outside the nav's scroll | in the menu, under the nav |
 | `footer` | the bottom of the column, ruled off above | in the menu, under the rest |
+
+A control the reader needs at every width, such as a [theme switch](#theme-switch), goes in
+`after-nav`, since `actions` shows only below 48rem.
 
 The child in `brand` is made a flex box, so no line box stands a link taller than its logo. That
 rule weighs one class, the same as a page rule such as `.site-brand { display: inline-block }`, so
@@ -1989,7 +2252,8 @@ marked and the reader's sections open. [demo/eleventy](https://github.com/neuwoa
 ```njk
 <div class="shell">
   <neuwo-sidebar current="{{ page.url }}" remember>
-    <a slot="brand" href="/"><neuwo-logo variant="bg-dark"></neuwo-logo></a>
+    <a slot="brand" href="/"><neuwo-logo></neuwo-logo></a>
+    <neuwo-theme-switch slot="after-nav" onchange="try { localStorage.setItem('neuwo-theme', event.currentTarget.value) } catch {}"></neuwo-theme-switch>
     <neuwo-nav-item href="/">Sign Up</neuwo-nav-item>
     <neuwo-nav-section label="Layout">
       <neuwo-nav-item href="/second/">Second Page</neuwo-nav-item>
@@ -2025,8 +2289,16 @@ export function SiteSidebar() {
       }}
     >
       <Link slot="brand" href="/">
-        <neuwo-logo variant="bg-dark" />
+        <neuwo-logo />
       </Link>
+      <neuwo-theme-switch
+        slot="after-nav"
+        onchange={(event) => {
+          try {
+            localStorage.setItem("neuwo-theme", event.currentTarget.value);
+          } catch {}
+        }}
+      />
       <neuwo-nav-item href="/">Sign Up</neuwo-nav-item>
       <neuwo-nav-section label="Layout">
         <neuwo-nav-item href="/second">Second Page</neuwo-nav-item>
@@ -2075,6 +2347,8 @@ page's theme.
 - **Storing the choice and applying it before the first paint are the site's.** The switch stores
   nothing: store `this.value` on `change`, as above, and set the stored value on `<html>` before
   the page paints, from a script in `<head>` or on the server, so a stored Light never flashes dark.
+  [Applying a stored choice](#applying-a-stored-choice-before-the-first-paint) has the script and
+  where it goes in each stack, and [Themes](#themes) what the attribute does.
 - **Right from the first frame.** Served or React-rendered markup shows the page's theme before
   the script runs, from CSS keyed on the attribute. Once the element runs, the checked radio
   carries the selection, so a switch inside a shadow root shows it too. The pill slides from one
@@ -2119,26 +2393,35 @@ and hides with `hidden`: `<span class="neuwo-spinner" role="progressbar" aria-la
 
 ## Logo
 
-`<neuwo-logo>` draws the Neuwo wordmark in one of the brand's four ink pairs, each named for
-the background it belongs on. It inlines the SVG, so a logo costs no request.
+`<neuwo-logo>` draws the Neuwo wordmark. Without a `variant` it follows the [theme](#themes); a
+`variant` pins one of the brand's four ink pairs, each named for the background it belongs on. It
+inlines the SVG, so a logo costs no request.
 
 ```html
-<neuwo-logo></neuwo-logo>                      <!-- bg-dark, the default -->
+<neuwo-logo></neuwo-logo>                      <!-- follows the theme -->
 <neuwo-logo variant="bg-light"></neuwo-logo>
 <neuwo-logo variant="bg-colour"></neuwo-logo>
 ```
 
 | `variant` | `n e u` | `w o` | Use on |
 | --- | --- | --- | --- |
-| `bg-dark` (default) | white | blue | dark backgrounds |
+| none (`themed`) | white in dark, blue in light | blue in dark, near-black in light | the page, in either theme |
+| `bg-dark` | white | blue | dark backgrounds |
 | `bg-dark-alt` | blue | white | dark backgrounds, alternative |
 | `bg-light` | blue | near-black | light backgrounds |
 | `bg-colour` | white | near-black | brand-coloured backgrounds, where blue would vanish |
 
+The theme-following drawing is the `bg-dark` drawing in dark and takes the `bg-light` inks in light:
+its letters are painted by `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, which hold
+`light-dark()` pairs, so it follows either switch and a pinned part of the page. A named `variant`
+renders its file's inks whatever the theme, so pin one only on a background that does not change
+with the theme, such as a brand-coloured band.
+
 The element renders the `<svg>` into its own light DOM, so a server-rendered logo is drawn before
-any script runs. The `<svg>` carries `.neuwo-logo` and one of `.neuwo-logo--bg-light`, `--bg-dark`,
-`--bg-dark-alt` or `--bg-colour`; there is no `::part(logo)`. Restyle through the classes, with the
-element name in front for weight: `neuwo-logo .neuwo-logo { opacity: 0.8; }`.
+any script runs. The `<svg>` carries `.neuwo-logo` and one of `.neuwo-logo--themed` (no `variant`),
+`--bg-light`, `--bg-dark`, `--bg-dark-alt` or `--bg-colour`; in the themed drawing the letters' paths
+carry `.neuwo-logo__neu` and `.neuwo-logo__wo`. There is no `::part(logo)`. Restyle through the
+classes, with the element name in front for weight: `neuwo-logo .neuwo-logo { opacity: 0.8; }`.
 
 The element is the logo's box, and the drawing fills it at the wordmark's aspect ratio. Size it
 with `--neuwo-logo-height` (default `1.75rem`), or with `height` or `width` on the element, as on an
@@ -2164,7 +2447,7 @@ link or heading that already names the brand:
 The same four files are published under `logos/` for an `<img>`. A server-rendered or expanded
 logo draws with the first paint; only one rendered by script waits for the bundle to run. So on
 a page without server rendering, a header logo that is the page's largest paint should stay a
-preloaded image.
+preloaded image. A file is one drawing, so such an image does not follow the theme.
 
 ```html
 <link rel="preload" as="image" fetchpriority="high"
@@ -2174,9 +2457,10 @@ preloaded image.
 ```
 
 The published files are the brand's own exports, byte for byte, so a future export can be
-diffed against them. The recipe holds no colour at all: each tone lives in its file, which is
-why `variant` picks a drawing rather than recolouring one, and why the four files cost about
-100 bytes between them once gzipped, the path data being identical.
+diffed against them. A named `variant` takes its tone from its file, which is why it picks a
+drawing rather than recolouring one, and why the four files cost about 100 bytes between them once
+gzipped, the path data being identical. Only the theme-following drawing is recoloured, by the two
+logo tokens, and only its letters' fills; the recipe itself names no colour.
 
 ## Develop
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -97,6 +98,16 @@ describe("release", () => {
       expect(ref?.[1], target).toBe(`v${version}`);
       expect(existsSync(join(root, ref?.[2] ?? "")), target).toBe(true);
     }
+  });
+
+  it("the README's no-flash theme script is each example's, and the README carries its CSP hash", () => {
+    const readme = read("README.md");
+    const script = readme.match(/<script>(try \{[^<]*\})<\/script>/)?.[1];
+    expect(script).toBeDefined();
+    expect(read("demo/eleventy/src/_includes/base.njk")).toContain(`<script>${script}</script>`);
+    expect(read("demo/react-vite/index.html")).toContain(`<script>${script}</script>`);
+    expect(read("demo/nextjs/app/layout.tsx")).toContain(`const THEME_SCRIPT = \`${script}\`;`);
+    expect(readme).toContain(`'sha256-${createHash("sha256").update(script ?? "").digest("base64")}'`);
   });
 
   it("every README CDN URL names a built file at the package's minor version", () => {

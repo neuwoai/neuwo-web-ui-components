@@ -216,11 +216,21 @@ describe("callout recipe", () => {
     }
   });
 
-  it("keeps every callout accent the README shows readable on its own tint over the page", () => {
+  it("keeps every callout accent the README shows readable on its own tint over the page in both themes", () => {
     const readme = readFileSync(join(__dirname, "../README.md"), "utf8");
-    const accents = [...readme.matchAll(/--neuwo-callout-accent: (var\(--neuwo-[\w-]+\));/g)].map(([, value]) => value);
-    expect(accents.length).toBeGreaterThan(0);
-    for (const value of accents) expect(onTint(value), value).toBeGreaterThanOrEqual(4.5);
+    const blocks = [...readme.matchAll(/```css\n([\s\S]*?)```/g)].map(([, block]) => block).filter((block) => block.includes("--neuwo-callout-accent:"));
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const block of blocks) {
+      const guard = block.indexOf("@supports (color: light-dark(red, red))");
+      for (const { 1: value, index } of block.matchAll(/--neuwo-callout-accent: ([^;]+);/g)) {
+        const guarded = guard !== -1 && index > guard;
+        if (value.includes("light-dark(")) expect(guarded, `${value} outside the light-dark() guard`).toBe(true);
+        const fallback = guard !== -1 && !guarded;
+        for (const scheme of /** @type {const} */ (fallback ? ["dark"] : ["dark", "light"])) {
+          expect(onTint(value, scheme), `${value} ${scheme}`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
   });
 
   it("reads every intent's title at 4.5 : 1 or more on its own tint over the page", () => {

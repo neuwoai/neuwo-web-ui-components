@@ -4,6 +4,44 @@
 
 ### Added
 
+- A light theme beside the dark one. Dark stays the default, and on a page that sets nothing the
+  components render as before (the page around them is under Changed, with the root `color-scheme`).
+  The switch is the standard `color-scheme` property: `dark`, `light`, or `light dark` to
+  follow the operating system live. Every themed colour is written once, as
+  `light-dark(<light>, <dark>)`, so on `<html>` it themes the page and on any element it pins that
+  part of the page, top-layer menus and combobox lists included. The light values are the dark ones
+  put through ten rules the README publishes and the tests enforce. Light needs `light-dark()`
+  (Chrome 123, Firefox 120, Safari 17.5); an older browser renders dark through the hex fallbacks,
+  whatever the switch says. The website-section tokens (`--neuwo-partner-*`,
+  `--neuwo-benefits-card-bg`, `--neuwo-hero-blob-*`, `--neuwo-signal-*`) stay dark only.
+- `data-neuwo-theme="dark|light|auto"` on any element, three rules in `tokens.css` that set
+  `color-scheme` to `dark`, `light` and `light dark`, for a site that would rather set an attribute.
+  The `light` and `auto` rules sit behind a `light-dark()` feature check, so an older browser keeps
+  its native parts dark with the components.
+- `<neuwo-theme-switch>`, a pill of icon segments, Dark, Light and Auto, tied to `data-neuwo-theme`
+  on `<html>`: it shows the page's theme, follows any change to the attribute, and on a pick sets it
+  and fires a bubbling `change`, with the read-only `value` giving the page's theme. `no-auto` drops
+  the Auto segment, and `label`, `dark-label`, `light-label` and `auto-label` name the group and the
+  segments. It stores nothing: the README shows how to store the pick and apply it before the first
+  paint in plain HTML, React with Vite, Next.js and Eleventy, with the head script's
+  Content-Security-Policy hash. Served and React-rendered markup shows the selection from the first
+  frame. It renders `.neuwo-theme-switch` and its elements, from the new published
+  `components/theme-switch/theme-switch.css` and the shared `components/pill.css`. In React, bind
+  `onchange` in lower case.
+- Role tokens whose dark value is what the recipes read before: `--neuwo-color-overlay` (a layer at
+  a percentage, such as the notice's close button square), `--neuwo-color-code-bg` (the inline code
+  chip) and `--neuwo-color-accent-mute` (the neutral the accent gradient mixes in), each a
+  `light-dark()` pair, and `--neuwo-color-on-brand` (text and marks on a brand fill, white in both
+  themes). The page, surface, text, glass, grid line, shadow and shimmer tokens now hold light values
+  as well.
+- Brand inks for brand-coloured text and lines: `--neuwo-color-blue-ink`, `--neuwo-color-blue-ink-hover`,
+  `--neuwo-color-green-ink` and `--neuwo-color-red-ink`. In dark each is the brand colour, and the
+  hover ink `--neuwo-color-blue-dark`; in light each is the lightest shade of the brand's hue that
+  reads at 4.5 : 1 on every background it is drawn on. A site that re-themes a brand colour and offers
+  the light theme sets the matching ink's light value too.
+- `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, the inks of the theme-following logo.
+- `components/pill.css`, the published pill and segment rules the segmented control and the theme
+  switch share.
 - `<neuwo-spinner>`, a loading ring for any page, not only inside a button. It is as tall as the
   text around it and takes the text's colour, or takes `size="m"` (1.5rem) or `size="l"` (2.5rem)
   and `variant="blue"` or `"green"`. A screen reader hears a progress bar named by `label`, or
@@ -14,15 +52,52 @@
 - `--neuwo-sidebar-end-space` sets the space below the sidebar's footer: the column's bottom padding
   (`--neuwo-space-6` unless it is set) and, in the phone menu, the footer's bottom margin
   (`--neuwo-space-4` unless it is set). The sidebar reads it and never declares it.
-- Status colours: four five-step scales, `--neuwo-color-success-400`, `-550`, `-700`, `-800` and
-  `-900`, and the same for `info`, `warning` and `error`. Each step is named for its OKLCH lightness
-  (`400` is 40%), darkest to brightest, and has that lightness in every scale, so it reads at the
-  same contrast on the page. No existing colour changed, and the components still use the brand
-  colours and `--neuwo-color-red`.
-- `.neuwo-callout--warning`, a fourth callout intent, drawn in `--neuwo-color-warning-800`.
+- Status colours: four six-step scales, `--neuwo-color-success-400`, `-500`, `-550`, `-700`, `-800`
+  and `-900`, and the same for `info`, `warning` and `error`. Each step is named for its OKLCH
+  lightness (`400` is 40%), darkest to brightest, and has that lightness in every scale, so it reads
+  at the same contrast on the page. `400` and `500` are the text steps on the light page, as `800`
+  and `900` are on the dark one; the README's table gives each step's use in both themes. A step is
+  one fixed colour in both themes. No existing colour changed, and the components draw from the
+  brand inks, not the scales, apart from the warning callout.
+- `.neuwo-callout--warning`, a fourth callout intent, drawn in `--neuwo-color-warning-800` in dark and
+  `--neuwo-color-warning-500` in light.
 
 ### Changed
 
+- The library declares `color-scheme: dark` on the root, as `:where(:root)`, which weighs nothing, so
+  any rule a site writes wins. A host page that sets nothing therefore gets a dark canvas, dark
+  scrollbars and dark native form controls wherever it leaves them unstyled, in a component's slot
+  too, where the browser's light defaults showed before. To keep the page's own scheme, set `color-scheme` on `html` or set
+  `data-neuwo-theme`. A page that already sets `color-scheme` to `light` or `light dark` now gets the
+  light theme, or the operating system's, in the components as well; to keep them dark there, put
+  `data-neuwo-theme="dark"` (or `color-scheme: dark`) on a wrapper around them.
+- The field and popup recipes no longer declare `color-scheme: dark`; the fields, the combobox list
+  and the menus take the theme from the page, so their native parts, such as a number field's
+  spinners, follow it.
+- Themed tokens now hold `light-dark(<light>, <dark>)` in `foundation/tokens.css`,
+  `neuwo-components.css` and `neuwo.css`, where they held one colour, and some recipes declare
+  `light-dark()` inside `@supports (color: light-dark(red, red))`. A consumer that parses the
+  published CSS, such as the design system, must read `light-dark()` and take its second value for
+  dark. The hex fallback block at the end of `tokens.css` still holds the dark values, and now also
+  applies in browsers without `light-dark()`.
+- Recipes read role tokens and the brand inks for text, lines and surfaces instead of the grey,
+  white and brand primitives; brand primitives stay only as fills. Dark renders as before. A site
+  that restyled component text through a neutral primitive, such as `--neuwo-color-grey-400` for
+  muted text, sets the role instead, here `--neuwo-color-text-muted`. The focus ring,
+  `--neuwo-shadow-focus-ring`, is drawn in `--neuwo-color-blue-ink`.
+- `<neuwo-logo>` without a `variant` follows the theme: the `bg-dark` drawing in dark and the
+  `bg-light` inks in light. It looks the same in dark, but its markup changed: the `<svg>` carries
+  `.neuwo-logo--themed` instead of `.neuwo-logo--bg-dark`, and the letters' paths carry
+  `.neuwo-logo__neu` and `.neuwo-logo__wo`, so a consumer that parses or snapshots the markup sees the
+  difference. An unknown `variant` falls back to the themed drawing too. A named `variant` renders
+  as before.
+- The segmented control's container and option base rules moved from
+  `components/selection/segmented/segmented.css` to the new shared `components/pill.css`, which
+  `neuwo-components.css` carries before `segmented.css`. A site that links the segmented recipe on
+  its own, or a consumer that parses it, such as the design system, reads `components/pill.css` too.
+- A copy of a rendered element made with `cloneNode(true)` now gets its own minted `name` and `form`
+  values, as it already did for `for`, so a copied theme switch has its own radio group. A `name` or
+  `form` the author set is untouched.
 - A loading `<neuwo-button>` draws the shared ring: its spinner is now `<span class="neuwo-spinner
   neuwo-btn__spinner">`, so a rule on `.neuwo-btn__spinner` still reaches it. The ring's rules moved
   from `components/button/button.css` to `components/spinner/spinner.css`, and its keyframes are
