@@ -95,10 +95,10 @@ neuwo-badge {
   pointer-events: none;
 }
 
-/* translateX percentages are of the sweep, so three badge widths is 300% * 100 / its unitless width. */
+/* translateX percentages are of the sweep, so three badge widths is 300% * 100 / its unitless width; the skew leans it right. */
 @keyframes neuwo-badge-shimmer {
-  0%        { transform: translateX(0); }
-  30%, 100% { transform: translateX(calc(300% * 100 / var(--neuwo-badge-shimmer-percent))); }
+  0%        { transform: translateX(0) skewX(-15deg); }
+  30%, 100% { transform: translateX(calc(300% * 100 / var(--neuwo-badge-shimmer-percent))) skewX(-15deg); }
 }
 
 /* After both motions, so its custom properties override their defaults. */

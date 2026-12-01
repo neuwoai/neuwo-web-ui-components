@@ -133,6 +133,8 @@
   solid circle. In a browser without `color-mix()` it draws its arc on a clear track, where before
   it drew nothing. A site that links the recipes one by one must link
   `components/spinner/spinner.css` with the button's.
+- The badge's shimmer sweep leans 15 degrees to the right, as the CTA's scan line does, where it
+  was upright.
 
 ### Fixed
 

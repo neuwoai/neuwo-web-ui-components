@@ -69,6 +69,13 @@ describe("badge.css recipe", () => {
     expect(css).not.toMatch(/\.neuwo-badge--intensity-[sl][^}]*animation/);
   });
 
+  it("leans the shimmer sweep 15 degrees to the right at both ends of its travel, as the CTA's scan line leans", () => {
+    const [, shimmer] = css.match(/@keyframes neuwo-badge-shimmer\s*{([\s\S]*?)\n}/);
+    const frames = [...shimmer.matchAll(/transform:\s*([^;]+);/g)].map(([, value]) => value);
+    expect(frames).toHaveLength(2);
+    for (const frame of frames) expect(frame).toMatch(/^translateX\(.*\) skewX\(-15deg\)$/);
+  });
+
   it("sweeps the shimmer with transform, measured in sweep widths, and moves no layout property", () => {
     const [, shimmer] = css.match(/@keyframes neuwo-badge-shimmer\s*{([\s\S]*?)\n}/);
     expect(shimmer).toMatch(/transform:\s*translateX\(/);
