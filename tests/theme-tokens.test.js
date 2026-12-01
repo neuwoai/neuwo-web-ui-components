@@ -227,8 +227,10 @@ describe("theme tokens", () => {
     expect(hex(dark("--neuwo-color-logo-wo"))).toBe(blue);
   });
 
-  it("draws the logo in the brand files' fixed colours, so a re-themed brand colour leaves the wordmark alone", () => {
-    for (const name of LOGO_INKS) expect(now.get(name), name).not.toContain("var(");
+  it("draws the logo's blue from --neuwo-color-blue, and its white and near-black, which no palette colour matches, as the files' own", () => {
+    expect(now.get("--neuwo-color-logo-neu")).toBe("light-dark(var(--neuwo-color-blue), oklch(100% 0 0))");
+    expect(now.get("--neuwo-color-logo-wo")).toBe("light-dark(oklch(22.93% 0.034 108.8), var(--neuwo-color-blue))");
+    expect(hex(resolve("var(--neuwo-color-white)", now))).not.toBe("#ffffff");
   });
 
 });

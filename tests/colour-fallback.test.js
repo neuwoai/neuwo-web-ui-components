@@ -89,6 +89,7 @@ describe("colour token fallbacks", () => {
       "--neuwo-color-blue-ink-hover": "var(--neuwo-color-blue-dark)",
       "--neuwo-color-green-ink": "var(--neuwo-color-green)",
       "--neuwo-color-red-ink": "var(--neuwo-color-red)",
+      "--neuwo-color-logo-wo": "var(--neuwo-color-blue)",
       "--neuwo-color-overlay": "var(--neuwo-color-white)",
       "--neuwo-color-code-bg": "var(--neuwo-color-grey-100)",
       "--neuwo-color-accent-mute": "var(--neuwo-color-grey-200)",

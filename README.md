@@ -926,8 +926,8 @@ where the site offers light, also as the guarded `light-dark()` above.
 }
 ```
 
-The logo is not a brand colour: its two inks are the brand files' fixed colours, so a re-themed blue
-leaves the wordmark as it is.
+The theme-following logo draws its blue letters in `--neuwo-color-blue`, so a blue re-themed on
+`:root` recolours the wordmark too; pin a named `variant` to keep the brand file's colours.
 
 ## React
 
@@ -2479,9 +2479,10 @@ inlines the SVG, so a logo costs no request.
 | `bg-colour` | white | near-black | brand-coloured backgrounds, where blue would vanish |
 
 The theme-following drawing is the `bg-dark` drawing in dark and takes the `bg-light` inks in light:
-its letters are painted by `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, which hold
-`light-dark()` pairs of the files' fixed colours, so it follows either switch and a pinned part of
-the page, and a re-themed brand colour leaves it as it is. A named `variant`
+its letters are painted by `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, `light-dark()`
+pairs of the files' colours: the blue is `--neuwo-color-blue`, and the white and the `bg-light`
+near-black, which no palette colour matches, are written as they are. It follows either switch
+and a pinned part of the page, and a blue re-themed on `:root` recolours it. A named `variant`
 renders its file's inks whatever the theme, so pin one only on a background that does not change
 with the theme, such as a brand-coloured band.
 

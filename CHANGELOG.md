@@ -48,8 +48,9 @@
   threshold, on the page and the white surface, where the fill gradient read 2.59 and 1.80 : 1 on
   the light page. `<neuwo-cta>` paints its `data-accent` words, bold and at least 1.5rem, with it;
   `--neuwo-gradient-accent` stays the gradient for fills.
-- `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, the inks of the theme-following logo, the
-  brand files' fixed colours, so a re-themed brand colour leaves the wordmark as it is.
+- `--neuwo-color-logo-neu` and `--neuwo-color-logo-wo`, the inks of the theme-following logo: its
+  blue is `--neuwo-color-blue`, so a blue re-themed on `:root` recolours the wordmark too, and its
+  white and `bg-light` near-black are the brand files' own. A named `variant` keeps the file's colours.
 - `components/pill.css`, the published pill and segment rules the segmented control and the theme
   switch share.
 - `<neuwo-spinner>`, a loading ring for any page, not only inside a button. It is as tall as the

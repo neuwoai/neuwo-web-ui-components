@@ -10,8 +10,8 @@
   --neuwo-color-blue-ink-hover: light-dark(oklch(41.5% 0.072 212.646), var(--neuwo-color-blue-dark));
   --neuwo-color-green-ink: light-dark(oklch(51% 0.14 131.692), var(--neuwo-color-green));
   --neuwo-color-red-ink: light-dark(oklch(54.3% 0.2089 25.21), var(--neuwo-color-red));
-  --neuwo-color-logo-neu: light-dark(oklch(66.623% 0.1177 217.10), oklch(100% 0 0));
-  --neuwo-color-logo-wo: light-dark(oklch(22.93% 0.034 108.8), oklch(66.623% 0.1177 217.10));
+  --neuwo-color-logo-neu: light-dark(var(--neuwo-color-blue), oklch(100% 0 0));
+  --neuwo-color-logo-wo: light-dark(oklch(22.93% 0.034 108.8), var(--neuwo-color-blue));
 
   /* Neutral */
   --neuwo-color-white: oklch(96.826% 0.0069 247.896);
@@ -280,7 +280,7 @@
     --neuwo-color-green-ink: var(--neuwo-color-green);
     --neuwo-color-red-ink: var(--neuwo-color-red);
     --neuwo-color-logo-neu: #ffffff;
-    --neuwo-color-logo-wo: #0aa5c3;
+    --neuwo-color-logo-wo: var(--neuwo-color-blue);
     --neuwo-color-white: #f1f5f9;
     --neuwo-color-grey-50: #0f172a;
     --neuwo-color-grey-100: #131d30;
@@ -370,7 +370,7 @@
     --neuwo-color-green-ink: var(--neuwo-color-green);
     --neuwo-color-red-ink: var(--neuwo-color-red);
     --neuwo-color-logo-neu: oklch(100% 0 0);
-    --neuwo-color-logo-wo: oklch(66.623% 0.1177 217.10);
+    --neuwo-color-logo-wo: var(--neuwo-color-blue);
     --neuwo-color-body-bg: oklch(16.140% 0.0289 266.826);
     --neuwo-color-surface-solid: oklch(18.020% 0.0325 266.625);
     --neuwo-color-header-solid-bg: oklch(16.140% 0.0289 266.826 / 0.95);
