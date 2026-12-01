@@ -81,6 +81,8 @@ export class NeuwoThemeSwitch extends NeuwoElement {
     }
     this.#observer ??= new MutationObserver(this.#sync);
     this.#observer.observe(this.ownerDocument.documentElement, { attributes: true, attributeFilter: [THEME] });
+    // React re-creates radios without telling the element, as when it adds the Auto segment back.
+    this.#observer.observe(this, { childList: true, subtree: true });
     // Captured, so a radio's own input and change stop before a listener React put on the host hears them.
     this.addEventListener("input", this.#onPick, true);
     this.addEventListener("change", this.#onPick, true);

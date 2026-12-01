@@ -72,6 +72,28 @@ describe("<neuwo-theme-switch> under React", () => {
     expect(errors).not.toHaveBeenCalled();
   });
 
+  it("checks a radio React re-creates, such as the Auto segment back on a page set to auto, by property, never the attribute", async () => {
+    const errors = vi.spyOn(console, "error");
+    page.setAttribute(THEME, "auto");
+    const container = attach(document.createElement("div"));
+    const root = createRoot(container);
+    cleanup.push(() => act(() => root.unmount()));
+    act(() => root.render(jsx("neuwo-theme-switch", { "no-auto": true })));
+    const host = container.querySelector("neuwo-theme-switch");
+    expect(checkedOf(host)).toEqual([]);
+    act(() => root.render(jsx("neuwo-theme-switch", {})));
+    await settled();
+    expect(inputsOf(host).map((input) => input.value)).toEqual(["dark", "light", "auto"]);
+    expect(checkedOf(host)).toEqual(["auto"]);
+    const records = watch(host);
+    act(() => root.render(jsx("neuwo-theme-switch", { "no-auto": true })));
+    act(() => root.render(jsx("neuwo-theme-switch", {})));
+    await settled();
+    expect(checkedOf(host)).toEqual(["auto"]);
+    expect(records().filter((record) => record.type === "attributes" && record.attributeName === "checked")).toEqual([]);
+    expect(errors).not.toHaveBeenCalled();
+  });
+
   it("hands onchange the host's event once per pick, never a radio's", () => {
     const errors = vi.spyOn(console, "error");
     const seen = [];
