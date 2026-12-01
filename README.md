@@ -814,9 +814,10 @@ Every light value follows from ten rules, and the tests hold the tokens and the 
    and keeps under a third of its dark chroma, which near white would read as lavender.
 5. **Translucent layers keep their percentage.** Glass, tints, borders and grid lines keep their
    alpha and change what they are made of: glass is navy in dark and white in light, borders and
-   lines are the muted text colour. Brand tints stay as they are. Shadows keep their size, and in
-   light take the page's hue at a third of the dark alpha. A layer that lightens in dark, white at a
-   percentage, is made of the heading colour in light.
+   lines are the muted text colour. Brand tints stay as they are, except under a badge or a deal ID,
+   where light takes 2.5 times the dark tint, up to 30%, since a tint reads weaker over a light page.
+   Shadows keep their size, and in light take the page's hue at a third of the dark alpha. A layer
+   that lightens in dark, white at a percentage, is made of the heading colour in light.
 6. **Brand fills are the brand.** Solid buttons, checked checkboxes and radios, toggles, the
    selected pill of the segmented control and the theme switch, range fills, status dots and the
    accent gradients use the exact brand colours in both themes.
@@ -857,9 +858,9 @@ The themed tokens, in hex for reading; `foundation/tokens.css` holds them in OKL
 | `--neuwo-color-on-brand` | `#f1f5f9` | `#f1f5f9` | Text and marks on a brand fill |
 | `--neuwo-color-code-bg` | `#e5e9f1` | `#131d30` | The inline code chip |
 | `--neuwo-color-accent-mute` | `#ccdbf3` | `#1e293b` | The neutral the accent gradient mixes in |
-| `--neuwo-gradient-accent-text` | `#037389` to `#477502`, the blue and green inks | `#0c99b5` to `#7fbb45`, the accent gradient | Brand-coloured words, such as the CTA's `data-accent` words |
-| `--neuwo-color-blue-ink` | `#037389` | `#0aa5c3`, the brand blue | Blue text and lines: links, focus rings, outline buttons |
-| `--neuwo-color-blue-ink-hover` | `#035a67` | `#078a9e`, `--neuwo-color-blue-dark` | Their hover |
+| `--neuwo-gradient-accent-text` | `#016f84` to `#477502`, the blue and green inks | `#0c99b5` to `#7fbb45`, the accent gradient | Brand-coloured words, such as the CTA's `data-accent` words |
+| `--neuwo-color-blue-ink` | `#016f84` | `#0aa5c3`, the brand blue | Blue text and lines: links, focus rings, outline buttons |
+| `--neuwo-color-blue-ink-hover` | `#025663` | `#078a9e`, `--neuwo-color-blue-dark` | Their hover |
 | `--neuwo-color-green-ink` | `#477502` | `#8acb46`, the brand green | Green text and lines |
 | `--neuwo-color-red-ink` | `#cd1927` | `#ec4041`, `--neuwo-color-red` | Error text and borders |
 

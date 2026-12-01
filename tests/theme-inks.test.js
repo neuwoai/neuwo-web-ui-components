@@ -60,8 +60,8 @@ const green = brand("green");
 const red = brand("red");
 
 const BACKGROUNDS = {
-  blue: (/** @type {ReturnType<typeof rgba>} */ ink) => [page, surface, code, over(ink, 0.08, page), over(blue, 0.08, page), over(blue, 0.08, surface), over(blue, 0.1, surface), over(blue, 0.15, surface), over(blue, 0.1, page)],
-  green: (/** @type {ReturnType<typeof rgba>} */ ink) => [page, surface, code, over(ink, 0.08, page), over(green, 0.08, page), over(green, 0.08, surface), over(green, 0.1, surface)],
+  blue: (/** @type {ReturnType<typeof rgba>} */ ink) => [page, surface, code, over(ink, 0.08, page), over(blue, 0.08, page), over(blue, 0.08, surface), over(blue, 0.1, surface), over(blue, 0.15, surface), over(blue, 0.1, page), over(blue, 0.2, page), over(blue, 0.2, surface)],
+  green: (/** @type {ReturnType<typeof rgba>} */ ink) => [page, surface, code, over(ink, 0.08, page), over(green, 0.08, page), over(green, 0.08, surface), over(green, 0.1, surface), over(green, 0.2, page), over(green, 0.2, surface)],
   red: (/** @type {ReturnType<typeof rgba>} */ ink) => [page, surface, over(ink, 0.08, page), over(red, 0.12, surface), over(red, 0.12, page)],
 };
 
@@ -108,7 +108,7 @@ describe("brand inks", () => {
   it("darkens the hover ink by the brand blue's hover step", () => {
     const l = Math.round((oklch(arms("--neuwo-color-blue-ink")[0]).l - (66.623 - 58.216)) * 10) / 10;
     expect(oklch(arms("--neuwo-color-blue-ink-hover")[0])).toEqual({ l, c: chromaAt(l, 0.1005, 212.646), h: 212.646 });
-    expect(l).toBe(42.9);
+    expect(l).toBe(41.5);
   });
 
   it("reads each link ink at 4.5 : 1 on the light inline code chip, which a link around inline code draws it on", () => {

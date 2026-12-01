@@ -25,6 +25,19 @@ neuwo-badge {
   border-color: var(--neuwo-tint-green-20);
 }
 
+/* Before the border axis, so borderless still wins. */
+@supports (color: light-dark(red, red)) {
+  .neuwo-badge {
+    background: light-dark(var(--neuwo-tint-blue-20), var(--neuwo-tint-blue-8));
+    border-color: light-dark(var(--neuwo-tint-blue-30), var(--neuwo-tint-blue-20));
+  }
+
+  .neuwo-badge--green {
+    background: light-dark(var(--neuwo-tint-green-20), var(--neuwo-tint-green-8));
+    border-color: light-dark(var(--neuwo-tint-green-30), var(--neuwo-tint-green-20));
+  }
+}
+
 /* Border axis: drop the outline for a solid-looking pill. */
 .neuwo-badge--borderless {
   border-color: transparent;

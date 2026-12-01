@@ -16,5 +16,12 @@ neuwo-deal-id {
   border-radius: var(--neuwo-radius-md);
 }
 
+@supports (color: light-dark(red, red)) {
+  .neuwo-deal-id {
+    background: light-dark(var(--neuwo-tint-green-12), var(--neuwo-tint-green-5));
+    border-color: light-dark(var(--neuwo-tint-green-30), var(--neuwo-tint-green-15));
+  }
+}
+
 .neuwo-deal-id--s { font-size: var(--neuwo-font-size-xs); }
 .neuwo-deal-id--l { font-size: var(--neuwo-font-size-base); }
