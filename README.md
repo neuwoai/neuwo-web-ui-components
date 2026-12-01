@@ -871,11 +871,12 @@ which `light-dark()` cannot carry.
 
 A brand colour you set on `:root` is a fill in both themes. Text and lines in that colour read its
 ink, `--neuwo-color-blue-ink`, `--neuwo-color-green-ink` or `--neuwo-color-red-ink`, whose dark value
-is `var()` of the brand colour, in the hex fallbacks too, so they take the new colour in dark in
-every browser. Only the ink's light value is the library's own, derived from its brand. A site that
-offers the light theme sets the ink for the new colour inside the guard, as `light-dark()` of its
-light value and the same `var()`: the lightest shade of the new hue that reads at 4.5 : 1 on the
-light page, the white surface, the inline code chip and the colour's tints over them.
+is `var()` of the brand colour, in the hex fallbacks too, so they take the new colour in dark, in
+browsers without `light-dark()` as well. Only the ink's light value is the library's own, derived
+from its brand. A site that offers the light theme sets the ink for the new colour inside the
+guard, as `light-dark()` of its light value and the same `var()`: the lightest shade of the new hue
+that reads at 4.5 : 1 on the light page, the white surface, the inline code chip and the colour's
+tints over them.
 
 ```css
 :root {

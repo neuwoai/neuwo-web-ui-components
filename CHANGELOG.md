@@ -39,9 +39,9 @@
   hover ink `--neuwo-color-blue-dark`; in light each is the lightest shade of the brand's hue that
   reads at 4.5 : 1 on every background it is drawn on. An ink's dark value is `var()` of its brand
   colour, in the hex fallbacks too, so a brand colour re-themed on `:root` reaches its text and lines
-  in dark in every browser. Only the light value is light-specific: a site that re-themes a brand
-  colour and offers light sets the ink as `light-dark(<its light ink>, var(<the colour>))` inside
-  `@supports (color: light-dark(red, red))`.
+  in dark, in browsers without `light-dark()` as well. Only the light value is light-specific: a
+  site that re-themes a brand colour and offers light sets the ink as
+  `light-dark(<its light ink>, var(<the colour>))` inside `@supports (color: light-dark(red, red))`.
 - `--neuwo-gradient-accent-text`, the accent gradient for brand-coloured words: in dark the accent
   gradient itself, in light from the blue ink to the green one, so the words read at 4.5 : 1, where
   the fill gradient read 2.59 and 1.80 : 1 on the light page. `<neuwo-cta>` paints its `data-accent`
@@ -82,9 +82,10 @@
   draws light on the dark sidebar instead of near-black. To keep the page's own scheme, set
   `color-scheme` on `html` in CSS or set `data-neuwo-theme`. A scheme declared only through
   `<meta name="color-scheme">`, which Next.js's `viewport.colorScheme` emits, does not keep it: the
-  root rule overrides the meta tag. A page that already sets `color-scheme` to `light` or `light dark` now gets the
-  light theme, or the operating system's, in the components as well; to keep them dark there, put
-  `data-neuwo-theme="dark"` (or `color-scheme: dark`) on a wrapper around them.
+  root rule overrides the meta tag. A page that already sets `color-scheme` to `light` or
+  `light dark` now gets the light theme, or the operating system's, in the components as well; to
+  keep them dark there, put `data-neuwo-theme="dark"` (or `color-scheme: dark`) on a wrapper around
+  them.
 - The field and popup recipes no longer declare `color-scheme: dark`; the fields, the combobox list
   and the menus take the theme from the page, so their native parts, such as a number field's
   spinners, follow it.
