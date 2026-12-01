@@ -333,6 +333,10 @@ describe("custom-elements.json", () => {
     expect(events[0].description).toBe("the visitor picked a theme; read it from value");
   });
 
+  it("documents the pill gap the theme switch and the segmented control share", () => {
+    for (const tag of ["neuwo-theme-switch", "neuwo-segmented"]) expect(cssPropertiesFor(manifest, tag).has("--neuwo-pill-gap"), tag).toBe(true);
+  });
+
   it("documents the cta's attributes", () => {
     const attrs = attributesFor(manifest, "neuwo-cta");
     for (const a of ["variant", "pulse", "intensity", "heading-level", "status", "status-state"])

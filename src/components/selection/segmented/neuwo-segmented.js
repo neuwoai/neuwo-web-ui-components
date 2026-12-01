@@ -40,6 +40,7 @@ const isShown = (button) => isChecked(button) && !button.disabled;
  * @fires {Event} change - the user picked a new value.
  * @slot - the `<option>` elements, one per segment.
  * @cssprop --neuwo-color-blue - brand accent (selected option, sliding pill); re-theme by setting it on :root.
+ * @cssprop --neuwo-pill-gap - the space between segments (default 0.125rem); set it on the pill's class after the library's stylesheet, since the pill declares it.
  */
 export class NeuwoSegmented extends NeuwoErrorMixin(NeuwoDefaultValueMixin(NeuwoControlElement)) {
   static template = segmentedTemplate;

@@ -714,8 +714,10 @@ site writes beats it, and the attribute's rules come after it. Because it sits o
 that sets nothing gets a dark canvas, dark scrollbars and dark native form controls wherever it
 leaves them unstyled, in a component's slot too. Its default text colour is dark-scheme too: an
 element with no `color` takes `CanvasText`, white or nearly, so a page that sets a light
-`background` but no `color` shows its own text white on white. A page that keeps a scheme of its
-own sets it, as `color-scheme` on `html` in any rule, or as `data-neuwo-theme`. A
+`background` but no `color` shows its own text white on white. The browser's own focus ring, which
+the sidebar's entry links, section names, section toggles and menu button keep, follows the scheme
+too: Chromium draws it light under `dark`, where it drew it near-black. A page that keeps a scheme
+of its own sets it, as `color-scheme` on `html` in any rule, or as `data-neuwo-theme`. A
 `<meta name="color-scheme">` alone, which Next.js's `viewport.colorScheme` emits, does not keep it,
 since the root rule overrides the meta tag. The components then follow the page's scheme, so to
 keep them dark on a light page, pin a wrapper around them with `data-neuwo-theme="dark"` or
@@ -747,7 +749,9 @@ visitor without JavaScript. The page stores the pick on the theme switch's `chan
 ```
 
 - **Plain HTML and Eleventy**: the script goes first in `<head>`, in the layout for Eleventy, and the
-  switch as above. [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/eleventy) puts the switch in the sidebar's `after-nav` slot.
+  switch as above.
+  [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/eleventy)
+  puts the switch in the sidebar's `after-nav` slot.
 - **React with Vite**: the script goes first in `<head>` in `index.html`, and the switch binds the
   same handler as the lower case `onchange` prop (see [React](#react) for why not `onChange`):
 
@@ -783,7 +787,9 @@ visitor without JavaScript. The page stores the pick on the theme switch's `chan
 
 No React state holds the theme in either: the switch reads `<html>`. A site that renders
 `data-neuwo-theme` from its own state updates that state from the same `change` event.
-[demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/react-vite) and [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/nextjs) are wired this way.
+[demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/react-vite)
+and [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.6.0/demo/nextjs) are
+wired this way.
 
 The script is the same in all three examples, so a Content-Security-Policy that blocks inline scripts
 allows it by one hash, which changes with any change to the script, a space or the storage key
@@ -907,14 +913,16 @@ and keeps the ink's dark value, the new colour. Set `--neuwo-color-blue-ink-hove
 A custom property that reads another resolves where it is declared, and the library declares the
 inks and the tints on `:root`. So a brand colour re-themed on a wrapper rather than on `:root`
 reaches the solid fills inside it but not the text and lines, which keep the ink `:root` resolved.
-Set the ink on the same element as the colour: as `var()` of the colour outside the guard, which a
-browser without `light-dark()` reads too, and where the site offers light, also as the guarded
-`light-dark()` above.
+Set the ink, and its hover ink with `--neuwo-color-blue-dark`, on the same element as the colour:
+as `var()` of the colour outside the guard, which a browser without `light-dark()` reads too, and
+where the site offers light, also as the guarded `light-dark()` above.
 
 ```css
 .partner-band {
   --neuwo-color-blue: darkslateblue;
+  --neuwo-color-blue-dark: midnightblue;
   --neuwo-color-blue-ink: var(--neuwo-color-blue);
+  --neuwo-color-blue-ink-hover: var(--neuwo-color-blue-dark);
 }
 ```
 
@@ -947,7 +955,8 @@ light DOM elements (`<neuwo-button>`, `<neuwo-badge>`, `<neuwo-deal-id>`, `<neuw
 `<neuwo-logo>`, `<neuwo-copy>`, `<neuwo-notice>`, `<neuwo-cta>`, `<neuwo-input>`, `<neuwo-textarea>`,
 `<neuwo-range>`, `<neuwo-combobox>`, `<neuwo-checkbox>`, `<neuwo-toggle>`, `<neuwo-radio>`,
 `<neuwo-radio-group>`, `<neuwo-segmented>`, `<neuwo-menu>`, `<neuwo-menu-group>`,
-`<neuwo-menu-item>`, `<neuwo-sidebar>`, `<neuwo-nav-section>`, `<neuwo-nav-item>`, `<neuwo-spinner>` and `<neuwo-theme-switch>`) into their markup; MDX reads its own
+`<neuwo-menu-item>`, `<neuwo-sidebar>`, `<neuwo-nav-section>`, `<neuwo-nav-item>`, `<neuwo-spinner>`
+and `<neuwo-theme-switch>`) into their markup; MDX reads its own
 `jsxImportSource` option, not tsconfig's, so set it there too (in
 `@mdx-js/*` or Next's MDX config). Elements recognise markup React rendered, from Client or Server
 Components, and leave it to React, so without the setting a light DOM tag React renders stays bare.
@@ -1651,7 +1660,9 @@ needs the script, though: with JavaScript off the buttons do nothing, so a
 
 What were the parts `group`, `indicator`, `option` and `error` are the classes
 `.neuwo-segmented`, `.neuwo-segmented__indicator`, `.neuwo-segmented__option`
-and `.neuwo-choice__error`, listed under restyling above.
+and `.neuwo-choice__error`, listed under restyling above. The options stand
+`--neuwo-pill-gap` apart, `0.125rem`; set it on `.neuwo-segmented` after the
+library's stylesheet to change it.
 
 ## Form errors
 
@@ -2384,7 +2395,7 @@ switch on a page moves together. A pick sets the attribute on `<html>` to `dark`
 page's theme.
 
 ```html
-<neuwo-theme-switch onchange="localStorage.setItem('neuwo-theme', this.value)"></neuwo-theme-switch>
+<neuwo-theme-switch onchange="try { localStorage.setItem('neuwo-theme', this.value) } catch {}"></neuwo-theme-switch>
 <neuwo-theme-switch no-auto label="Teema" dark-label="Tumma" light-label="Vaalea"></neuwo-theme-switch>
 ```
 
@@ -2395,7 +2406,8 @@ page's theme.
   `auto-label` name the segments (Dark, Light and Auto) and give each its hover title; set them to
   the visitor's language.
 - **Storing the choice and applying it before the first paint are the site's.** The switch stores
-  nothing: store `this.value` on `change`, as above, and set the stored value on `<html>` before
+  nothing: store `this.value` on `change`, as above, inside `try`, since storage can throw in a
+  private window or with site data blocked, and set the stored value on `<html>` before
   the page paints, from a script in `<head>` or on the server, so a stored Light never flashes dark.
   [Applying a stored choice](#applying-a-stored-choice-before-the-first-paint) has the script and
   where it goes in each stack, and [Themes](#themes) what the attribute does.
@@ -2407,6 +2419,9 @@ page's theme.
   move and pick as on any radio group, and Home and End pick the first and last segment. The radios
   belong to no form, so a site's form never submits or resets them. The element writes nothing in
   its own markup: only the radios' `checked` property and, on a pick, the attribute on `<html>`.
+- **Spacing.** The segments stand `--neuwo-pill-gap` apart, `0.125rem`, which the pill declares for
+  the segmented control too. Set it on `.neuwo-theme-switch` or `.neuwo-segmented` after the
+  library's stylesheet; the sliding pill keeps to the new gap.
 
 ## Spinner
 

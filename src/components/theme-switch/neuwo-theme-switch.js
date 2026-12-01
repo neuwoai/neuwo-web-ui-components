@@ -33,6 +33,7 @@ const themeOf = (value) => (value === "light" || value === "auto" ? value : "dar
  * @cssprop --neuwo-color-on-brand - the selected segment's icon, on the pill.
  * @cssprop --neuwo-color-text-muted - the other segments' icons.
  * @cssprop --neuwo-color-heading - a segment's icon on hover.
+ * @cssprop --neuwo-pill-gap - the space between segments (default 0.125rem); set it on the pill's class after the library's stylesheet, since the pill declares it.
  */
 export class NeuwoThemeSwitch extends NeuwoElement {
   static template = themeSwitchTemplate;

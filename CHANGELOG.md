@@ -5,7 +5,8 @@
 ### Added
 
 - A light theme beside the dark one. Dark stays the default, and on a page that sets nothing the
-  components render as before (the page around them is under Changed, with the root `color-scheme`).
+  components render as before, apart from the browser's focus ring on the sidebar's links and
+  buttons (the page around them and that ring are under Changed, with the root `color-scheme`).
   The switch is the standard `color-scheme` property: `dark`, `light`, or `light dark` to
   follow the operating system live. Every themed colour is written once, as
   `light-dark(<light>, <dark>)`, so on `<html>` it themes the page and on any element it pins that
@@ -79,8 +80,9 @@
   too, where the browser's light defaults showed before. Its default text colour changes with them:
   an element with no `color` takes the dark scheme's `CanvasText`, white or nearly, so a page that
   sets a light `background` but no `color` shows its own text white on white. The sidebar's entry
-  links, section names, section toggles and menu button keep the browser's own focus ring, which now
-  draws light on the dark sidebar instead of near-black. To keep the page's own scheme, set
+  links, section names, section toggles and menu button keep the browser's own focus ring, which
+  follows the scheme too: measured in Chromium, it now draws light on the dark sidebar instead of
+  near-black; other browsers pick their own ring colour for each scheme. To keep the page's own scheme, set
   `color-scheme` on `html` in CSS or set `data-neuwo-theme`. A scheme declared only through
   `<meta name="color-scheme">`, which Next.js's `viewport.colorScheme` emits, does not keep it: the
   root rule overrides the meta tag. A page that already sets `color-scheme` to `light` or
@@ -100,7 +102,8 @@
   is missing, each token holding `light-dark()` takes its dark value as written, so a brand colour
   re-themed on `:root` reaches the tints, the focus ring and the gradients there too.
 - Recipes read role tokens and the brand inks for text, lines and surfaces instead of the grey,
-  white and brand primitives; brand primitives stay only as fills. Dark renders as before. A site
+  white and brand primitives; brand primitives stay only as fills. Dark renders as before, apart
+  from the sidebar's focus ring above and the toggle thumb under Fixed. A site
   that restyled component text through a neutral primitive, such as `--neuwo-color-grey-400` for
   muted text, sets the role instead, here `--neuwo-color-text-muted`. The focus ring,
   `--neuwo-shadow-focus-ring`, is drawn in `--neuwo-color-blue-ink`. A token that reads another

@@ -117,7 +117,9 @@
       }
       .reskin {
         --neuwo-color-blue: darkslateblue;
+        --neuwo-color-blue-dark: midnightblue;
         --neuwo-color-blue-ink: var(--neuwo-color-blue);
+        --neuwo-color-blue-ink-hover: var(--neuwo-color-blue-dark);
       }
       h2 {
         margin-top: 2.5rem;
@@ -1070,8 +1072,10 @@
       <code>dark</code> on its root.
     </p>
     <div class="row">
-      <iframe src="iframes/themes.html?theme=light" title="Light theme sampler" width="560" height="900" style="max-inline-size: 100%; border: 1px dashed var(--neuwo-glass-border); border-radius: 0.5rem"></iframe>
-      <iframe src="iframes/themes.html?theme=dark" title="Dark theme sampler" width="560" height="900" style="max-inline-size: 100%; border: 1px dashed var(--neuwo-glass-border); border-radius: 0.5rem"></iframe>
+      <iframe src="iframes/themes.html?theme=light" title="Light theme sampler" width="560" height="900"
+              style="max-inline-size: 100%; border: 1px dashed var(--neuwo-glass-border); border-radius: 0.5rem"></iframe>
+      <iframe src="iframes/themes.html?theme=dark" title="Dark theme sampler" width="560" height="900"
+              style="max-inline-size: 100%; border: 1px dashed var(--neuwo-glass-border); border-radius: 0.5rem"></iframe>
     </div>
 
     <h2>Markdown surface</h2>
@@ -1148,7 +1152,10 @@
       </div>
       <div class="neuwo-callout neuwo-callout--warning">
         <span class="neuwo-callout__title">Warning</span>
-        <p>Drawn from <code>--neuwo-color-warning-800</code> in dark and <code>--neuwo-color-warning-500</code> in light, the warning scale's text steps.</p>
+        <p>
+          Drawn from <code>--neuwo-color-warning-800</code> in dark and <code>--neuwo-color-warning-500</code> in
+          light, the warning scale's text steps.
+        </p>
       </div>
       <div class="neuwo-callout neuwo-callout--danger">
         <p>
@@ -1332,7 +1339,8 @@
     <div class="row">
       <neuwo-theme-switch></neuwo-theme-switch>
       <neuwo-theme-switch no-auto></neuwo-theme-switch>
-      <neuwo-theme-switch label="Teema" dark-label="Tumma" light-label="Vaalea" auto-label="Automaattinen" lang="fi"></neuwo-theme-switch>
+      <neuwo-theme-switch label="Teema" dark-label="Tumma" light-label="Vaalea" auto-label="Automaattinen"
+                          lang="fi"></neuwo-theme-switch>
     </div>
     <p>
       The second drops the Auto segment with <code>no-auto</code>, so it shows no segment selected while the page
@@ -1784,7 +1792,9 @@
         if (theme) target.dataset.neuwoTheme = theme;
         else delete target.dataset.neuwoTheme;
       };
-      const frames = [...document.querySelectorAll('iframe[src="iframes/sidebar.html"], iframe[src="iframes/menu-narrow.html"]')];
+      const frames = [
+        ...document.querySelectorAll('iframe[src="iframes/sidebar.html"], iframe[src="iframes/menu-narrow.html"]'),
+      ];
       for (const frame of frames) {
         frame.addEventListener("load", () => follow(frame));
         follow(frame);
