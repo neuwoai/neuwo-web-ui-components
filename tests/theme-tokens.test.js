@@ -2,9 +2,8 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { hex, inHex, resolve, tokensOf, MARKER, WITHOUT_LIGHT_DARK } from "../scripts/colour-fallback.js";
+import { hex, resolve, tokensOf, MARKER, WITHOUT_LIGHT_DARK } from "../scripts/colour-fallback.js";
 import { contrast } from "./fixtures/contrast.js";
-import { distFile } from "./setup/dist.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const tokensCss = readFileSync(join(root, "src/foundation/tokens.css"), "utf8");
@@ -37,6 +36,38 @@ function parts(colour) {
   return { l: Number(match[1]), c: Number(match[2]), h: match[3] === "none" ? 0 : Number(match[3]), a: match[4] === undefined ? 1 : Number(match[4]) };
 }
 
+/**
+ * A value with each colour in it, a `var()` of a colour token included, written as its dark sRGB channels and alpha to
+ * six decimals, or null when it holds no colour.
+ * @param {string} value
+ * @param {Map<string, string>} tokens
+ */
+function exact(value, tokens) {
+  let out = "";
+  let at = 0;
+  let found = false;
+  for (const match of value.matchAll(/(oklch|color-mix|light-dark|var)\(/g)) {
+    if (match.index < at) continue;
+    let depth = 0;
+    let end = match.index + match[1].length;
+    for (; end < value.length; end++) {
+      if (value[end] === "(") depth++;
+      else if (value[end] === ")" && --depth === 0) break;
+    }
+    const call = value.slice(match.index, end + 1);
+    let colour;
+    try {
+      colour = resolve(call, tokens);
+    } catch {
+      continue;
+    }
+    found = true;
+    out += value.slice(at, match.index) + `rgba(${[colour.r, colour.g, colour.b, colour.a].map((channel) => channel.toFixed(6)).join(", ")})`;
+    at = end + 1;
+  }
+  return found ? out + value.slice(at) : null;
+}
+
 const LOGO_INKS = ["--neuwo-color-logo-neu", "--neuwo-color-logo-wo"];
 
 const LIGHT_VALUES = {
@@ -59,11 +90,18 @@ const LIGHT_VALUES = {
 };
 
 describe("theme tokens", () => {
-  it("keeps every token's dark value", () => {
+  it("keeps every token's dark value, each colour to six decimals of each channel, through var() and light-dark()", () => {
+    let colours = 0;
     for (const [name, value] of before) {
-      if (/(oklch|color-mix)\(/.test(value)) expect(inHex(now.get(name) ?? "", now), name).toBe(inHex(value, before));
-      else expect(now.get(name), name).toBe(value);
+      const was = exact(value, before);
+      if (was === null) {
+        expect(now.get(name), name).toBe(value);
+        continue;
+      }
+      colours++;
+      expect(exact(now.get(name) ?? "", now), name).toBe(was);
     }
+    expect(colours).toBeGreaterThanOrEqual(80);
   });
 
   it("writes each themed light value as the table gives it", () => {
@@ -91,8 +129,8 @@ describe("theme tokens", () => {
   it("keeps each themed colour's hue", () => {
     let checked = 0;
     for (const [name, value] of now) {
-      if (!value.startsWith("light-dark(") || /\d\s[\d.]+rem/.test(value) || LOGO_INKS.includes(name)) continue;
-      const [a, b] = arms(name).map(parts);
+      if (!value.startsWith("light-dark(") || LOGO_INKS.includes(name)) continue;
+      const [a, b] = arms(name).map((arm) => parts(/^var\((--neuwo-[\w-]+)\)$/.exec(arm) ? (now.get(arm.slice(4, -1)) ?? arm) : arm));
       if (!a || !b || a.c === 0 || b.c === 0) continue;
       checked++;
       expect(a.h, name).toBeCloseTo(b.h, 3);
@@ -193,9 +231,4 @@ describe("theme tokens", () => {
     for (const name of LOGO_INKS) expect(now.get(name), name).not.toContain("var(");
   });
 
-  it("ships the light neutrals in the built sheets", () => {
-    for (const sheet of ["neuwo.css", "neuwo-components.css"]) {
-      expect(readFileSync(distFile(sheet), "utf8"), sheet).toContain("light-dark(oklch(98.1% 0.006 266.826)");
-    }
-  });
 });

@@ -88,14 +88,14 @@ function oklch(text) {
 
 describe("brand inks", () => {
   it("derives each brand ink from the dark brand by the worst background", () => {
+    /** @type {["blue" | "green" | "red", number, number][]} */
     const cases = [
       ["blue", 0.1177, 217.1],
       ["green", 0.1766, 131.692],
       ["red", 0.2089, 25.21],
     ];
     for (const [name, c0, h] of cases) {
-      const expected = derive(String(name), Number(c0), Number(h), BACKGROUNDS[/** @type {"blue" | "green" | "red"} */ (name)]);
-      expect(oklch(arms(`--neuwo-color-${name}-ink`)[0]), String(name)).toEqual(expected);
+      expect(oklch(arms(`--neuwo-color-${name}-ink`)[0]), name).toEqual(derive(name, c0, h, BACKGROUNDS[name]));
     }
   });
 
@@ -110,6 +110,11 @@ describe("brand inks", () => {
     const l = Math.round((oklch(arms("--neuwo-color-blue-ink")[0]).l - (66.623 - 58.216)) * 10) / 10;
     expect(oklch(arms("--neuwo-color-blue-ink-hover")[0])).toEqual({ l, c: chromaAt(l, 0.1005, 212.646), h: 212.646 });
     expect(l).toBe(41.5);
+  });
+
+  it("reads the hover ink at 4.5 : 1 on every background the blue ink is drawn on", () => {
+    const hover = resolve("var(--neuwo-color-blue-ink-hover)", tokens, "light");
+    for (const ground of BACKGROUNDS.blue(hover)) expect(contrast(hover, ground)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("reads each link ink at 4.5 : 1 on the light inline code chip, which a link around inline code draws it on", () => {
