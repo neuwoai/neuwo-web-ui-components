@@ -697,6 +697,18 @@ parts, such as scrollbars and date pickers.
 <aside data-neuwo-theme="dark">...</aside>
 ```
 
+A pinned wrapper pins what reads a token inside it, but not what it inherits: `light-dark()`
+resolves on the element that declares it, so text that inherits its `color` from `body` keeps the
+page's theme, and the page's background shows through. Give a pinned wrapper its own background,
+`--neuwo-color-body-bg` or `--neuwo-color-surface-solid`, and text colour, `--neuwo-color-text`:
+
+```css
+aside[data-neuwo-theme] {
+  background: var(--neuwo-color-surface-solid);
+  color: var(--neuwo-color-text);
+}
+```
+
 The library's default is `:where(:root) { color-scheme: dark; }`. It weighs nothing, so any rule a
 site writes beats it, and the attribute's rules come after it. Because it sits on the root, a page
 that sets nothing gets a dark canvas, dark scrollbars and dark native form controls wherever it
