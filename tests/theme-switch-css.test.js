@@ -97,7 +97,16 @@ describe("theme-switch.css recipe", () => {
     const hidden = ruleOf(rules, ".neuwo-theme-switch__input");
     expect(hidden.selectors).toEqual([".neuwo-theme-switch__input", ".neuwo-theme-switch__label"]);
     expect(declared(hidden)).toEqual({ position: "absolute", "inline-size": "1px", "block-size": "1px", overflow: "hidden", "clip-path": "inset(50%)", "white-space": "nowrap" });
-    expect(declared(ruleOf(rules, ".neuwo-theme-switch__option"))).toMatchObject({ "grid-row": "1", padding: "var(--neuwo-space-1) var(--neuwo-space-2)" });
+    expect(declared(ruleOf(rules, ".neuwo-theme-switch__option"))).toMatchObject({ "grid-row": "1", padding: "0" });
+  });
+
+  it("makes each segment a square, so the selection is a circle with equal room round its icon", () => {
+    const option = declared(ruleOf(rules, ".neuwo-theme-switch__option"));
+    expect(option["inline-size"]).toBe("1.75rem");
+    expect(option["block-size"]).toBe(option["inline-size"]);
+    expect(option).toMatchObject({ display: "flex", "align-items": "center", "justify-content": "center" });
+    expect(declared(ruleOf(rules, ".neuwo-theme-switch__icon"))).toMatchObject({ "inline-size": "1rem", "block-size": "1rem" });
+    expect(declared(ruleOf(rules, ".neuwo-theme-switch__indicator"))).toMatchObject({ "border-radius": "var(--neuwo-radius-full)" });
   });
 
   it("joins the pill sheet's container, option and reduced-motion lists", () => {

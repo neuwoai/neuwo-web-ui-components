@@ -18,12 +18,15 @@ neuwo-theme-switch:not([hidden]) {
   white-space: nowrap;
 }
 
+/* Square, so the selection is a circle with the same room on every side of its icon. */
 .neuwo-theme-switch__option {
   grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--neuwo-space-1) var(--neuwo-space-2);
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
 }
 
 .neuwo-theme-switch__option:hover {
