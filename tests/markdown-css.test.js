@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { resolve, tokensOf } from "../scripts/colour-fallback.js";
 import { contrast, over } from "./fixtures/contrast.js";
+import { flatRules } from "./fixtures/css-rules.js";
+import { compare, splitTopLevel, weight } from "./fixtures/specificity.js";
+import { cases, renderHtml } from "./fixtures/template-cases.js";
 
 // Off disk, since Vitest resolves a CSS `?raw` import to an empty string.
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -23,8 +26,8 @@ describe("markdown stylesheet", () => {
       .filter(Boolean);
     expect(selectors.length).toBeGreaterThan(0);
     for (const selector of selectors) {
-      for (const part of selector.split(",")) {
-        expect(part.trim()).toMatch(/^\.neuwo-(markdown|callout)(?![a-zA-Z0-9])/);
+      for (const part of splitTopLevel(selector)) {
+        expect(part).toMatch(/^\.neuwo-(markdown|callout)(?![a-zA-Z0-9])/);
       }
     }
   });
@@ -42,13 +45,90 @@ describe("markdown stylesheet", () => {
   });
 
   it("sets lists on the body rhythm and closes a nested list flush", () => {
-    const lists = css.match(/\.neuwo-markdown ul,\n\.neuwo-markdown ol \{[^}]*\}/)[0];
+    const lists = css.match(/\.neuwo-markdown ul:where\(:not\(\[class\*="neuwo-"\]\)\),\n\.neuwo-markdown ol:where\(:not\(\[class\*="neuwo-"\]\)\) \{[^}]*\}/)[0];
     expect(lists).toMatch(/color:\s*var\(--neuwo-color-text\)/);
     expect(lists).toMatch(/line-height:\s*var\(--neuwo-line-height-body\)/);
     expect(lists).toMatch(/padding-inline-start:\s*var\(--neuwo-space-6\)/);
-    const nested = css.match(/\.neuwo-markdown li > ul,\n\.neuwo-markdown li > ol \{[^}]*\}/)[0];
+    const nested = css.match(/\.neuwo-markdown li > ul:where\(:not\(\[class\*="neuwo-"\]\)\),\n\.neuwo-markdown li > ol:where\(:not\(\[class\*="neuwo-"\]\)\) \{[^}]*\}/)[0];
     expect(nested).toMatch(/margin-top:\s*var\(--neuwo-space-2\)/);
     expect(nested).toMatch(/margin-bottom:\s*0/);
+  });
+
+  describe("list markers", () => {
+    const sheet = flatRules(css);
+    // The reset neuwo.ai's sheet and Tailwind's Preflight carry.
+    const hostReset = flatRules("ul, ol { list-style: none; }");
+
+    /**
+     * The list-style-type the cascade gives an element: the heaviest matching selector, the later one on a tie, else
+     * its parent's, since the property inherits.
+     * @param {Element} el
+     * @param {ReturnType<typeof flatRules>} rules
+     * @returns {string | undefined}
+     */
+    const markerOf = (el, rules) => {
+      let best = null;
+      for (const rule of rules) {
+        const value = rule.declarations.get("list-style-type") ?? rule.declarations.get("list-style");
+        if (value === undefined) continue;
+        for (const selector of rule.selectors) {
+          if (!el.matches(selector)) continue;
+          if (!best || compare(weight(selector), best.weight) >= 0) best = { weight: weight(selector), value };
+        }
+      }
+      return best?.value ?? (el.parentElement ? markerOf(el.parentElement, rules) : undefined);
+    };
+
+    it("keeps the bullets and numbers a host reset strips, as the browser varies them by depth, in either order", () => {
+      document.body.innerHTML =
+        `<ul id="outside"><li>Nav</li></ul>` +
+        `<article class="neuwo-markdown">` +
+        `<ul id="ul1"><li>1<ul id="ul2"><li>2<ul id="ul3"><li>3<ul id="ul4"><li>4</li></ul></li></ul></li></ul></li></ul>` +
+        `<ol id="ol1"><li>1<ul id="mixed2"><li>2<ol id="ol3"><li>3<ul id="mixed4"><li>4</li></ul></li></ol></li></ul></li></ol>` +
+        `</article>`;
+      const expected = {
+        outside: "none",
+        ul1: "disc",
+        ul2: "circle",
+        ul3: "square",
+        ul4: "square",
+        ol1: "decimal",
+        mixed2: "circle",
+        ol3: "decimal",
+        mixed4: "square",
+      };
+      for (const rules of [[...hostReset, ...sheet], [...sheet, ...hostReset]]) {
+        const found = Object.fromEntries(Object.keys(expected).map((id) => [id, markerOf(document.getElementById(id), rules)]));
+        expect(found).toEqual(expected);
+      }
+    });
+
+    it("leaves a task list item bare, where its checkbox stands in for the bullet, and a plain sibling bulleted", () => {
+      document.body.innerHTML =
+        `<article class="neuwo-markdown"><ul class="contains-task-list">` +
+        `<li class="task-list-item" id="task"><input type="checkbox" disabled> Done</li><li id="plain">Plain</li>` +
+        `</ul></article>`;
+      const rules = [...hostReset, ...sheet];
+      expect(markerOf(document.getElementById("task"), rules)).toBe("none");
+      expect(markerOf(document.getElementById("plain"), rules)).toBe("disc");
+    });
+  });
+
+  // `.neuwo-markdown ul` outweighs the components reset and a recipe's single class, so a combobox in a document took its spacing.
+  it("reaches no element a component renders, so a combobox or sidebar inside a document keeps its own lists", () => {
+    const documentRules = flatRules(css).flatMap((rule) =>
+      rule.selectors.filter((selector) => selector.startsWith(".neuwo-markdown")).map((selector) => ({ selector, rule })),
+    );
+    const reached = new Set();
+    for (const [tag, list] of Object.entries(cases)) {
+      for (const testCase of list) {
+        document.body.innerHTML = `<article class="neuwo-markdown">${renderHtml(tag, testCase)}</article>`;
+        for (const el of document.querySelectorAll('article [class*="neuwo-"]')) {
+          for (const { selector } of documentRules) if (el.matches(selector)) reached.add(`${tag}: ${el.localName}.${el.classList[0]} by ${selector}`);
+        }
+      }
+    }
+    expect([...reached]).toEqual([]);
   });
 
   it("lifts bold text to the heading ink at semibold", () => {
@@ -181,7 +261,8 @@ describe("callout recipe", () => {
 
   // The two tie on specificity, so the callout must come later to keep its padding after a list.
   it("is ordered after the element rules it has to beat", () => {
-    expect(css.indexOf(".neuwo-markdown ul,")).toBeLessThan(css.indexOf(".neuwo-callout > :last-child"));
+    expect(css.indexOf(".neuwo-markdown ul")).toBeGreaterThan(-1);
+    expect(css.indexOf(".neuwo-markdown ul")).toBeLessThan(css.indexOf(".neuwo-callout > :last-child"));
   });
 
   // A declaration on `.neuwo-callout` would beat a consumer's accent set on :root or a wrapper.

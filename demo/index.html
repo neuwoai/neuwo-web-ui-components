@@ -35,6 +35,10 @@
         color: rgb(0, 128, 0);
         border: 3px solid hotpink;
       }
+      ul,
+      ol {
+        list-style: none;
+      }
       neuwo-button.square .neuwo-btn {
         border-radius: 0;
       }
@@ -1082,7 +1086,9 @@
     <p>
       <code>foundation/markdown.css</code> styles exactly the elements
       <code>foundation/typography.css</code> leaves alone. Scoped to a
-      <code>.neuwo-markdown</code> container, so a list in the nav above keeps its own treatment.
+      <code>.neuwo-markdown</code> container, so a list in the nav above keeps its own treatment. This
+      page strips every list's markers with <code>ul, ol { list-style: none; }</code>, as many CSS
+      resets do, and the sheet declares its own.
     </p>
     <div class="neuwo-markdown">
       <p>
@@ -1096,9 +1102,23 @@
           One with a nested list:
           <ul>
             <li><strong>Bold</strong> lifts to the heading ink at semibold.</li>
-            <li>The nested list closes flush against its parent item.</li>
+            <li>
+              The nested list closes flush against its parent item, and each level takes the next
+              marker, as the browser's own do:
+              <ul>
+                <li>A third level.</li>
+              </ul>
+            </li>
           </ul>
         </li>
+      </ul>
+      <ol>
+        <li>An ordered list keeps its numbers.</li>
+        <li>Under the same reset.</li>
+      </ol>
+      <ul class="contains-task-list">
+        <li class="task-list-item"><input type="checkbox" checked disabled /> A task list item shows its checkbox and no bullet.</li>
+        <li class="task-list-item"><input type="checkbox" disabled /> An open task.</li>
       </ul>
       <blockquote>
         A quote marked by the brand blue edge, in muted italic ink.

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- A task list item in a rendered document, the `<li class="task-list-item">` that remark-gfm,
+  markdown-it-task-lists and GitHub render for `- [ ]`, shows its checkbox and no bullet.
+
+### Fixed
+
+- Lists in `.neuwo-markdown` keep their bullets and numbers on a page whose CSS reset removes them,
+  such as Tailwind's Preflight: `markdown.css` declares the markers, varied by depth as the
+  browser's are.
+- A component's own lists inside `.neuwo-markdown`, a combobox's options or a sidebar's entries, no
+  longer take the document's list spacing.
+
 ## 0.7.0
 
 A light theme beside the dark one, with a theme switch to pick it in two forms, a pill and a compact

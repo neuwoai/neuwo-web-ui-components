@@ -520,6 +520,15 @@ globally because those are unambiguous, but a `<ul>` in a nav and a `<ul>` in an
 different treatment, so the element rules only apply inside a container that asked for them.
 `.neuwo-callout` is a class, so it carries its own scope and works outside a rendered document too.
 
+Lists carry their own markers: discs, then circles and squares as they nest, and numbers for an
+ordered list, as the browser draws them. So a CSS reset that strips list markers with
+`ul, ol { list-style: none; }`, as Tailwind's Preflight does, leaves them in place inside
+`.neuwo-markdown`, whichever sheet comes first. A task list item, the
+`<li class="task-list-item">` that remark-gfm, markdown-it-task-lists and GitHub render for `- [ ]`,
+shows its checkbox and no bullet; a renderer that leaves task items unmarked needs a rule of its
+own. The list rules skip the lists a component renders, so a combobox or a sidebar inside a
+document keeps its own spacing.
+
 It also **never restates a heading or a paragraph**. The two sheets compose: link both, and a
 document gets its type from one and its lists, quotes and code panels from the other.
 Overriding the heading scale for long-form copy (a docs page usually wants a smaller `h1` than a

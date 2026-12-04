@@ -10,6 +10,8 @@ const allJs = readdirSync(src, { recursive: true }).filter((file) => file.endsWi
 const LIGHT_CSS = LIGHT_COMPONENT_CSS.map((file) => relative("src", file));
 const read = (file) => readFileSync(join(src, file), "utf8");
 const PREFIXED = /^neuwo-(?!neuwo-)/;
+// Classes a Markdown renderer writes, which markdown.css hooks onto but does not define.
+const RENDERER_CLASSES = { "foundation/markdown.css": ["task-list-item"] };
 
 const withoutComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/url\([^)]*\)/g, "");
 const withoutStringsOrAttributes = (css) => withoutComments(css).replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""').replace(/\[[^\]]*\]/g, "[]");
@@ -55,7 +57,9 @@ describe("custom property naming", () => {
     const sheets = allCss.filter((file) => file.startsWith("foundation"));
     expect(sheets.length).toBeGreaterThan(0);
     for (const file of sheets) {
-      for (const name of classesIn(read(file))) expect(name, `${file}: .${name}`).toMatch(PREFIXED);
+      for (const name of classesIn(read(file))) {
+        if (!RENDERER_CLASSES[file]?.includes(name)) expect(name, `${file}: .${name}`).toMatch(PREFIXED);
+      }
     }
   });
 });
