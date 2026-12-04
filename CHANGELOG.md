@@ -7,6 +7,12 @@
 - A task list item in a rendered document, the `<li class="task-list-item">` that remark-gfm,
   markdown-it-task-lists and GitHub render for `- [ ]`, shows its checkbox and no bullet.
 
+### Changed
+
+- The README calls dark the standard Neuwo theme rather than the default, and leaves the theme a
+  product starts in to the product, usually dark or auto. A page that sets no theme still renders
+  dark.
+
 ### Fixed
 
 - Lists in `.neuwo-markdown` keep their bullets and numbers on a page whose CSS reset removes them,

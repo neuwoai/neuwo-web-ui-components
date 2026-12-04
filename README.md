@@ -671,8 +671,10 @@ is reachable from the document.
 
 ## Themes
 
-The library has a dark theme and a light one. Dark is the default and the primary Neuwo look, so a
-page that sets nothing renders dark. Light is the dark theme put through the
+The library has a dark theme and a light one. Dark is the standard Neuwo theme: Neuwo started dark
+only, and everything new in the library is designed in dark first, then adjusted to light. The
+theme a product starts in is its own choice, usually dark or auto; light is not the standard
+choice. A page that sets none renders dark. Light is the dark theme put through the
 [rules](#the-rules-behind-the-light-values) below, so the two read as one system: the same hues and
 roles, the same contrast where contrast carries meaning, and the exact brand colours wherever the
 brand is a fill. A product can offer dark, light, or the operating system's choice, called auto.
@@ -720,18 +722,18 @@ aside[data-neuwo-theme] {
 }
 ```
 
-The library's default is `:where(:root) { color-scheme: dark; }`. It weighs nothing, so any rule a
-site writes beats it, and the attribute's rules come after it. Because it sits on the root, a page
-that sets nothing gets a dark canvas, dark scrollbars and dark native form controls wherever it
-leaves them unstyled, in a component's slot too. Its default text colour is dark-scheme too: an
-element with no `color` takes `CanvasText`, white or nearly, so a page that sets a light
-`background` but no `color` shows its own text white on white. The browser's own focus ring, which
-the sidebar's entry links, section names, section toggles and menu button keep, follows the scheme
-too: Chromium draws it light under `dark`, where it drew it near-black. A page that keeps a scheme
-of its own sets it, as `color-scheme` on `html` in any rule, or as `data-neuwo-theme`. A
+With no theme set, the library falls back to `:where(:root) { color-scheme: dark; }`. It weighs
+nothing, so any rule a site writes beats it, and the attribute's rules come after it. Because it
+sits on the root, a page that sets nothing gets a dark canvas, dark scrollbars and dark native form
+controls wherever it leaves them unstyled, in a component's slot too. The browser's default text
+colour follows it: an element with no `color` takes `CanvasText`, white or nearly, so a page that
+sets a light `background` but no `color` shows its own text white on white. The browser's own focus
+ring, which the sidebar's entry links, section names, section toggles and menu button keep, follows
+the scheme too: Chromium draws it light under `dark`, where it drew it near-black. A page that keeps
+a scheme of its own sets it, as `color-scheme` on `html` in any rule, or as `data-neuwo-theme`. A
 `<meta name="color-scheme">` alone, which Next.js's `viewport.colorScheme` emits, does not keep it,
-since the root rule overrides the meta tag. The components then follow the page's scheme, so to
-keep them dark on a light page, pin a wrapper around them with `data-neuwo-theme="dark"` or
+since the root rule overrides the meta tag. The components then follow the page's scheme, so to keep
+them dark on a light page, pin a wrapper around them with `data-neuwo-theme="dark"` or
 `color-scheme: dark`.
 
 Light needs `light-dark()`: Chrome 123, Firefox 120 and Safari 17.5. An older browser renders dark
@@ -752,8 +754,15 @@ the stored pick:
 <script>try { const theme = localStorage.getItem("neuwo-theme"); if (theme === "dark" || theme === "light" || theme === "auto") document.documentElement.dataset.neuwoTheme = theme; } catch {}</script>
 ```
 
-With nothing stored it sets nothing, so a first visit is dark, the library's default, as it is for a
-visitor without JavaScript. The page stores the pick on the theme switch's `change`:
+With nothing stored it sets nothing, so a first visit shows the theme the served `<html>` carries,
+as a visit without JavaScript does: dark when it carries no `data-neuwo-theme`. A product that
+starts in auto serves the attribute, which the script replaces with a stored pick:
+
+```html
+<html lang="en" data-neuwo-theme="auto">
+```
+
+The page stores the pick on the theme switch's `change`:
 
 ```html
 <neuwo-theme-switch onchange="try { localStorage.setItem('neuwo-theme', event.currentTarget.value) } catch {}"></neuwo-theme-switch>
