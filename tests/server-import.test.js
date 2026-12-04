@@ -2,7 +2,8 @@
 import { expect, it } from "vitest";
 import { distFile } from "./setup/dist.js";
 
-it("imports the lean entry without a DOM", async () => {
+// Vite transforms the whole source tree for this import: 2.3s alone, past the 5s default in a loaded full run.
+it("imports the lean entry without a DOM", { timeout: 15000 }, async () => {
   expect(globalThis.document).toBeUndefined();
   await expect(import("../src/index.js")).resolves.toHaveProperty("NeuwoButton");
 });

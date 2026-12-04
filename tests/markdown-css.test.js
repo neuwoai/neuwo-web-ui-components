@@ -116,15 +116,17 @@ describe("markdown stylesheet", () => {
 
   // `.neuwo-markdown ul` outweighs the components reset and a recipe's single class, so a combobox in a document took its spacing.
   it("reaches no element a component renders, so a combobox or sidebar inside a document keeps its own lists", () => {
-    const documentRules = flatRules(css).flatMap((rule) =>
-      rule.selectors.filter((selector) => selector.startsWith(".neuwo-markdown")).map((selector) => ({ selector, rule })),
-    );
+    const selectors = flatRules(css).flatMap((rule) => rule.selectors.filter((selector) => selector.startsWith(".neuwo-markdown")));
+    expect(selectors.length).toBeGreaterThan(10);
+    // One query per case: happy-dom parses a selector on every matches() call, which put this test past its timeout under load.
+    const any = selectors.join(", ");
     const reached = new Set();
     for (const [tag, list] of Object.entries(cases)) {
       for (const testCase of list) {
         document.body.innerHTML = `<article class="neuwo-markdown">${renderHtml(tag, testCase)}</article>`;
-        for (const el of document.querySelectorAll('article [class*="neuwo-"]')) {
-          for (const { selector } of documentRules) if (el.matches(selector)) reached.add(`${tag}: ${el.localName}.${el.classList[0]} by ${selector}`);
+        for (const el of document.querySelectorAll(any)) {
+          if (!el.matches('[class*="neuwo-"]')) continue;
+          for (const selector of selectors) if (el.matches(selector)) reached.add(`${tag}: ${el.localName}.${el.classList[0]} by ${selector}`);
         }
       }
     }
