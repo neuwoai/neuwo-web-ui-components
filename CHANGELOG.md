@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.7.1
+
+Markdown lists keep their markers on a page whose CSS reset strips them, and stay off the lists a
+component renders inside a document; task list items lose their bullet. No class name or markup
+changes. The list rules in `foundation/markdown.css` take new selectors, so a consumer that quotes
+published rules by selector, such as the design system, quotes `.neuwo-markdown ul` and `li` under
+their new text.
 
 ### Added
 

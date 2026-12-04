@@ -44,7 +44,7 @@ eleventyConfig.addPassthroughCopy({
 <script type="module" src="/vendor/neuwo/neuwo.js"></script>
 ```
 
-[demo/eleventy/](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/eleventy) is a complete Eleventy site set up this way.
+[demo/eleventy/](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/eleventy) is a complete Eleventy site set up this way.
 
 Next.js and Vite serve `public/` verbatim, so a `prebuild` script copying the same directory
 into `public/vendor/neuwo` achieves the same thing.
@@ -57,7 +57,7 @@ releases; patch releases change CSS and behaviour only. Two ways to take that:
 
 - **Float on patches**, for example `@0.7` in a jsDelivr URL. Styling and behaviour fixes reach
   every site centrally. A markup change reaches you only when you upgrade and rebuild.
-- **Pin**, for example `@0.7.0`, or the version your lockfile resolves. Nothing changes until
+- **Pin**, for example `@0.7.1`, or the version your lockfile resolves. Nothing changes until
   you decide it should. A pinned URL is immutable and cached for a year, while a floating one is
   cached at the edge for about half a day.
 
@@ -175,9 +175,9 @@ Typography alone is also published as `foundation/typography.css`, and tokens al
 
 | Site | One-time setup |
 |---|---|
-| Next.js, server-rendered React (React Router, Remix) | `"jsxImportSource": "@neuwo/web-ui-library--demo"` in `tsconfig`; import the stylesheet in the root layout; import the library once from a client component; [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/nextjs) |
-| Client-only React (Vite) | the same `jsxImportSource` line; import the stylesheet and the library at the entry; [demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/react-vite) |
-| Eleventy | `eleventyConfig.addPlugin(neuwo)`; link the stylesheet; script tag for `neuwo.js`; [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/eleventy) |
+| Next.js, server-rendered React (React Router, Remix) | `"jsxImportSource": "@neuwo/web-ui-library--demo"` in `tsconfig`; import the stylesheet in the root layout; import the library once from a client component; [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/nextjs) |
+| Client-only React (Vite) | the same `jsxImportSource` line; import the stylesheet and the library at the entry; [demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/react-vite) |
+| Eleventy | `eleventyConfig.addPlugin(neuwo)`; link the stylesheet; script tag for `neuwo.js`; [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/eleventy) |
 | Astro and other Node builds | call `expand(html)` from `@neuwo/web-ui-library--demo/server` on the output; link the stylesheet; load `neuwo.js` |
 | Plain HTML, non-JavaScript servers | link the stylesheet and load `neuwo.js`; components render when the script runs |
 | A page that can only add one script | `neuwo-standalone.js` alone; components render when the script runs |
@@ -231,7 +231,7 @@ export default function (eleventyConfig) {
 }
 ```
 
-Then link the stylesheet and load `neuwo.js` in your layout as above; [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/eleventy) is a working site. For Astro and other Node
+Then link the stylesheet and load `neuwo.js` in your layout as above; [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/eleventy) is a working site. For Astro and other Node
 builds, call `expand` on each page's output before it is written.
 
 Expand a whole page once, or give each separately expanded fragment its own `prefix`. Every call
@@ -770,7 +770,7 @@ The page stores the pick on the theme switch's `change`:
 
 - **Plain HTML and Eleventy**: the script goes first in `<head>`, in the layout for Eleventy, and the
   switch as above.
-  [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/eleventy)
+  [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/eleventy)
   puts the switch in the sidebar's `after-nav` slot.
 - **React with Vite**: the script goes first in `<head>` in `index.html`, and the switch binds the
   same handler as the lower case `onchange` prop (see [React](#react) for why not `onChange`):
@@ -807,8 +807,8 @@ The page stores the pick on the theme switch's `change`:
 
 No React state holds the theme in either: the switch reads `<html>`. A site that renders
 `data-neuwo-theme` from its own state updates that state from the same `change` event.
-[demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/react-vite)
-and [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/nextjs) are
+[demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/react-vite)
+and [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/nextjs) are
 wired this way.
 
 The script is the same in all three examples, so a Content-Security-Policy that blocks inline scripts
@@ -985,7 +985,7 @@ and `<neuwo-theme-switch>`) into their markup; MDX reads its own
 Components, and leave it to React, so without the setting a light DOM tag React renders stays bare.
 The same setting adds every element to JSX with each attribute's allowed values and each custom
 event's `detail`, so a misspelt variant fails the type check. React stays an optional peer
-dependency. A working project with controlled and uncontrolled forms is in [demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/react-vite).
+dependency. A working project with controlled and uncontrolled forms is in [demo/react-vite](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/react-vite).
 
 React renders the markup of all twenty-five elements itself, so they show from the first paint.
 
@@ -1211,7 +1211,7 @@ export function Neuwo() {
 Render `<Neuwo />` once in the root layout. Because the JSX runtime expands all twenty-five elements,
 the server-rendered HTML carries their full markup and they are on-brand from the first paint,
 before the bundle has run. Import `neuwo.css` instead of `neuwo-components.css` to add the
-typography and page surface. A working project is in [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/nextjs).
+typography and page surface. A working project is in [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/nextjs).
 
 A value the browser restores on a back navigation, or one the user or a script enters before the
 page hydrates, stays: React keeps what the elements wrote into their markup by then, such as a
@@ -2332,7 +2332,7 @@ server render carries the script and the parser runs it on a hard reload.
 
 In Eleventy, write the sidebar into the layout and pass the page's URL as `current`. The plugin
 writes it out on every page, the `remember` script included, so each page paints with its entry
-marked and the reader's sections open. [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/eleventy) has it in `src/_includes/base.njk`:
+marked and the reader's sections open. [demo/eleventy](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/eleventy) has it in `src/_includes/base.njk`:
 
 ```njk
 <div class="shell">
@@ -2407,7 +2407,7 @@ export function SiteSidebar() {
 A client navigation then swaps the page and leaves the sidebar as the reader had it, its open
 sections and its scroll included, while the new `current` moves the mark and opens the new page's
 sections. A hard reload opens the remembered sections through `remember`, whose script the server
-render carries. [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.0/demo/nextjs) is the working app.
+render carries. [demo/nextjs](https://github.com/neuwoai/neuwo-web-ui-components/tree/v0.7.1/demo/nextjs) is the working app.
 
 ## Theme switch
 
